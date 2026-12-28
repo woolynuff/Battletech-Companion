@@ -91,7 +91,7 @@ def save_battle(data: dict[str, Any], path: str | Path) -> Path:
     battle = validate_battle(data)
     destination = Path(path).expanduser()
     destination.parent.mkdir(parents=True, exist_ok=True)
-    battle["updated_at"] = datetime.now(timezone.utc).isoformat()
+    battle["updated_at"] = datetime.now(UTC).isoformat()
     temporary = destination.with_name(destination.name + ".tmp")
     temporary.write_text(json.dumps(battle, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     temporary.replace(destination)
