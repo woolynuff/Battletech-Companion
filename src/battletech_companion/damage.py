@@ -84,6 +84,7 @@ def create_damage_state(record_sheet: dict[str, Any] | None) -> dict[str, Any]:
 
 
 def adjust_damage(state: dict[str, Any], location_code: str, pool: str, delta: int) -> None:
+    """Adjust remaining armor or internal points; positive adds, negative removes."""
     if pool not in {"armor", "internal"}:
         raise ValueError("Damage pool must be armor or internal.")
     location = state.get("locations", {}).get(location_code)
