@@ -813,6 +813,9 @@ class MechSlot(QWidget):
                 "The PDF could not be text-extracted. You can still use the original PDF "
                 "and enter values manually."
             )
+        # Rebuild the starter provenance now that the actual page count is known.
+        if self.unit_picker.count():
+            self.create_template()
 
     @staticmethod
     def _table(headers: list[str]) -> QTableWidget:
