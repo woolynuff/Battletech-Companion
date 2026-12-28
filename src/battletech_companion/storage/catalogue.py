@@ -216,7 +216,7 @@ class Catalogue:
         return count
 
     def import_bundled_record_sheets(self, sheets_path: str | Path) -> int:
-        """Install bundled suggestions only where no sourced sheet already exists."""
+        """Install bundled sheets and upgrade older suggestions without replacing sourced sheets."""
         sheets = json.loads(Path(sheets_path).read_text(encoding="utf-8"))
         if not isinstance(sheets, list):
             raise TypeError("Bundled suggested record sheets must be a JSON array.")
