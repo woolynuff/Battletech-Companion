@@ -9,8 +9,11 @@ from PySide6.QtCore import QSettings, QStandardPaths
 from PySide6.QtGui import QAction, QActionGroup
 from PySide6.QtWidgets import (
     QApplication,
+    QCheckBox,
     QDialog,
     QFileDialog,
+    QGridLayout,
+    QGroupBox,
     QHBoxLayout,
     QLabel,
     QLineEdit,
@@ -19,6 +22,7 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QMessageBox,
     QPushButton,
+    QScrollArea,
     QTabWidget,
     QVBoxLayout,
     QWidget,
@@ -28,9 +32,11 @@ from battletech_companion.battle import (
     SUPPORTED_RULESETS,
     load_battle,
     new_battle,
+    reset_mech_damage,
     save_battle,
     set_battle_mech,
 )
+from battletech_companion.damage import adjust_damage, set_critical_destroyed
 from battletech_companion.storage.catalogue import Catalogue
 
 RULESET_PROFILES = SUPPORTED_RULESETS
@@ -39,7 +45,7 @@ BATTLE_FILTER = "BattleTech Companion saves (*.btbattle *.json)"
 
 
 class UnitPicker(QDialog):
-    """Search and select one unit from the local official catalogue."""
+    """Search and select one unit from the local catalogue."""
 
     def __init__(self, catalogue: Catalogue, parent=None) -> None:
         super().__init__(parent)
@@ -87,9 +93,10 @@ class UnitPicker(QDialog):
             return
         self.details.setText(
             f"ID: {unit['unit_id']}\nType: {unit['unit_type']} | "
-            f"Tonnage: {unit.get('tonnage') or 'Unknown'} | BV: {unit.get('battle_value') or 'Unknown'}\n"
-            f"Tech base: {unit.get('tech_base') or 'Unknown'} | "
-            f"Record sheet: {unit['record_sheet_status']}\n"
+            f"Tonnage: {unit.get('tonnage') or 'Unknown'} | "
+            f"BV: {unit.get('battle_value') or 'Unknown'}\n"
+            f"Record sheet: {unit['record_sheet_status']} | "
+            f"Locations: {len(unit['locations'])} | Weapons: {len(unit['weapons'])}\n"
             f"Source: {unit.get('source_title') or 'Not recorded'}"
         )
 
@@ -103,11 +110,17 @@ class UnitPicker(QDialog):
 
 
 class MechSlot(QWidget):
-    def __init__(self, slot: int, on_choose, on_clear, parent=None) -> None:
+    """One lance slot with a snapshot-backed record sheet and damage controls."""
+
+    def __init__(self, slot: int, on_choose, on_clear, on_damage, on_critical,
+                 on_reset, parent=None) -> None:
         super().__init__(parent)
         self.slot = slot
         self.on_choose = on_choose
         self.on_clear = on_clear
+        self.on_damage = on_damage
+        self.on_critical = on_critical
+        self.on_reset = on_reset
         layout = QVBoxLayout(self)
         self.title = QLabel(f"Active Lance Slot {slot}")
         self.title.setStyleSheet("font-weight: bold; font-size: 16px;")
@@ -124,20 +137,135 @@ class MechSlot(QWidget):
         buttons.addWidget(clear)
         buttons.addStretch(1)
         layout.addLayout(buttons)
-        layout.addStretch(1)
+        self.sheet_content = QWidget()
+        self.sheet_layout = QVBoxLayout(self.sheet_content)
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setWidget(self.sheet_content)
+        layout.addWidget(scroll, 1)
+
+    def _clear_sheet(self) -> None:
+        while self.sheet_layout.count():
+            item = self.sheet_layout.takeAt(0)
+            widget = item.widget()
+            if widget is not None:
+                widget.deleteLater()
 
     def display_unit(self, unit: dict | None) -> None:
+        self._clear_sheet()
         if unit is None:
             self.identity.setText("Empty — choose a BattleMech from the catalogue.")
             return
         self.identity.setText(
             f"{unit['chassis']} {unit['variant']}\n"
-            f"{unit.get('tonnage') or 'Unknown'} tons | "
-            f"BV {unit.get('battle_value') or 'Unknown'} | "
-            f"{unit.get('tech_base') or 'Tech base unknown'}\n"
-            f"Record sheet status: {unit.get('record_sheet_status', 'unavailable')}\n"
+            f"{unit.get('tonnage') if unit.get('tonnage') is not None else 'Unknown'} tons | "
+            f"BV {unit.get('battle_value') if unit.get('battle_value') is not None else 'Unknown'}\n"
+            f"Record sheet status: {unit.get('record_sheet_status', 'unavailable')} | "
             f"Catalogue ID: {unit['unit_id']}"
         )
+        sheet = unit.get("record_sheet") or {}
+        status = sheet.get("record_sheet_status", unit.get("record_sheet_status", "unavailable"))
+        source = sheet.get("source_title") or "No record-sheet source recorded"
+        self.sheet_layout.addWidget(QLabel(f"Record sheet: {status} — {source}"))
+        notes = sheet.get("verification_notes")
+        if notes:
+            note = QLabel(notes)
+            note.setWordWrap(True)
+            self.sheet_layout.addWidget(note)
+
+        locations = sheet.get("locations", [])
+        if not locations:
+            missing = QLabel(
+                "No record-sheet location data is available for this variant yet. "
+                "Armor, internal structure, and critical-slot controls will appear "
+                "when a sourced record sheet is imported. No generic layout is assumed."
+            )
+            missing.setWordWrap(True)
+            self.sheet_layout.addWidget(missing)
+        else:
+            damage = unit.get("damage") or {}
+            current_locations = damage.get("locations", {})
+            critical_state = damage.get("critical_slots", {})
+            reset = QPushButton("Reset Damage to Record-Sheet Values")
+            reset.clicked.connect(lambda: self.on_reset(self.slot))
+            self.sheet_layout.addWidget(reset)
+            for location in locations:
+                code = location["location_code"]
+                name = location["location_name"]
+                current = current_locations.get(code, {})
+                group = QGroupBox(name)
+                grid = QGridLayout(group)
+                grid.addWidget(QLabel("Track"), 0, 0)
+                grid.addWidget(QLabel("Current / Maximum"), 0, 1)
+                grid.addWidget(QLabel("Adjust"), 0, 2)
+                row = 1
+                for pool, title in (("armor", "Armor"), ("internal", "Internal")):
+                    maximum = location.get(f"{pool}_max")
+                    value = current.get(f"{pool}_current", maximum)
+                    grid.addWidget(QLabel(title), row, 0)
+                    display = "Unknown" if maximum is None else f"{value} / {maximum}"
+                    grid.addWidget(QLabel(display), row, 1)
+                    controls = QHBoxLayout()
+                    if maximum is not None:
+                        for amount in (1, 3, 5, 10):
+                            button = QPushButton(f"+{amount}")
+                            button.setMaximumWidth(42)
+                            button.clicked.connect(
+                                lambda _checked=False, s=self.slot, c=code, p=pool, a=amount:
+                                self.on_damage(s, c, p, -a)
+                            )
+                            controls.addWidget(button)
+                        for amount in (1, 3, 5, 10):
+                            button = QPushButton(f"−{amount}")
+                            button.setMaximumWidth(42)
+                            button.clicked.connect(
+                                lambda _checked=False, s=self.slot, c=code, p=pool, a=amount:
+                                self.on_damage(s, c, p, a)
+                            )
+                            controls.addWidget(button)
+                    else:
+                        controls.addWidget(QLabel("Not supplied"))
+                    grid.addLayout(controls, row, 2)
+                    row += 1
+                slots = location.get("critical_slots", [])
+                if slots:
+                    grid.addWidget(QLabel("Critical slots"), row, 0, 1, 3)
+                    row += 1
+                    current_slots = critical_state.get(code, {})
+                    for critical in slots:
+                        number = critical["slot_number"]
+                        equipment = critical.get("equipment") or "Empty / unspecified"
+                        verification = critical.get("verification_status", "unverified")
+                        checkbox = QCheckBox(
+                            f"{number}: {equipment} [{verification}]"
+                        )
+                        checkbox.setChecked(bool(current_slots.get(str(number), False)))
+                        checkbox.toggled.connect(
+                            lambda checked, s=self.slot, c=code, n=number:
+                            self.on_critical(s, c, n, checked)
+                        )
+                        grid.addWidget(checkbox, row, 0, 1, 3)
+                        row += 1
+                self.sheet_layout.addWidget(group)
+
+        weapons = sheet.get("weapons", [])
+        weapon_group = QGroupBox("Record-sheet weapons")
+        weapon_layout = QVBoxLayout(weapon_group)
+        if weapons:
+            for weapon in weapons:
+                weapon_layout.addWidget(QLabel(
+                    f"{weapon.get('quantity', 1)}× {weapon['name']} — "
+                    f"{weapon.get('location', 'location unknown')} | "
+                    f"Damage {weapon.get('damage') or '?'} | "
+                    f"Ranges {weapon.get('short_range') or '?'}/"
+                    f"{weapon.get('medium_range') or '?'}/"
+                    f"{weapon.get('long_range') or '?'} | "
+                    f"{weapon.get('verification_status', 'unverified')}"
+                ))
+        else:
+            weapon_layout.addWidget(QLabel("No weapon entries supplied for this variant."))
+        self.sheet_layout.addWidget(weapon_group)
+        self.sheet_layout.addStretch(1)
 
 
 class MainWindow(QMainWindow):
@@ -159,11 +287,11 @@ class MainWindow(QMainWindow):
         except (OSError, json.JSONDecodeError, ValueError) as exc:
             QMessageBox.critical(
                 self, "Catalogue setup failed",
-                f"The built-in starter catalogue could not be loaded.\\n\\n{exc}"
+                f"The built-in starter catalogue could not be loaded.\n\n{exc}"
             )
 
         self.setWindowTitle("BattleTech Companion v4 — Development")
-        self.resize(1100, 760)
+        self.resize(1200, 820)
         file_menu = self.menuBar().addMenu("&File")
         new_action = QAction("&New Active Battle", self)
         new_action.triggered.connect(self.create_new_battle)
@@ -203,14 +331,20 @@ class MainWindow(QMainWindow):
         browse_action = QAction("&Browse Official Catalogue", self)
         browse_action.triggered.connect(self.browse_catalogue)
         database_menu.addAction(browse_action)
-        import_action = QAction("&Import Catalogue JSON…", self)
+        import_action = QAction("Import Catalogue Metadata JSON…", self)
         import_action.triggered.connect(self.import_catalogue)
         database_menu.addAction(import_action)
+        record_sheet_action = QAction("Import Record Sheet JSON…", self)
+        record_sheet_action.triggered.connect(self.import_record_sheet)
+        database_menu.addAction(record_sheet_action)
 
         self.tabs = QTabWidget()
         self.slots: list[MechSlot] = []
         for index in range(1, 5):
-            slot_widget = MechSlot(index, self.choose_mech, self.clear_mech)
+            slot_widget = MechSlot(
+                index, self.choose_mech, self.clear_mech, self.adjust_mech_damage,
+                self.toggle_critical, self.reset_mech,
+            )
             self.slots.append(slot_widget)
             self.tabs.addTab(slot_widget, f"Mech {index}")
         self.setCentralWidget(self.tabs)
@@ -253,7 +387,10 @@ class MainWindow(QMainWindow):
         if picker.exec() == QDialog.DialogCode.Accepted and picker.selected_unit:
             set_battle_mech(self.active_battle, slot, picker.selected_unit)
             self._render_lance()
-            self._refresh_status(f"Selected {picker.selected_unit['chassis']} {picker.selected_unit['variant']} in slot {slot}.")
+            self._refresh_status(
+                f"Selected {picker.selected_unit['chassis']} "
+                f"{picker.selected_unit['variant']} in slot {slot}."
+            )
 
     def clear_mech(self, slot: int) -> None:
         if self.active_battle is None:
@@ -261,6 +398,38 @@ class MainWindow(QMainWindow):
         set_battle_mech(self.active_battle, slot, None)
         self._render_lance()
         self._refresh_status(f"Cleared lance slot {slot}.")
+
+    def adjust_mech_damage(self, slot: int, location: str, pool: str, delta: int) -> None:
+        if self.active_battle is None:
+            return
+        mech = self.active_battle["mechs"][slot - 1]
+        if mech is None:
+            return
+        try:
+            adjust_damage(mech["damage"], location, pool, delta)
+        except (KeyError, ValueError) as exc:
+            QMessageBox.warning(self, "Damage adjustment unavailable", str(exc))
+            return
+        self._render_lance()
+
+    def toggle_critical(self, slot: int, location: str, number: int, destroyed: bool) -> None:
+        if self.active_battle is None:
+            return
+        mech = self.active_battle["mechs"][slot - 1]
+        if mech is None:
+            return
+        try:
+            set_critical_destroyed(mech["damage"], location, number, destroyed)
+        except KeyError as exc:
+            QMessageBox.warning(self, "Critical slot unavailable", str(exc))
+            return
+        self._render_lance()
+
+    def reset_mech(self, slot: int) -> None:
+        if self.active_battle is None:
+            return
+        reset_mech_damage(self.active_battle, slot)
+        self._render_lance()
 
     def _render_lance(self) -> None:
         for index, widget in enumerate(self.slots):
@@ -273,14 +442,14 @@ class MainWindow(QMainWindow):
 
     def import_catalogue(self) -> None:
         filename, _ = QFileDialog.getOpenFileName(
-            self, "Import Official Catalogue Metadata", str(Path.home()), "JSON files (*.json)"
+            self, "Import Catalogue Metadata", str(Path.home()), "JSON files (*.json)"
         )
         if not filename:
             return
         try:
             payload = json.loads(Path(filename).read_text(encoding="utf-8"))
             if not isinstance(payload, list):
-                raise TypeError("Catalogue import must be a JSON array of unit records.")
+                raise TypeError("Catalogue metadata import must be a JSON array.")
             count = self.catalogue.import_units(payload)
         except (OSError, json.JSONDecodeError, ValueError, TypeError) as exc:
             QMessageBox.critical(self, "Catalogue import failed", str(exc))
@@ -288,6 +457,24 @@ class MainWindow(QMainWindow):
         QMessageBox.information(
             self, "Catalogue imported",
             f"Imported or updated {count} unit records. Existing battle saves were not changed."
+        )
+
+    def import_record_sheet(self) -> None:
+        filename, _ = QFileDialog.getOpenFileName(
+            self, "Import Verified Record Sheet", str(Path.home()), "JSON files (*.json)"
+        )
+        if not filename:
+            return
+        try:
+            payload = json.loads(Path(filename).read_text(encoding="utf-8"))
+            self.catalogue.import_record_sheet(payload)
+        except (OSError, json.JSONDecodeError, ValueError, TypeError) as exc:
+            QMessageBox.critical(self, "Record-sheet import failed", str(exc))
+            return
+        QMessageBox.information(
+            self, "Record sheet imported",
+            "The record sheet is saved in the local catalogue. Reselect this variant in an active "
+            "battle to refresh its saved sheet snapshot. Existing battle saves were not overwritten."
         )
 
     def save_active_battle(self) -> None:
@@ -347,7 +534,10 @@ class MainWindow(QMainWindow):
         else:
             profile = self.active_battle["ruleset"]["name"]
             count = sum(unit is not None for unit in self.active_battle["mechs"])
-            text = f"Active battle: {self.active_battle['name']} | Ruleset: {profile} | Lance: {count}/4"
+            text = (
+                f"Active battle: {self.active_battle['name']} | "
+                f"Ruleset: {profile} | Lance: {count}/4"
+            )
         self.statusBar().showMessage(message or text)
 
 
