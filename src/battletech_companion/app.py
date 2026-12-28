@@ -307,32 +307,26 @@ class MechSlot(QWidget):
                 current = current_locations.get(code, {})
                 detail_group.setTitle(f"{location['location_name']} ({code}) — Damage Tracking")
                 pool_row = QHBoxLayout()
-                for pool, title in (("armor", "Armor"), ("internal", "Internal")):
-                    maximum = location.get(f"{pool}_max")
-                    if maximum is None:
-                        continue
-                    value = current.get(f"{pool}_current", maximum)
-                    pool_box = QGroupBox(f"{title}: {value}/{maximum}")
-                    pool_box_layout = QHBoxLayout(pool_box)
-                    for amount in (1, 3, 5, 10):
-                        button = QPushButton(f"+{amount}")
-                        button.setMaximumWidth(42)
-                        button.setToolTip(f"Apply {amount} damage to {title.lower()}")
-                        button.clicked.connect(
-                            lambda _checked=False, s=self.slot, c=code, p=pool, a=amount:
-                            self.on_damage(s, c, p, a)
-                        )
-                        pool_box_layout.addWidget(button)
-                    for amount in (1, 3, 5, 10):
-                        button = QPushButton(f"−{amount}")
-                        button.setMaximumWidth(42)
-                        button.setToolTip(f"Restore {amount} {title.lower()} points")
-                        button.clicked.connect(
-                            lambda _checked=False, s=self.slot, c=code, p=pool, a=amount:
-                            self.on_damage(s, c, p, -a)
-                        )
-                        pool_box_layout.addWidget(button)
-                    pool_row.addWidget(pool_box)
+                armor_max = location.get("armor_max")
+                internal_max = location.get("internal_max")
+                armor_now = current.get("armor_current", armor_max)
+                internal_now = current.get("internal_current", internal_max)
+                pool_row.addWidget(QLabel(
+                    f"Armor: {armor_now}/{armor_max if armor_max is not None else '—'}"
+                    f"    Internal: {internal_now}/{internal_max if internal_max is not None else '—'}"
+                ))
+                for amount in (1, 3, 5, 10):
+                    button = QPushButton(f"−{amount}")
+                    button.setMaximumWidth(54)
+                    button.setToolTip(
+                        f"Apply {amount} damage to this location: armor first, "
+                        "then any remaining damage to internal structure."
+                    )
+                    button.clicked.connect(
+                        lambda _checked=False, s=self.slot, c=code, a=amount:
+                        self.adjust_location_damage(s, c, a)
+                    )
+                    pool_row.addWidget(button)
                 detail_layout.addLayout(pool_row)
 
                 slots = location.get("critical_slots", [])
@@ -598,6 +592,27 @@ class MainWindow(QMainWindow):
         set_battle_mech(self.active_battle, slot, None)
         self._render_lance()
         self._refresh_status(f"Cleared lance slot {slot}.")
+
+    def adjust_location_damage(self, slot: int, location: str, amount: int) -> None:
+        """Apply damage to a location's armor first, then internal structure."""
+        if self.active_battle is None:
+            return
+        mech = self.active_battle["mechs"][slot - 1]
+        if mech is None:
+            return
+        pools = mech["damage"].get("locations", {}).get(location)
+        if pools is None:
+            return
+        remaining = amount
+        armor = pools.get("armor_current")
+        if armor is not None and remaining > 0:
+            absorbed = min(armor, remaining)
+            adjust_damage(mech["damage"], location, "armor", -absorbed)
+            remaining -= absorbed
+        internal = pools.get("internal_current")
+        if internal is not None and remaining > 0:
+            adjust_damage(mech["damage"], location, "internal", -remaining)
+        self._render_lance()
 
     def adjust_mech_damage(self, slot: int, location: str, pool: str, delta: int) -> None:
         if self.active_battle is None:
