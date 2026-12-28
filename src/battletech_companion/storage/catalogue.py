@@ -26,16 +26,16 @@ class Catalogue:
             db.executescript(schema)
 
     def search_units(self, query: str = "") -> list[dict[str, Any]]:
-        pattern = f"%{query.strip()}%"
+        pattern = f"%{query.strip()}%"\n        match_all = not query.strip()
         with self.connect() as db:
             rows = db.execute(
                 """SELECT unit_id, chassis, variant, unit_type, tonnage, battle_value,
                           tech_base, introduction_year, record_sheet_status,
                           source_title, source_reference, verification_notes
                    FROM units
-                   WHERE ? = '%%' OR chassis LIKE ? OR variant LIKE ? OR unit_id LIKE ?
+                   WHERE ? OR chassis LIKE ? OR variant LIKE ? OR unit_id LIKE ?
                    ORDER BY chassis COLLATE NOCASE, variant COLLATE NOCASE""",
-                (pattern, pattern, pattern, pattern),
+                (match_all, pattern, pattern, pattern),
             ).fetchall()
         return [dict(row) for row in rows]
 
