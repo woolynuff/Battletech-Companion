@@ -103,7 +103,6 @@ def test_bundled_official_metadata_updates_all_existing_mechs_without_sheet_data
 
 
 def test_bundled_suggested_sheets_import_only_for_existing_catalogue_entries(tmp_path):
-    import json
     from pathlib import Path
 
     root = Path(__file__).parents[1]
