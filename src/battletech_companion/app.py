@@ -98,7 +98,7 @@ class UnitPicker(QDialog):
             f"Record sheet: {unit['record_sheet_status']} | "
             f"Locations: {len(unit['locations'])} | Weapons: {len(unit['weapons'])}\n"
             f"Record-sheet source: {unit.get('source_title') or 'Not recorded'}\n"
-            f"Metadata source: {unit.get('metadata_source_title') or 'Not recorded'}\\n"
+            f"Metadata source: {unit.get('metadata_source_title') or 'Not recorded'}\n"
             f"Metadata reference: {unit.get('metadata_source_reference') or 'Not recorded'}"
         )
 
