@@ -167,6 +167,11 @@ def test_suggested_record_sheet_status_is_preserved_and_visible_in_battle(tmp_pa
     catalogue = make_catalogue(tmp_path)
     sheet = sample_sheet()
     sheet["record_sheet_status"] = "suggested"
+    for location in sheet["locations"]:
+        for slot in location.get("critical_slots", []):
+            slot["verification_status"] = "unverified"
+    for weapon in sheet["weapons"]:
+        weapon["verification_status"] = "unverified"
     sheet["source_title"] = "Cross-referenced secondary-source suggestion"
     sheet["source_reference"] = "MegaMek MTF; Mordel canonical distribution"
     sheet["verification_notes"] = "Suggested only; not an official record sheet."
