@@ -144,7 +144,15 @@ def test_reselecting_same_mech_preserves_damage_and_reset_restores_sheet(tmp_pat
     battle = new_battle("core_2026")
     set_battle_mech(battle, 1, unit)
     adjust_damage(battle["mechs"][0]["damage"], "CT", "armor", -10)
+    unit["locations"].append({
+        "location_code": "HD",
+        "location_name": "Head",
+        "armor_max": 9,
+        "internal_max": 3,
+        "critical_slots": [{"slot_number": 1, "equipment": "Cockpit"}],
+    })
     set_battle_mech(battle, 1, unit)
     assert battle["mechs"][0]["damage"]["locations"]["CT"]["armor_current"] == 22
+    assert battle["mechs"][0]["damage"]["locations"]["HD"]["armor_current"] == 9
     reset_mech_damage(battle, 1)
     assert battle["mechs"][0]["damage"]["locations"]["CT"]["armor_current"] == 32
