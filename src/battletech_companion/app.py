@@ -423,7 +423,6 @@ class MainWindow(QMainWindow):
         except KeyError as exc:
             QMessageBox.warning(self, "Critical slot unavailable", str(exc))
             return
-        self._render_lance()
 
     def reset_mech(self, slot: int) -> None:
         if self.active_battle is None:
