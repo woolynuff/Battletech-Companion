@@ -52,6 +52,7 @@ from battletech_companion.pdf_import import (
     build_record_sheet_template, extract_pdf_text, parse_record_sheet_json,
 )
 from battletech_companion.record_sheet import validate_record_sheet
+from battletech_companion.rules.psr import new_phase
 from battletech_companion.rules.gator import (
     AttackerMovement, GatorInput, Modifier, WeaponRanges, calculate_gator,
     two_d6_probability,
@@ -251,11 +252,137 @@ class GatorDialog(QDialog):
         self.breakdown.setText("\n".join(lines))
 
 
+
+class PSRDialog(QDialog):
+    """Manual PSR worksheet using physical dice and the PSR rules engine."""
+
+    def __init__(self, piloting_skill: int = 5, parent=None) -> None:
+        super().__init__(parent)
+        self.setWindowTitle("PSR — Piloting Skill Roll")
+        self.setMinimumWidth(520)
+        self.phase = new_phase("current_phase", piloting_skill)
+        self.pending_records = []
+        root = QVBoxLayout(self)
+        intro = QLabel(
+            "Track PSR events for one phase. Add each trigger and its modifier; "
+            "all phase-end PSRs use the final cumulative modifier. Roll physical 2D6."
+        )
+        intro.setWordWrap(True)
+        root.addWidget(intro)
+
+        form = QFormLayout()
+        self.piloting_skill = QSpinBox()
+        self.piloting_skill.setRange(0, 20)
+        self.piloting_skill.setValue(piloting_skill)
+        self.phase_name = QLineEdit("Current phase")
+        form.addRow("Phase:", self.phase_name)
+        form.addRow("Piloting skill:", self.piloting_skill)
+        root.addLayout(form)
+
+        damage_group = QGroupBox("Damage received this phase")
+        damage_form = QFormLayout(damage_group)
+        self.damage = QSpinBox()
+        self.damage.setRange(0, 999)
+        self.damage.setSingleStep(5)
+        damage_form.addRow("Total damage:", self.damage)
+        damage_form.addRow(QLabel("Current engine: one +1 PSR when phase damage reaches 20."))
+        root.addWidget(damage_group)
+
+        trigger_group = QGroupBox("Other PSR trigger")
+        trigger_form = QFormLayout(trigger_group)
+        self.trigger_name = QLineEdit()
+        self.trigger_name.setPlaceholderText("e.g. Leg actuator damaged")
+        self.trigger_modifier = QSpinBox()
+        self.trigger_modifier.setRange(-20, 20)
+        self.automatic_fall = QCheckBox("Automatic fall — no roll can prevent it")
+        trigger_form.addRow("Event:", self.trigger_name)
+        trigger_form.addRow("Modifier:", self.trigger_modifier)
+        trigger_form.addRow(self.automatic_fall)
+        root.addWidget(trigger_group)
+
+        add = QPushButton("Build Phase PSRs")
+        add.clicked.connect(self.update_phase)
+        root.addWidget(add)
+        self.summary = QLabel("Enter phase events, then build the PSR list.")
+        self.summary.setWordWrap(True)
+        root.addWidget(self.summary)
+
+        resolve_row = QHBoxLayout()
+        self.dice = QSpinBox()
+        self.dice.setRange(2, 12)
+        self.dice.setValue(7)
+        self.resolve_button = QPushButton("Resolve Next PSR")
+        self.resolve_button.setEnabled(False)
+        self.resolve_button.clicked.connect(self.resolve)
+        resolve_row.addWidget(QLabel("Physical 2D6 result:"))
+        resolve_row.addWidget(self.dice)
+        resolve_row.addWidget(self.resolve_button)
+        root.addLayout(resolve_row)
+        self.outcome = QLabel("No roll entered.")
+        self.outcome.setWordWrap(True)
+        root.addWidget(self.outcome)
+        close = QPushButton("Close")
+        close.clicked.connect(self.accept)
+        root.addWidget(close)
+
+    def update_phase(self) -> None:
+        try:
+            phase = new_phase(self.phase_name.text().strip() or "current_phase",
+                              self.piloting_skill.value())
+            phase.record_damage(self.damage.value())
+            if self.trigger_name.text().strip():
+                phase.add_trigger(
+                    self.trigger_name.text().strip(),
+                    self.trigger_modifier.value(),
+                    automatic_fall=self.automatic_fall.isChecked(),
+                )
+            records = phase.finalize()
+        except (ValueError, RuntimeError) as exc:
+            QMessageBox.warning(self, "PSR input", str(exc))
+            return
+        self.phase = phase
+        self.pending_records = list(records)
+        if not records:
+            self.summary.setText("No PSR was triggered in this phase.")
+            self.resolve_button.setEnabled(False)
+            return
+        lines = [
+            f"{index + 1}. {record.trigger} — target {record.target_number}+ "
+            f"(cumulative modifier {record.cumulative_modifier:+d})"
+            for index, record in enumerate(records)
+        ]
+        lines += [
+            "All listed PSRs use the final cumulative phase modifier.",
+            "Rule profile is provisional; confirm the applicable rulebook."
+        ]
+        self.summary.setText("\n".join(lines))
+        self.resolve_button.setEnabled(True)
+        self.outcome.setText("Enter a physical 2D6 result to resolve the next PSR.")
+
+    def resolve(self) -> None:
+        if not self.pending_records:
+            return
+        record = self.pending_records.pop(0)
+        try:
+            result = self.phase.resolve(record, self.dice.value())
+        except (ValueError, RuntimeError) as exc:
+            QMessageBox.warning(self, "PSR resolution", str(exc))
+            return
+        status = "AUTOMATIC FALL" if record.automatic_fall else (
+            "SUCCESS" if result.success else "FAILED — resolve the fall under the rules"
+        )
+        self.outcome.setText(
+            f"{record.trigger}: rolled {self.dice.value()} vs {record.target_number}+ — {status}. "
+            f"{len(self.pending_records)} PSR(s) remain."
+        )
+        self.resolve_button.setEnabled(bool(self.pending_records))
+
+
 class MechSlot(QWidget):
     """One lance slot with a snapshot-backed record sheet and damage controls."""
 
     def __init__(self, slot: int, on_choose, on_clear, on_damage, on_location_damage,
-                 on_critical, on_reset, on_gator, parent=None) -> None:
+                 on_critical, on_reset, on_gator, on_psr, parent=None) -> None:
         super().__init__(parent)
         self.slot = slot
         self.selected_location_code: str | None = None
@@ -266,6 +393,7 @@ class MechSlot(QWidget):
         self.on_critical = on_critical
         self.on_reset = on_reset
         self.on_gator = on_gator
+        self.on_psr = on_psr
         layout = QVBoxLayout(self)
         self.title = QLabel(f"Active Lance Slot {slot}")
         self.title.setStyleSheet("font-weight: bold; font-size: 16px;")
@@ -355,6 +483,9 @@ class MechSlot(QWidget):
         gator_button = QPushButton("GATOR — Calculate To-Hit %")
         gator_button.clicked.connect(lambda: self.on_gator(self.slot))
         weapon_layout.addWidget(gator_button)
+        psr_button = QPushButton("PSR — Piloting Skill Roll")
+        psr_button.clicked.connect(lambda: self.on_psr(self.slot))
+        weapon_layout.addWidget(psr_button)
         self.sheet_layout.addWidget(weapon_group)
 
 
@@ -1175,7 +1306,7 @@ class MainWindow(QMainWindow):
             slot_widget = MechSlot(
                 index, self.choose_mech, self.clear_mech, self.adjust_mech_damage,
                 self.adjust_location_damage, self.toggle_critical, self.reset_mech,
-                self.open_gator,
+                self.open_gator, self.open_psr,
             )
             self.slots.append(slot_widget)
             self.tabs.addTab(slot_widget, f"Mech {index}")
@@ -1259,6 +1390,14 @@ class MainWindow(QMainWindow):
             QMessageBox.information(self, "No BattleMech selected", "Select a BattleMech before calculating an attack.")
             return
         GatorDialog(self).exec()
+
+    def open_psr(self, slot: int) -> None:
+        mech = self.active_battle["mechs"][slot - 1] if self.active_battle else None
+        if mech is None:
+            QMessageBox.information(self, "No BattleMech selected", "Select a BattleMech before tracking a PSR.")
+            return
+        # Pilot skill is entered here until pilot settings are stored in battle state.
+        PSRDialog(parent=self).exec()
 
     def adjust_location_damage(self, slot: int, location: str, amount: int) -> None:
         """Apply damage to a location's armor first, then internal structure."""
