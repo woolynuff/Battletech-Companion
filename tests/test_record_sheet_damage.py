@@ -157,6 +157,7 @@ def test_reselecting_same_mech_preserves_damage_and_reset_restores_sheet(tmp_pat
     set_battle_mech(battle, 1, unit)
     assert battle["mechs"][0]["damage"]["locations"]["CT"]["armor_current"] == 22
     assert battle["mechs"][0]["damage"]["locations"]["HD"]["armor_current"] == 9
+    assert len(battle["mechs"][0]["damage"]["history"]) == 1
     reset_mech_damage(battle, 1)
     assert battle["mechs"][0]["damage"]["locations"]["CT"]["armor_current"] == 32
     assert battle["mechs"][0]["damage"]["history"][-1]["type"] == "reset"
