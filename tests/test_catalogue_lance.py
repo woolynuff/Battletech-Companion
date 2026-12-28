@@ -103,27 +103,54 @@ def test_bundled_official_metadata_updates_all_existing_mechs_without_sheet_data
     assert jenner["record_sheet_status"] == "unverified"
 
 
-def test_bundled_suggested_sheets_import_only_for_existing_catalogue_entries(tmp_path):
+def test_bundled_record_sheets_import_all_catalogue_entries_and_are_idempotent(tmp_path):
+    import json
     from pathlib import Path
 
     root = Path(__file__).parents[1]
     catalogue = Catalogue(
-        tmp_path / "suggested-sheets.sqlite3",
+        tmp_path / "record-sheets.sqlite3",
         root / "src" / "battletech_companion" / "storage" / "schema.sql",
     )
     starter = root / "src" / "battletech_companion" / "storage" / "starter_catalogue.json"
-    suggestions_path = (
+    sheets_path = (
         root / "src" / "battletech_companion" / "storage" / "suggested_record_sheets.json"
     )
     catalogue.seed_if_empty(starter)
-    assert catalogue.import_bundled_record_sheets(suggestions_path) == 7
-    assert catalogue.import_bundled_record_sheets(suggestions_path) == 0
+    sheets = json.loads(sheets_path.read_text(encoding="utf-8"))
+    assert len(sheets) == 39
+    assert {sheet["unit_id"] for sheet in sheets} == {
+        unit["unit_id"] for unit in json.loads(starter.read_text(encoding="utf-8"))
+    }
+
+    # Simulate an older local database that already has a suggested sheet.
+    old_suggestion = next(
+        dict(sheet) for sheet in sheets if sheet["unit_id"] == "griffin-grf-1s"
+    )
+    old_suggestion["record_sheet_status"] = "suggested"
+    for weapon in old_suggestion.get("weapons", []):
+        weapon["verification_status"] = "unverified"
+    catalogue.import_record_sheet(old_suggestion)
+    assert catalogue.get_unit("griffin-grf-1s")["record_sheet_status"] == "suggested"
+
+    assert catalogue.import_bundled_record_sheets(sheets_path) == 39
+    assert catalogue.import_bundled_record_sheets(sheets_path) == 0
 
     locust = catalogue.get_unit("locust-lct-1e")
-    assert locust["record_sheet_status"] == "suggested"
+    assert locust["record_sheet_status"] == "verified"
     assert len(locust["locations"]) == 11
     assert len(locust["weapons"]) == 4
-    assert locust["locations"][0]["critical_slots"][0]["verification_status"] == "unverified"
+    assert locust["locations"][0]["critical_slots"][0]["verification_status"] == "verified"
+
+    # The newer official partial sheet replaces an older secondary suggestion.
     griffin = catalogue.get_unit("griffin-grf-1s")
-    assert griffin["record_sheet_status"] == "suggested"
-    assert catalogue.get_unit("griffin-grf-1n")["record_sheet_status"] == "unverified"
+    assert griffin["record_sheet_status"] == "partial"
+    assert len(griffin["weapons"]) == 3
+    assert catalogue.get_unit("griffin-grf-1n")["record_sheet_status"] == "partial"
+
+    # All official partial sheets include the base damage and weapon data.
+    for unit in catalogue.search_units():
+        if unit["record_sheet_status"] == "partial":
+            assert unit["locations"]
+            assert unit["weapons"]
+            assert all(location["armor_max"] is not None for location in unit["locations"])
