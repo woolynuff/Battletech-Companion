@@ -14,8 +14,8 @@ def validate_record_sheet(data: Any) -> dict[str, Any]:
         raise TypeError("Record sheet unit_id must be a string.")
     if not data["unit_id"].strip():
         raise ValueError("Record sheet requires a non-empty unit_id.")
-    if data.get("record_sheet_status") not in {"verified", "partial"}:
-        raise ValueError("Imported record sheets must be marked verified or partial.")
+    if data.get("record_sheet_status") not in {"verified", "partial", "suggested"}:
+        raise ValueError("Imported record sheets must be marked verified, partial, or suggested.")
     for field in ("source_title", "source_reference"):
         if not isinstance(data.get(field), str) or not data[field].strip():
             raise ValueError(f"Record sheet requires a non-empty {field} for provenance.")
