@@ -22514,7 +22514,7 @@
           },
           {
             "slot_number": 4,
-            "equipment": "Hand Actuator",
+            "equipment": "Medium Laser",
             "source_reference": "https://masterunitlist.battletech.com/units/trebuchet-tbt-5n/record-sheet.pdf?v=a505321e0f1f",
             "verification_status": "verified"
           },
@@ -22526,7 +22526,7 @@
           },
           {
             "slot_number": 6,
-            "equipment": "Medium Laser",
+            "equipment": "Roll Again",
             "source_reference": "https://masterunitlist.battletech.com/units/trebuchet-tbt-5n/record-sheet.pdf?v=a505321e0f1f",
             "verification_status": "verified"
           },
@@ -23763,19 +23763,19 @@
           },
           {
             "slot_number": 4,
-            "equipment": "Hand Actuator",
-            "source_reference": "https://masterunitlist.battletech.com/units/firestarter-fs9-h/record-sheet.pdf?v=344ffaee5bb8",
-            "verification_status": "verified"
-          },
-          {
-            "slot_number": 5,
             "equipment": "Medium Laser",
             "source_reference": "https://masterunitlist.battletech.com/units/firestarter-fs9-h/record-sheet.pdf?v=344ffaee5bb8",
             "verification_status": "verified"
           },
           {
-            "slot_number": 6,
+            "slot_number": 5,
             "equipment": "Flamer",
+            "source_reference": "https://masterunitlist.battletech.com/units/firestarter-fs9-h/record-sheet.pdf?v=344ffaee5bb8",
+            "verification_status": "verified"
+          },
+          {
+            "slot_number": 6,
+            "equipment": "Roll Again",
             "source_reference": "https://masterunitlist.battletech.com/units/firestarter-fs9-h/record-sheet.pdf?v=344ffaee5bb8",
             "verification_status": "verified"
           },
@@ -23843,19 +23843,19 @@
           },
           {
             "slot_number": 4,
-            "equipment": "Hand Actuator",
-            "source_reference": "https://masterunitlist.battletech.com/units/firestarter-fs9-h/record-sheet.pdf?v=344ffaee5bb8",
-            "verification_status": "verified"
-          },
-          {
-            "slot_number": 5,
             "equipment": "Medium Laser",
             "source_reference": "https://masterunitlist.battletech.com/units/firestarter-fs9-h/record-sheet.pdf?v=344ffaee5bb8",
             "verification_status": "verified"
           },
           {
-            "slot_number": 6,
+            "slot_number": 5,
             "equipment": "Flamer",
+            "source_reference": "https://masterunitlist.battletech.com/units/firestarter-fs9-h/record-sheet.pdf?v=344ffaee5bb8",
+            "verification_status": "verified"
+          },
+          {
+            "slot_number": 6,
+            "equipment": "Roll Again",
             "source_reference": "https://masterunitlist.battletech.com/units/firestarter-fs9-h/record-sheet.pdf?v=344ffaee5bb8",
             "verification_status": "verified"
           },
