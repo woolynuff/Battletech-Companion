@@ -1282,9 +1282,6 @@ class PdfRecordSheetImportDialog(QDialog):
             QMessageBox.critical(self, "Record-sheet import failed", str(exc))
             return
         self.accept()
-lf, "Record-sheet import failed", str(exc))
-            return
-        self.accept()
 
 
 class MainWindow(QMainWindow):
