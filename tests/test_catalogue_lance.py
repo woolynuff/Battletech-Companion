@@ -130,6 +130,9 @@ def test_bundled_record_sheets_import_all_catalogue_entries_and_are_idempotent(t
     old_suggestion["record_sheet_status"] = "suggested"
     for weapon in old_suggestion.get("weapons", []):
         weapon["verification_status"] = "unverified"
+    for location in old_suggestion.get("locations", []):
+        for slot in location.get("critical_slots", []):
+            slot["verification_status"] = "unverified"
     catalogue.import_record_sheet(old_suggestion)
     assert catalogue.get_unit("griffin-grf-1s")["record_sheet_status"] == "suggested"
 
