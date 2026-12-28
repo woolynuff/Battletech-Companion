@@ -194,6 +194,69 @@ class MechSlot(QWidget):
             source_label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
             self.sheet_layout.addWidget(source_label)
 
+        details_data = sheet.get("details") or {}
+        if details_data:
+            specs_group = QGroupBox("Record-Sheet Specifications")
+            specs_layout = QGridLayout(specs_group)
+            row = 0
+            engine = details_data.get("engine") or {}
+            engine_text = (
+                f"{engine.get('rating', '?')} {engine.get('type', 'Engine')}"
+                if engine else details_data.get("engine_type", "Unknown")
+            )
+            specs_layout.addWidget(QLabel("Engine:"), row, 0)
+            specs_layout.addWidget(QLabel(str(engine_text)), row, 1)
+            row += 1
+            movement = details_data.get("movement") or {}
+            movement_text = (
+                f"Walk {movement.get('walking', '?')}  |  "
+                f"Run {movement.get('running', '?')}  |  "
+                f"Jump {movement.get('jumping', '?')}"
+            )
+            specs_layout.addWidget(QLabel("Movement:"), row, 0)
+            specs_layout.addWidget(QLabel(movement_text), row, 1)
+            row += 1
+            heat = details_data.get("heat") or {}
+            heat_text = (
+                f"{heat.get('single_heat_sinks', details_data.get('single_heat_sinks', '?'))} "
+                f"single heat sinks  |  "
+                f"Dissipation {heat.get('dissipation', details_data.get('heat_dissipation', '?'))} "
+                f"per turn  |  "
+                f"Max heat {heat.get('maximum_heat', details_data.get('maximum_heat', '?'))}"
+            )
+            specs_layout.addWidget(QLabel("Heat:"), row, 0)
+            specs_layout.addWidget(QLabel(heat_text), row, 1)
+            row += 1
+            specs_layout.addWidget(QLabel("Armor / Structure:"), row, 0)
+            specs_layout.addWidget(QLabel(
+                f"{details_data.get('armor_type', 'Unknown')} armor  |  "
+                f"{details_data.get('internal_structure_type', 'Unknown')} internal structure"
+            ), row, 1)
+            row += 1
+            heat_scale = heat.get("heat_scale", [])
+            if heat_scale:
+                heat_label = QLabel("Heat Scale: " + "  |  ".join(
+                    f"{entry.get('level')}: {entry.get('effect')}" for entry in heat_scale
+                ))
+                heat_label.setWordWrap(True)
+                specs_layout.addWidget(heat_label, row, 0, 1, 2)
+                row += 1
+            physical = details_data.get("physical_attacks", [])
+            if physical:
+                physical_label = QLabel("Physical Attacks: " + "  |  ".join(
+                    f"{entry.get('attack')}: {entry.get('damage', '?')}"
+                    for entry in physical
+                ))
+                physical_label.setWordWrap(True)
+                specs_layout.addWidget(physical_label, row, 0, 1, 2)
+                row += 1
+            note = details_data.get("record_sheet_data_note")
+            if note:
+                note_label = QLabel(note)
+                note_label.setWordWrap(True)
+                specs_layout.addWidget(note_label, row, 0, 1, 2)
+            self.sheet_layout.addWidget(specs_group)
+
         locations = sheet.get("locations", [])
         if not locations:
             missing = QLabel(
