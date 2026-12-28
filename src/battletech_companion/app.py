@@ -285,7 +285,17 @@ class MechSlot(QWidget):
                     current_slots = critical_state.get(code, {})
                     for critical in slots:
                         number = critical["slot_number"]
-                        equipment = critical.get("equipment") or "Empty / unspecified"
+                        equipment = critical.get("equipment")
+                        if equipment is None or not str(equipment).strip():
+                            # Classic BattleTech empty critical slots are rerolled;
+                            # they are not components that can be marked destroyed.
+                            roll_again = QLabel(f"{number}: Roll Again")
+                            roll_again.setStyleSheet(
+                                "QLabel { color: #6e695f; font-style: italic; padding: 3px; }"
+                            )
+                            grid.addWidget(roll_again, row, 0, 1, 3)
+                            row += 1
+                            continue
                         verification = (
                             "suggested" if status == "suggested"
                             else critical.get("verification_status", "unverified")
