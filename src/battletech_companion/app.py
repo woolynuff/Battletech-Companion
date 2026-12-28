@@ -244,73 +244,104 @@ class MechSlot(QWidget):
                 code = location["location_code"]
                 name = location["location_name"]
                 current = current_locations.get(code, {})
-                group = QGroupBox(name)
-                grid = QGridLayout(group)
-                grid.addWidget(QLabel("Track"), 0, 0)
-                grid.addWidget(QLabel("Current / Maximum"), 0, 1)
-                grid.addWidget(QLabel("Adjust"), 0, 2)
-                row = 1
+
+                # Keep the location name, current pools, and damage buttons visible
+                # while allowing the detailed critical-slot section to collapse.
+                panel = QGroupBox()
+                panel_layout = QVBoxLayout(panel)
+                header = QHBoxLayout()
+                details_button = QPushButton(f"▶ {name} ({code})")
+                details_button.setCheckable(True)
+                details_button.setChecked(False)
+                details_button.setMinimumWidth(150)
+                header.addWidget(details_button)
+
+                details_button.setStyleSheet(
+                    "QPushButton { text-align: left; font-weight: bold; "
+                    "border: none; padding: 4px; }"
+                )
+
                 for pool, title in (("armor", "Armor"), ("internal", "Internal")):
                     maximum = location.get(f"{pool}_max")
                     value = current.get(f"{pool}_current", maximum)
-                    grid.addWidget(QLabel(title), row, 0)
-                    display = "Unknown" if maximum is None else f"{value} / {maximum}"
-                    grid.addWidget(QLabel(display), row, 1)
-                    controls = QHBoxLayout()
+                    health = "Unknown" if maximum is None else f"{value}/{maximum}"
+                    health_label = QLabel(f"{title}: {health}")
+                    health_label.setMinimumWidth(90)
+                    header.addWidget(health_label)
+
                     if maximum is not None:
                         for amount in (1, 3, 5, 10):
                             button = QPushButton(f"+{amount}")
-                            button.setMaximumWidth(42)
+                            button.setMaximumWidth(38)
+                            button.setToolTip(f"Add {amount} {title.lower()} points")
                             button.clicked.connect(
                                 lambda _checked=False, s=self.slot, c=code, p=pool, a=amount:
                                 self.on_damage(s, c, p, a)
                             )
-                            controls.addWidget(button)
+                            header.addWidget(button)
                         for amount in (1, 3, 5, 10):
                             button = QPushButton(f"−{amount}")
-                            button.setMaximumWidth(42)
+                            button.setMaximumWidth(38)
+                            button.setToolTip(f"Remove {amount} {title.lower()} points")
                             button.clicked.connect(
                                 lambda _checked=False, s=self.slot, c=code, p=pool, a=amount:
                                 self.on_damage(s, c, p, -a)
                             )
-                            controls.addWidget(button)
-                    else:
-                        controls.addWidget(QLabel("Not supplied"))
-                    grid.addLayout(controls, row, 2)
-                    row += 1
+                            header.addWidget(button)
+                header.addStretch(1)
+                panel_layout.addLayout(header)
+
+                details = QWidget()
+                details_layout = QVBoxLayout(details)
+                details_layout.setContentsMargins(8, 2, 8, 6)
+                details_layout.addWidget(QLabel(
+                    f"Armor: {current.get('armor_current', location.get('armor_max'))} / "
+                    f"{location.get('armor_max') if location.get('armor_max') is not None else 'Unknown'}"
+                ))
+                details_layout.addWidget(QLabel(
+                    f"Internal: {current.get('internal_current', location.get('internal_max'))} / "
+                    f"{location.get('internal_max') if location.get('internal_max') is not None else 'Unknown'}"
+                ))
+
                 slots = location.get("critical_slots", [])
                 if slots:
-                    grid.addWidget(QLabel("Critical slots"), row, 0, 1, 3)
-                    row += 1
+                    details_layout.addWidget(QLabel("Critical slots"))
                     current_slots = critical_state.get(code, {})
                     for critical in slots:
                         number = critical["slot_number"]
                         equipment = critical.get("equipment")
                         if equipment is None or not str(equipment).strip():
-                            # Classic BattleTech empty critical slots are rerolled;
-                            # they are not components that can be marked destroyed.
                             roll_again = QLabel(f"{number}: Roll Again")
                             roll_again.setStyleSheet(
                                 "QLabel { color: #6e695f; font-style: italic; padding: 3px; }"
                             )
-                            grid.addWidget(roll_again, row, 0, 1, 3)
-                            row += 1
+                            details_layout.addWidget(roll_again)
                             continue
                         verification = (
                             "suggested" if status == "suggested"
                             else critical.get("verification_status", "unverified")
                         )
-                        checkbox = QCheckBox(
-                            f"{number}: {equipment} [{verification}]"
-                        )
+                        checkbox = QCheckBox(f"{number}: {equipment} [{verification}]")
                         checkbox.setChecked(bool(current_slots.get(str(number), False)))
                         checkbox.toggled.connect(
                             lambda checked, s=self.slot, c=code, n=number:
                             self.on_critical(s, c, n, checked)
                         )
-                        grid.addWidget(checkbox, row, 0, 1, 3)
-                        row += 1
-                self.sheet_layout.addWidget(group)
+                        details_layout.addWidget(checkbox)
+                else:
+                    details_layout.addWidget(QLabel("No critical-slot data supplied."))
+
+                details.setVisible(False)
+                details_button.toggled.connect(
+                    lambda expanded, target=details, button=details_button,
+                    label=name, location_code=code:
+                    (target.setVisible(expanded),
+                     button.setText(
+                         f"{'▼' if expanded else '▶'} {label} ({location_code})"
+                     ))
+                )
+                panel_layout.addWidget(details)
+                self.sheet_layout.addWidget(panel)
 
         weapons = sheet.get("weapons", [])
         weapon_group = QGroupBox("Record-sheet weapons")
