@@ -787,6 +787,13 @@ class MechSlot(QWidget):
             self.create_template()
         else:
             self.review.setText("No existing catalogue variants are available to import.")
+        for table in (self.location_table, self.weapon_table, self.critical_table):
+            table.itemChanged.connect(self._invalidate_review)
+            table.model().rowsInserted.connect(self._invalidate_review)
+            table.model().rowsRemoved.connect(self._invalidate_review)
+        self.source_title.textChanged.connect(self._invalidate_review)
+        self.source_reference.textChanged.connect(self._invalidate_review)
+        self.status_picker.currentIndexChanged.connect(self._invalidate_review)
 
         try:
             self.extracted_text, self.page_count = extract_pdf_text(self.pdf_path)
@@ -1034,6 +1041,12 @@ class MechSlot(QWidget):
         except (ValueError, TypeError, KeyError) as exc:
             self.review.setText(f"NOT READY — {exc}")
             self._reviewed_payload = None
+
+    def _invalidate_review(self, *_args) -> None:
+        self._reviewed_payload = None
+        self.import_button.setEnabled(False)
+        if self.verify_check.isChecked():
+            self.verify_check.setChecked(False)
 
     def _update_import_enabled(self, checked: bool) -> None:
         self.import_button.setEnabled(
