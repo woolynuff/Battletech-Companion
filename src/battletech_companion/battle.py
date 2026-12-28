@@ -61,7 +61,7 @@ def validate_battle(data: Any) -> dict[str, Any]:
         if not isinstance(mech, dict) or not isinstance(mech.get("unit_id"), str) or not mech["unit_id"]:
             raise ValueError(f"Mech slot {index} must contain a catalogue unit ID or be empty.")
         if not isinstance(mech.get("chassis"), str) or not isinstance(mech.get("variant"), str):
-            raise ValueError(f"Mech slot {index} is missing its chassis/variant snapshot.")
+            raise TypeError(f"Mech slot {index} chassis and variant must be strings.")
         if "damage" in mech and not isinstance(mech["damage"], dict):
             raise ValueError(f"Mech slot {index} has invalid damage state.")
     return data
