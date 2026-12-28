@@ -1,0 +1,1 @@
+"""Classic BattleTech rules engines."""
