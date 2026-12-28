@@ -171,9 +171,9 @@ class MechSlot(QWidget):
         self.sheet_layout.addWidget(QLabel(f"Record sheet: {status} — {source}"))
         if status == "suggested":
             warning = QLabel(
-                "SUGGESTED DATA — cross-referenced secondary sources, not an official "
-                "record sheet. Treat these values as provisional; they are not an "
-                "authoritative rules source."
+                "SUGGESTED DATA — cross-referenced secondary sources; not verified against a "
+                "direct official Catalyst source. Treat these values as provisional, "
+                "not as an authoritative rules source."
             )
             warning.setWordWrap(True)
             warning.setStyleSheet("QLabel { color: #a66a00; font-weight: bold; }")
