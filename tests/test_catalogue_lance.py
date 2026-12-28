@@ -97,6 +97,7 @@ def test_bundled_official_metadata_updates_all_existing_mechs_without_sheet_data
     assert atlas["tonnage"] == 100
     assert atlas["battle_value"] == 1897
     assert atlas["metadata_source_title"] == "Catalyst Game Labs Master Unit List — unit detail page"
+    assert atlas["source_title"] is None
     jenner = catalogue.get_unit("jenner-jnr-7d")
     assert jenner["variant"] == "JR7-D"
     assert jenner["record_sheet_status"] == "unverified"
