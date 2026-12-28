@@ -499,8 +499,13 @@ class MechSlot(QWidget):
 
     def _handle_image_reply(self, reply, unit_id: str, stage: str) -> None:
         data = bytes(reply.readAll())
+        request_error = reply.error()
+        error_text = reply.errorString()
         reply.deleteLater()
         if unit_id != self._image_unit_id:
+            return
+        if request_error:
+            self.mech_image.setText(f"Image load failed: {error_text}")
             return
         if stage == "page":
             import re
