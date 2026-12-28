@@ -1,11 +1,10 @@
 """GATOR attack target-number calculator.
 
-The engine is intentionally data-driven: it performs arithmetic and validates inputs,
-while weapon statistics and optional/advanced modifiers must come from verified data.
-The standard movement and range modifiers below are based on Catalyst's official
-Classic BattleTech A Game of Armored Combat reference card (7th printing).
-They are isolated in a named profile so a Total Warfare/Core Rulebook profile can
-replace them without changing the calculation engine.
+The engine is data-driven: it performs arithmetic and validates inputs, while weapon
+statistics and optional/advanced modifiers must come from verified data. The baseline
+modifier table is taken from Catalyst's official AGoAC reference card (7th printing).
+It has NOT yet been reconciled with this project's designated Total Warfare profile,
+so results are explicitly non-authoritative pending that cross-check.
 """
 from __future__ import annotations
 
@@ -28,6 +27,9 @@ class RangeBracket(str, Enum):
     LONG = "long"
 
 
+PROFILE_NAME = "agoc_reference_card_7th_printing"
+PROFILE_AUTHORITY_VERIFIED = False
+
 ATTACKER_MOVEMENT_MODIFIERS = {
     AttackerMovement.STATIONARY: 0,
     AttackerMovement.WALKING: 1,
@@ -36,16 +38,8 @@ ATTACKER_MOVEMENT_MODIFIERS = {
     AttackerMovement.PRONE: 2,
 }
 
-# Classic BattleTech AGoAC Reference Card, 7th printing.
-# Target movement is based on hexes moved; jumping adds +1.
 TARGET_MOVEMENT_BANDS = (
-    (2, 0),
-    (4, 1),
-    (6, 2),
-    (9, 3),
-    (17, 4),
-    (24, 5),
-    (None, 6),
+    (2, 0), (4, 1), (6, 2), (9, 3), (17, 4), (24, 5), (None, 6),
 )
 
 RANGE_MODIFIERS = {
@@ -103,7 +97,7 @@ class GatorResult:
     valid: bool
     message: str
     all_modifiers_verified: bool
-    profile: str = "agoc_reference_card_7th_printing"
+    profile: str = PROFILE_NAME
 
 
 def target_movement_modifier(hexes_moved: int, jumped: bool = False) -> int:
@@ -138,7 +132,7 @@ def calculate_gator(data: GatorInput) -> GatorResult:
     if data.range_hexes < 1:
         raise ValueError("Range must be at least one hex.")
     if not data.line_of_sight_clear:
-        return GatorResult(None, (), False, "Line of sight is blocked.", data.weapon_ranges.verified)
+        return GatorResult(None, (), False, "Line of sight is blocked.", False)
 
     components: list[Modifier] = [
         Modifier("Gunnery skill", data.gunnery, "Pilot skill setting", True),
@@ -153,31 +147,45 @@ def calculate_gator(data: GatorInput) -> GatorResult:
     if data.target_immobile:
         components.append(Modifier("Immobile target", -4, "Catalyst AGoAC Reference Card", True))
     else:
-        tmm = target_movement_modifier(data.target_hexes_moved, data.target_jumped)
-        components.append(Modifier("Target movement", tmm, "Catalyst AGoAC Reference Card", True))
+        components.append(Modifier(
+            "Target movement",
+            target_movement_modifier(data.target_hexes_moved, data.target_jumped),
+            "Catalyst AGoAC Reference Card, 7th printing",
+            True,
+        ))
 
     try:
-        bracket, range_mod = range_bracket_and_modifier(data.range_hexes, data.weapon_ranges)
+        bracket, _ = range_bracket_and_modifier(data.range_hexes, data.weapon_ranges)
     except ValueError as exc:
         return GatorResult(None, tuple(components), False, str(exc), False)
 
-    base_range_mod = RANGE_MODIFIERS[bracket]
-    components.append(Modifier(f"Range ({bracket.value})", base_range_mod,
-                               "Catalyst AGoAC Reference Card", True))
+    components.append(Modifier(
+        f"Range ({bracket.value})",
+        RANGE_MODIFIERS[bracket],
+        "Catalyst AGoAC Reference Card, 7th printing",
+        True,
+    ))
     minimum_mod = max(0, data.weapon_ranges.minimum - data.range_hexes + 1)
     if minimum_mod:
-        components.append(Modifier("Minimum range", minimum_mod,
-                                   "Minimum range formula; verify against selected rules profile",
-                                   data.weapon_ranges.verified))
+        components.append(Modifier(
+            "Minimum range",
+            minimum_mod,
+            "Minimum-range formula; awaiting selected-profile verification",
+            False,
+        ))
 
     components.extend(data.other_modifiers)
     total = sum(item.value for item in components)
-    verified = all(item.verified for item in components) and data.weapon_ranges.verified
+    verified = (
+        PROFILE_AUTHORITY_VERIFIED
+        and all(item.verified for item in components)
+        and data.weapon_ranges.verified
+    )
     return GatorResult(
         total,
         tuple(components),
         True,
-        "Target number calculated. Confirm the selected rules profile and all source data.",
+        "Calculated using the AGoAC reference-card baseline; not yet authoritative for the project's Total Warfare profile.",
         verified,
     )
 
