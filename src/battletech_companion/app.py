@@ -8,7 +8,8 @@ import sys
 from pathlib import Path
 
 from PySide6.QtCore import QSettings, QStandardPaths, Qt, QUrl
-from PySide6.QtGui import QAction, QActionGroup, QDesktopServices
+from PySide6.QtGui import QAction, QActionGroup, QDesktopServices, QPixmap, QImage
+from PySide6.QtNetwork import QNetworkAccessManager, QNetworkRequest
 from pypdf.errors import PdfReadError
 
 from PySide6.QtWidgets import (
@@ -400,9 +401,26 @@ class MechSlot(QWidget):
         self.title = QLabel(f"Active Lance Slot {slot}")
         self.title.setStyleSheet("font-weight: bold; font-size: 16px;")
         layout.addWidget(self.title)
+        header = QHBoxLayout()
         self.identity = QLabel("Empty — choose a BattleMech from the catalogue.")
         self.identity.setWordWrap(True)
-        layout.addWidget(self.identity)
+        self.identity.setMinimumHeight(76)
+        header.addWidget(self.identity, 3)
+        self.mech_image = QLabel("Mech image")
+        self.mech_image.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.mech_image.setFixedSize(180, 76)
+        self.mech_image.setStyleSheet(
+            "QLabel { background: #eeeae0; color: #555; border: 1px solid #77736b; }"
+        )
+        header.addWidget(self.mech_image, 0)
+        layout.addLayout(header)
+        self.image_style = "art"
+        self._image_unit_id = None
+        self._image_manager = QNetworkAccessManager(self)
+        self._image_cache = Path(QStandardPaths.writableLocation(
+            QStandardPaths.StandardLocation.AppDataLocation
+        )) / "mech_images"
+        self._image_cache.mkdir(parents=True, exist_ok=True)
         buttons = QHBoxLayout()
         choose = QPushButton("Choose BattleMech…")
         choose.clicked.connect(lambda: self.on_choose(self.slot))
@@ -426,11 +444,89 @@ class MechSlot(QWidget):
             if widget is not None:
                 widget.deleteLater()
 
+    def set_image_style(self, style: str) -> None:
+        self.image_style = style if style in ("art", "sketch") else "art"
+        if self._image_unit_id:
+            cached = self._image_cache / f"{self._image_unit_id}.webp"
+            if cached.exists():
+                self._show_mech_image(cached.read_bytes(), self._image_unit_id)
+
+    def _show_mech_image(self, data: bytes, unit_id: str) -> None:
+        if unit_id != self._image_unit_id:
+            return
+        image = QImage.fromData(data)
+        if image.isNull():
+            self.mech_image.setText("Image unavailable")
+            return
+        if self.image_style == "sketch":
+            image = image.convertToFormat(QImage.Format.Format_Grayscale8)
+            image = image.convertToFormat(QImage.Format.Format_Grayscale8)
+        pixmap = QPixmap.fromImage(image).scaled(
+            self.mech_image.size(),
+            Qt.AspectRatioMode.KeepAspectRatio,
+            Qt.TransformationMode.SmoothTransformation,
+        )
+        self.mech_image.setPixmap(pixmap)
+        self.mech_image.setToolTip(
+            "Official Master Unit List illustration" if self.image_style == "art"
+            else "Monochrome sketch view of the official illustration"
+        )
+
+    def _load_mech_image(self, unit_id: str) -> None:
+        self._image_unit_id = unit_id
+        self.mech_image.clear()
+        cached = self._image_cache / f"{unit_id}.webp"
+        if cached.exists():
+            self._show_mech_image(cached.read_bytes(), unit_id)
+            return
+        self.mech_image.setText("Loading official image…")
+        url = QUrl(f"https://masterunitlist.battletech.com/units/{unit_id}")
+        reply = self._image_manager.get(QNetworkRequest(url))
+        reply.finished.connect(
+            lambda current=reply, key=unit_id: self._handle_image_reply(current, key, "page")
+        )
+
+    def _handle_image_reply(self, reply, unit_id: str, stage: str) -> None:
+        data = bytes(reply.readAll())
+        reply.deleteLater()
+        if unit_id != self._image_unit_id:
+            return
+        if stage == "page":
+            import re
+            from html import unescape
+            match = re.search(
+                rb'["\\']([^"\\']*point-backs/unit-art/[^"\\']+\\.(?:webp|png|jpe?g))["\\']',
+                data,
+                re.IGNORECASE,
+            )
+            if not match:
+                self.mech_image.setText("No official image")
+                return
+            image_path = unescape(match.group(1).decode("utf-8", errors="ignore"))
+            image_url = QUrl("https://masterunitlist.battletech.com").resolved(QUrl(image_path))
+            image_reply = self._image_manager.get(QNetworkRequest(image_url))
+            image_reply.finished.connect(
+                lambda current=image_reply, key=unit_id: self._handle_image_reply(
+                    current, key, "image"
+                )
+            )
+            return
+        if not data:
+            self.mech_image.setText("Image unavailable")
+            return
+        cache_path = self._image_cache / f"{unit_id}.webp"
+        cache_path.write_bytes(data)
+        self._show_mech_image(data, unit_id)
+
     def display_unit(self, unit: dict | None) -> None:
         self._clear_sheet()
         if unit is None:
+            self._image_unit_id = None
             self.identity.setText("Empty — choose a BattleMech from the catalogue.")
+            self.mech_image.setPixmap(QPixmap())
+            self.mech_image.setText("Mech image")
             return
+        self._load_mech_image(unit.get("unit_id", ""))
         self.identity.setText(
             f"<b>{unit['chassis']} {unit['variant']}</b>  |  "
             f"{unit.get('unit_type') or 'BattleMech'}  |  "
@@ -1569,7 +1665,9 @@ class MainWindow(QMainWindow):
         self._render_lance()
 
     def _render_lance(self) -> None:
+        style = self.settings.value("display/mech_image_style", "art")
         for index, widget in enumerate(self.slots):
+            widget.set_image_style(style)
             saved_unit = self.active_battle["mechs"][index] if self.active_battle else None
             widget.display_unit(saved_unit)
 
