@@ -517,10 +517,12 @@ class MechSlot(QWidget):
                 self.mech_image.setText("No official image link found")
                 return
             image_path = unescape(match.group(1).decode("utf-8", errors="ignore"))
-            image_path = image_path.replace(b"\\/", b"/").decode("utf-8", errors="ignore")
+            image_path = image_path.replace("\\/", "/")
             image_path = image_path.split("?", 1)[0]
             image_url = QUrl("https://masterunitlist.battletech.com").resolved(QUrl(image_path))
-            image_reply = self._image_manager.get(QNetworkRequest(image_url))
+            image_request = QNetworkRequest(image_url)
+            image_request.setRawHeader(b"User-Agent", b"BattleTech-Companion/1.0")
+            image_reply = self._image_manager.get(image_request)
             image_reply.finished.connect(
                 lambda current=image_reply, key=unit_id: self._handle_image_reply(
                     current, key, "image"
