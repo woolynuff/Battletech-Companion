@@ -35,3 +35,15 @@ Copyrighted record sheets should be linked or referenced rather than republished
 ## Rules changes
 
 When an official erratum or new official publication changes a rule, record the source and effective scope. Do not silently change existing saved battles; preserve the rules/data version used by each battle where practical.
+
+
+## Selectable official rules profiles
+
+The application offers separate profiles for:
+
+- *2026 Core Rulebook* — default for new battles.
+- *Total Warfare*.
+- *BattleMech Manual*.
+- *A Game of Armored Combat*.
+
+The profile selection is explicit per battle. The user preference controls only the initial selection for a newly created battle; saved battles retain the profile with which they were created. Profile availability in the interface does not imply that every rule in that profile has been verified or implemented. Each rule must be verified against the selected profile and its applicable official errata before it can drive authoritative calculations. Rules from different profiles must never be combined in one battle.
