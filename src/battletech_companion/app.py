@@ -196,10 +196,29 @@ class MechSlot(QWidget):
             source_label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
             self.sheet_layout.addWidget(source_label)
 
+        weapons = sheet.get("weapons", [])
+        weapon_group = QGroupBox("Weapons")
+        weapon_layout = QVBoxLayout(weapon_group)
+        if weapons:
+            for weapon in weapons:
+                weapon_layout.addWidget(QLabel(
+                    f"{weapon.get('quantity', 1)}× {weapon['name']} — "
+                    f"{weapon.get('location', 'location unknown')} | "
+                    f"Damage {weapon.get('damage') or '?'} | "
+                    f"Ranges {weapon.get('short_range') or '?'}/"
+                    f"{weapon.get('medium_range') or '?'}/"
+                    f"{weapon.get('long_range') or '?'} | "
+                    f"{'suggested' if status == 'suggested' else weapon.get('verification_status', 'unverified')}"
+                ))
+        else:
+            weapon_layout.addWidget(QLabel("No weapon entries supplied for this variant."))
+        self.sheet_layout.addWidget(weapon_group)
+
+
+        specs_group = QGroupBox("Specs")
+        specs_layout = QGridLayout(specs_group)
         details_data = sheet.get("details") or {}
         if details_data:
-            specs_group = QGroupBox("Record-Sheet Specifications")
-            specs_layout = QGridLayout(specs_group)
             row = 0
             engine = details_data.get("engine") or {}
             engine_text = (
@@ -257,8 +276,6 @@ class MechSlot(QWidget):
                 note_label = QLabel(note)
                 note_label.setWordWrap(True)
                 specs_layout.addWidget(note_label, row, 0, 1, 2)
-            self.sheet_layout.addWidget(specs_group)
-
         locations = sheet.get("locations", [])
         if not locations:
             missing = QLabel(
@@ -267,7 +284,7 @@ class MechSlot(QWidget):
                 "when a sourced record sheet is imported. No generic layout is assumed."
             )
             missing.setWordWrap(True)
-            self.sheet_layout.addWidget(missing)
+            specs_layout.addWidget(missing, specs_layout.rowCount(), 0, 1, 2)
         else:
             damage = unit.get("damage") or {}
             current_locations = damage.get("locations", {})
@@ -404,7 +421,7 @@ class MechSlot(QWidget):
             diagrams.addWidget(internal_group)
             outline_layout.addLayout(diagrams)
             outline_layout.addWidget(detail_group)
-            self.sheet_layout.addWidget(outline_group)
+            specs_layout.addWidget(outline_group, specs_layout.rowCount(), 0, 1, 2)
 
             if self.selected_location_code and any(
                 entry["location_code"] == self.selected_location_code
@@ -414,25 +431,9 @@ class MechSlot(QWidget):
 
             reset = QPushButton("Reset Damage to Record-Sheet Values")
             reset.clicked.connect(lambda: self.on_reset(self.slot))
-            self.sheet_layout.addWidget(reset)
+            specs_layout.addWidget(reset, specs_layout.rowCount(), 0, 1, 2)
 
-        weapons = sheet.get("weapons", [])
-        weapon_group = QGroupBox("Record-sheet weapons")
-        weapon_layout = QVBoxLayout(weapon_group)
-        if weapons:
-            for weapon in weapons:
-                weapon_layout.addWidget(QLabel(
-                    f"{weapon.get('quantity', 1)}× {weapon['name']} — "
-                    f"{weapon.get('location', 'location unknown')} | "
-                    f"Damage {weapon.get('damage') or '?'} | "
-                    f"Ranges {weapon.get('short_range') or '?'}/"
-                    f"{weapon.get('medium_range') or '?'}/"
-                    f"{weapon.get('long_range') or '?'} | "
-                    f"{'suggested' if status == 'suggested' else weapon.get('verification_status', 'unverified')}"
-                ))
-        else:
-            weapon_layout.addWidget(QLabel("No weapon entries supplied for this variant."))
-        self.sheet_layout.addWidget(weapon_group)
+        self.sheet_layout.addWidget(specs_group)
 
         history_group = QGroupBox("Damage / Critical History")
         history_layout = QVBoxLayout(history_group)
