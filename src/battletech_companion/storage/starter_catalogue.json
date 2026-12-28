@@ -5,9 +5,9 @@
     "variant": "AS7-D",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "atlas-as7-k",
@@ -15,9 +15,9 @@
     "variant": "AS7-K",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "locust-lct-1v",
@@ -25,9 +25,9 @@
     "variant": "LCT-1V",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "locust-lct-1e",
@@ -35,9 +35,9 @@
     "variant": "LCT-1E",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "commando-com-2d",
@@ -45,9 +45,9 @@
     "variant": "COM-2D",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "wolverine-wvr-6r",
@@ -55,9 +55,9 @@
     "variant": "WVR-6R",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "wolverine-wvr-6m",
@@ -65,9 +65,9 @@
     "variant": "WVR-6M",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "griffin-grf-1n",
@@ -75,9 +75,9 @@
     "variant": "GRF-1N",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "griffin-grf-1s",
@@ -85,9 +85,9 @@
     "variant": "GRF-1S",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "shadow-hawk-shd-2h",
@@ -95,9 +95,9 @@
     "variant": "SHD-2H",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "shadow-hawk-shd-2d",
@@ -105,9 +105,9 @@
     "variant": "SHD-2D",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "thunderbolt-tdr-5s",
@@ -115,9 +115,9 @@
     "variant": "TDR-5S",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "thunderbolt-tdr-5se",
@@ -125,9 +125,9 @@
     "variant": "TDR-5SE",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "catapult-cplt-c1",
@@ -135,9 +135,9 @@
     "variant": "CPLT-C1",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "catapult-cplt-k2",
@@ -145,9 +145,9 @@
     "variant": "CPLT-K2",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "rifleman-rfl-3n",
@@ -155,9 +155,9 @@
     "variant": "RFL-3N",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "rifleman-rfl-3c",
@@ -165,9 +165,9 @@
     "variant": "RFL-3C",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "jagermech-jm6-s",
@@ -175,9 +175,9 @@
     "variant": "JM6-S",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "jagermech-jm6-a",
@@ -185,9 +185,9 @@
     "variant": "JM6-A",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "marauder-mad-3r",
@@ -195,9 +195,9 @@
     "variant": "MAD-3R",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "marauder-mad-3m",
@@ -205,9 +205,9 @@
     "variant": "MAD-3M",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "warhammer-whm-6r",
@@ -215,9 +215,9 @@
     "variant": "WHM-6R",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "warhammer-whm-6d",
@@ -225,9 +225,9 @@
     "variant": "WHM-6D",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "battlemaster-blr-1g",
@@ -235,9 +235,9 @@
     "variant": "BLR-1G",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "battlemaster-blr-1d",
@@ -245,9 +245,9 @@
     "variant": "BLR-1D",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "awesome-aws-8q",
@@ -255,9 +255,9 @@
     "variant": "AWS-8Q",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "dragon-drg-1n",
@@ -265,9 +265,9 @@
     "variant": "DRG-1N",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "quickdraw-qd-4g",
@@ -275,9 +275,9 @@
     "variant": "QKD-4G",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "cicada-cda-2a",
@@ -285,9 +285,9 @@
     "variant": "CDA-2A",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "centurion-cn9-a",
@@ -295,9 +295,9 @@
     "variant": "CN9-A",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "enforcer-enf-4r",
@@ -305,9 +305,9 @@
     "variant": "ENF-4R",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "hunchback-hbk-4g",
@@ -315,9 +315,9 @@
     "variant": "HBK-4G",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "trebuchet-tbt-5n",
@@ -325,9 +325,9 @@
     "variant": "TBT-5N",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "vindicator-vnd-1r",
@@ -335,9 +335,9 @@
     "variant": "VND-1R",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "firestarter-fs9-h",
@@ -345,9 +345,9 @@
     "variant": "FS9-H",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "panther-pnt-9r",
@@ -355,9 +355,9 @@
     "variant": "PNT-9R",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "jenner-jnr-7d",
@@ -365,9 +365,9 @@
     "variant": "JR7-D",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "stalker-stk-3f",
@@ -375,9 +375,9 @@
     "variant": "STK-3F",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   },
   {
     "unit_id": "zeus-zeu-6s",
@@ -385,8 +385,8 @@
     "variant": "ZEU-6S",
     "unit_type": "BattleMech",
     "record_sheet_status": "unverified",
-    "source_title": "Catalyst Game Labs Master Unit List",
-    "source_reference": "https://masterunitlist.battletech.com/",
-    "verification_notes": "Starter search identity only. The exact Master Unit List entry and Classic record-sheet availability have not yet been individually checked. No tonnage, Battle Value, weapons, armor, internals, or critical-slot data is asserted."
+    "source_title": null,
+    "source_reference": null,
+    "verification_notes": "Starter identity record only. Official unit metadata is populated separately from the Master Unit List. No Classic record-sheet values are asserted until a sourced sheet is imported."
   }
 ]
