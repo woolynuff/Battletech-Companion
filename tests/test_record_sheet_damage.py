@@ -97,11 +97,11 @@ def test_record_sheet_import_rejects_unknown_unit_and_duplicate_locations(tmp_pa
 
 def test_damage_adjustments_are_clamped_and_critical_slots_toggle():
     state = create_damage_state(sample_sheet())
-    adjust_damage(state, "CT", "armor", 5)
+    adjust_damage(state, "CT", "armor", -5)
     assert state["locations"]["CT"]["armor_current"] == 27
-    adjust_damage(state, "CT", "armor", -50)
+    adjust_damage(state, "CT", "armor", 50)
     assert state["locations"]["CT"]["armor_current"] == 32
-    adjust_damage(state, "CT", "internal", 50)
+    adjust_damage(state, "CT", "internal", -50)
     assert state["locations"]["CT"]["internal_current"] == 0
     set_critical_destroyed(state, "CT", 2, True)
     assert state["critical_slots"]["CT"]["2"] is True
@@ -115,7 +115,7 @@ def test_battle_snapshots_exact_sheet_and_damage_through_save_load(tmp_path):
     set_battle_mech(battle, 1, unit)
     mech = battle["mechs"][0]
     assert mech["record_sheet"]["locations"][0]["armor_max"] == 32
-    adjust_damage(mech["damage"], "CT", "armor", 7)
+    adjust_damage(mech["damage"], "CT", "armor", -7)
     set_critical_destroyed(mech["damage"], "CT", 1, True)
     path = tmp_path / "sheet-test.btbattle"
     save_battle(battle, path)
@@ -132,7 +132,7 @@ def test_reselecting_same_mech_preserves_damage_and_reset_restores_sheet(tmp_pat
     unit = catalogue.get_unit("test-mech")
     battle = new_battle("core_2026")
     set_battle_mech(battle, 1, unit)
-    adjust_damage(battle["mechs"][0]["damage"], "CT", "armor", 10)
+    adjust_damage(battle["mechs"][0]["damage"], "CT", "armor", -10)
     set_battle_mech(battle, 1, unit)
     assert battle["mechs"][0]["damage"]["locations"]["CT"]["armor_current"] == 22
     reset_mech_damage(battle, 1)
