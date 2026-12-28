@@ -8878,9 +8878,9 @@
     "record_sheet_data_note": "Official PDF transcribed for weapons, armor, internal structure, movement, engine, heat and physical attacks. Critical-slot layout remains to be transcribed."
   },
   {
-    "unit_id": "quickdraw-qkd-4g",
+    "unit_id": "quickdraw-qd-4g",
     "record_sheet_status": "partial",
-    "source_title": "Official Catalyst Game Labs Classic BattleMech Record Sheet — quickdraw-qkd-4g",
+    "source_title": "Official Catalyst Game Labs Classic BattleMech Record Sheet — Quickdraw QKD-4G",
     "source_reference": "https://masterunitlist.battletech.com/units/quickdraw-qkd-4g/record-sheet.pdf",
     "verification_notes": "PARTIAL OFFICIAL TRANSCRIPTION — values below are transcribed from the official Catalyst Game Labs / Master Unit List Classic record sheet. Critical-slot grids have not yet been transcribed into the app data, so this entry remains Partial and must not be treated as a complete record sheet.",
     "tonnage": 60,
