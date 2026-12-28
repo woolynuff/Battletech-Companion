@@ -55,7 +55,35 @@ def validate_battle(data: Any) -> dict[str, Any]:
         raise ValueError("Battle save must contain exactly four active mech slots.")
     if not isinstance(data.get("battle_id"), str) or not data["battle_id"]:
         raise ValueError("Battle save is missing its battle ID.")
+    for index, mech in enumerate(data["mechs"], start=1):
+        if mech is not None:
+            if not isinstance(mech, dict) or not isinstance(mech.get("unit_id"), str) or not mech["unit_id"]:
+                raise ValueError(f"Mech slot {index} must contain a catalogue unit ID or be empty.")
+            if not isinstance(mech.get("chassis"), str) or not isinstance(mech.get("variant"), str):
+                raise ValueError(f"Mech slot {index} is missing its chassis/variant snapshot.")
     return data
+
+
+def set_battle_mech(data: dict[str, Any], slot: int, unit: dict[str, Any] | None) -> None:
+    """Set one 1-based active lance slot using a catalogue unit snapshot."""
+    validate_battle(data)
+    if slot not in range(1, 5):
+        raise ValueError("Active lance slot must be between 1 and 4.")
+    if unit is None:
+        data["mechs"][slot - 1] = None
+        return
+    required = ("unit_id", "chassis", "variant")
+    if any(not isinstance(unit.get(key), str) or not unit[key].strip() for key in required):
+        raise ValueError("Catalogue unit is missing its stable ID, chassis, or variant.")
+    data["mechs"][slot - 1] = {
+        "unit_id": unit["unit_id"],
+        "chassis": unit["chassis"],
+        "variant": unit["variant"],
+        "unit_type": unit.get("unit_type", "BattleMech"),
+        "tonnage": unit.get("tonnage"),
+        "battle_value": unit.get("battle_value"),
+        "record_sheet_status": unit.get("record_sheet_status", "unavailable"),
+    }
 
 
 def save_battle(data: dict[str, Any], path: str | Path) -> Path:
