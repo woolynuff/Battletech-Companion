@@ -180,3 +180,22 @@ def test_bundled_record_sheets_import_all_catalogue_entries_and_are_idempotent(t
             assert [slot["slot_number"] for slot in slots] == list(range(1, expected + 1))
             assert all(slot["verification_status"] == "verified" for slot in slots)
             assert all(slot["equipment"] for slot in slots)
+
+    def slot(unit_id, location_code, slot_number):
+        unit = catalogue.get_unit(unit_id)
+        location = next(
+            item for item in unit["locations"]
+            if item["location_code"] == location_code
+        )
+        return location["critical_slots"][slot_number - 1]["equipment"]
+
+    # Spot-check non-obvious placements against the official PDFs.
+    assert slot("atlas-as7-k", "RT", 10) == "Gauss Rifle"
+    assert slot("atlas-as7-k", "RA", 9) == "Ammo (Gauss) 8"
+    assert slot("shadow-hawk-shd-2h", "HD", 4) == "SRM 2"
+    assert slot("shadow-hawk-shd-2d", "RT", 7) == "Ammo (SRM 2) 50"
+    assert slot("firestarter-fs9-h", "CT", 11) == "Flamer"
+    assert slot("firestarter-fs9-h", "LA", 4) == "Medium Laser"
+    assert slot("stalker-stk-3f", "LA", 8) == "Ammo (LRM 10) 12"
+    assert slot("panther-pnt-9r", "CT", 11) == "SRM 4"
+    assert slot("rifleman-rfl-3n", "CT", 11) == "Ammo (AC/5) 20"
