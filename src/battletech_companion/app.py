@@ -167,6 +167,15 @@ class MechSlot(QWidget):
         status = sheet.get("record_sheet_status", unit.get("record_sheet_status", "unavailable"))
         source = sheet.get("source_title") or "No record-sheet source recorded"
         self.sheet_layout.addWidget(QLabel(f"Record sheet: {status} — {source}"))
+        if status == "suggested":
+            warning = QLabel(
+                "SUGGESTED DATA — cross-referenced secondary sources, not an official "
+                "record sheet. Treat these values as provisional; they are not an "
+                "authoritative rules source."
+            )
+            warning.setWordWrap(True)
+            warning.setStyleSheet("QLabel { color: #a66a00; font-weight: bold; }")
+            self.sheet_layout.addWidget(warning)
         notes = sheet.get("verification_notes")
         if notes:
             note = QLabel(notes)
@@ -266,7 +275,10 @@ class MechSlot(QWidget):
                     for critical in slots:
                         number = critical["slot_number"]
                         equipment = critical.get("equipment") or "Empty / unspecified"
-                        verification = critical.get("verification_status", "unverified")
+                        verification = (
+                            "suggested" if status == "suggested"
+                            else critical.get("verification_status", "unverified")
+                        )
                         checkbox = QCheckBox(
                             f"{number}: {equipment} [{verification}]"
                         )
@@ -291,7 +303,7 @@ class MechSlot(QWidget):
                     f"Ranges {weapon.get('short_range') or '?'}/"
                     f"{weapon.get('medium_range') or '?'}/"
                     f"{weapon.get('long_range') or '?'} | "
-                    f"{weapon.get('verification_status', 'unverified')}"
+                    f"{'suggested' if status == 'suggested' else weapon.get('verification_status', 'unverified')}"
                 ))
         else:
             weapon_layout.addWidget(QLabel("No weapon entries supplied for this variant."))
@@ -337,9 +349,18 @@ class MainWindow(QMainWindow):
         ))
         schema_path = Path(__file__).parent / "storage" / "schema.sql"
         self.catalogue = Catalogue(data_dir / "catalogue.sqlite3", schema_path)
-        starter_path = Path(__file__).parent / "storage" / "starter_catalogue.json"
+        storage_dir = Path(__file__).parent / "storage"
+        starter_path = storage_dir / "starter_catalogue.json"
+        metadata_path = storage_dir / "official_unit_metadata.json"
+        suggested_sheets_path = storage_dir / "suggested_record_sheets.json"
         try:
             self.catalogue.seed_if_empty(starter_path)
+            if metadata_path.exists():
+                self.catalogue.update_unit_metadata(
+                    json.loads(metadata_path.read_text(encoding="utf-8"))
+                )
+            if suggested_sheets_path.exists():
+                self.catalogue.import_bundled_record_sheets(suggested_sheets_path)
         except (OSError, json.JSONDecodeError, ValueError) as exc:
             QMessageBox.critical(
                 self, "Catalogue setup failed",
