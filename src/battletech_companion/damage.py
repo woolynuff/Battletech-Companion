@@ -5,6 +5,7 @@ remain absent; no generic BattleMech layout or critical-slot allocation is infer
 """
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from typing import Any
 
 RECORD_SHEET_STATUSES = {"verified", "partial", "unverified", "unavailable"}
@@ -65,7 +66,7 @@ def create_damage_state(record_sheet: dict[str, Any] | None) -> dict[str, Any]:
     locations: dict[str, dict[str, int | None]] = {}
     critical_slots: dict[str, dict[str, bool]] = {}
     if not record_sheet:
-        return {"locations": locations, "critical_slots": critical_slots}
+        return {"locations": locations, "critical_slots": critical_slots, "history": []}
     for location in record_sheet.get("locations", []):
         code = location["location_code"]
         armor = location.get("armor_max")
@@ -94,7 +95,18 @@ def adjust_damage(state: dict[str, Any], location_code: str, pool: str, delta: i
     current, maximum = location[current_key], location[maximum_key]
     if current is None or maximum is None:
         raise ValueError(f"No verified {pool} value is available for {location_code}.")
-    location[current_key] = max(0, min(maximum, current + delta))
+    updated = max(0, min(maximum, current + delta))
+    location[current_key] = updated
+    if updated != current:
+        state.setdefault("history", []).append({
+            "at": datetime.now(UTC).isoformat(),
+            "type": "point_adjustment",
+            "location_code": location_code,
+            "pool": pool,
+            "delta": updated - current,
+            "before": current,
+            "after": updated,
+        })
 
 
 def set_critical_destroyed(
@@ -103,7 +115,17 @@ def set_critical_destroyed(
     slots = state.get("critical_slots", {}).get(location_code)
     if slots is None or str(slot_number) not in slots:
         raise KeyError(f"Unknown critical slot {location_code} {slot_number}.")
-    slots[str(slot_number)] = bool(destroyed)
+    key = str(slot_number)
+    previous = bool(slots[key])
+    slots[key] = bool(destroyed)
+    if previous != bool(destroyed):
+        state.setdefault("history", []).append({
+            "at": datetime.now(UTC).isoformat(),
+            "type": "critical_slot",
+            "location_code": location_code,
+            "slot_number": slot_number,
+            "destroyed": bool(destroyed),
+        })
 
 
 def reset_damage_state(record_sheet: dict[str, Any] | None) -> dict[str, Any]:
