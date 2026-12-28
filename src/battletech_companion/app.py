@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from PySide6.QtCore import QSettings, QStandardPaths, Qt, QUrl
-from PySide6.QtGui import QAction, QActionGroup, QDesktopServices, QPixmap, QImage
+from PySide6.QtGui import QAction, QActionGroup, QDesktopServices, QPixmap, QImage, QColor
 from PySide6.QtNetwork import QNetworkAccessManager, QNetworkRequest
 from pypdf.errors import PdfReadError
 
@@ -458,14 +458,23 @@ class MechSlot(QWidget):
         if image.isNull():
             self.mech_image.setText("Image unavailable")
             return
-        if self.image_style == "sketch":
-            image = image.convertToFormat(QImage.Format.Format_Grayscale8)
-            image = image.convertToFormat(QImage.Format.Format_Grayscale8)
         pixmap = QPixmap.fromImage(image).scaled(
             self.mech_image.size(),
             Qt.AspectRatioMode.KeepAspectRatio,
             Qt.TransformationMode.SmoothTransformation,
         )
+        if self.image_style == "sketch":
+            sketch = pixmap.toImage().convertToFormat(QImage.Format.Format_RGB32)
+            for y in range(sketch.height()):
+                for x in range(sketch.width()):
+                    shade = sketch.pixelColor(x, y).red()
+                    if shade > 242:
+                        color = QColor(239, 232, 216)
+                    else:
+                        ink = max(24, 68 - (255 - shade) // 7)
+                        color = QColor(ink, max(20, ink - 8), max(16, ink - 17))
+                    sketch.setPixelColor(x, y, color)
+            pixmap = QPixmap.fromImage(sketch)
         self.mech_image.setPixmap(pixmap)
         self.mech_image.setToolTip(
             "Official Master Unit List illustration" if self.image_style == "art"
@@ -495,7 +504,7 @@ class MechSlot(QWidget):
             import re
             from html import unescape
             match = re.search(
-                rb'["\\']([^"\\']*point-backs/unit-art/[^"\\']+\\.(?:webp|png|jpe?g))["\\']',
+                rb"""["']([^"']*point-backs/unit-art/[^"']+\.(?:webp|png|jpe?g))["']""",
                 data,
                 re.IGNORECASE,
             )
