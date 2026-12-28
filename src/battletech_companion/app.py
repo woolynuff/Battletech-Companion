@@ -7,13 +7,15 @@ import os
 import sys
 from pathlib import Path
 
-from PySide6.QtCore import QSettings, QStandardPaths, Qt
+from PySide6.QtCore import QSettings, QStandardPaths, Qt, QUrl
 from PySide6.QtGui import QAction, QActionGroup
 from PySide6.QtWidgets import (
     QApplication,
     QCheckBox,
     QComboBox,
     QDialog,
+    QDesktopServices,
+    QFormLayout,
     QFileDialog,
     QGridLayout,
     QGroupBox,
@@ -31,6 +33,8 @@ from PySide6.QtWidgets import (
     QScrollArea,
     QSplitter,
     QTabWidget,
+    QTableWidget,
+    QTableWidgetItem,
     QVBoxLayout,
     QWidget,
 )
@@ -602,189 +606,454 @@ class MechSlot(QWidget):
                 history_layout.addWidget(QLabel(f"{event.get('at', '')} — {label}"))
         else:
             history_layout.addWidget(QLabel("No damage or critical changes recorded."))
-        self.sheet_layout.addWidget(history_group)
-        self.sheet_layout.addStretch(1)
-
-
-class PdfRecordSheetImportDialog(QDialog):
-    """Extract PDF text, edit a JSON record sheet, preview, and explicitly verify."""
+        class PdfRecordSheetImportDialog(QDialog):
+    """Guided, table-based record-sheet transcription and verification."""
 
     def __init__(self, catalogue: Catalogue, pdf_path: str | Path, parent=None) -> None:
         super().__init__(parent)
         self.catalogue = catalogue
         self.pdf_path = Path(pdf_path)
         self.page_count = 0
-        self.setWindowTitle("PDF Record-Sheet Import — Preview & Verify")
-        self.resize(1100, 760)
-        layout = QVBoxLayout(self)
+        self.extracted_text = ""
+        self.base_payload: dict = {}
+        self.setWindowTitle("Record Sheet Import")
+        self.resize(1120, 820)
+        self.setMinimumSize(900, 680)
 
-        identity_row = QHBoxLayout()
-        identity_row.addWidget(QLabel("Existing catalogue variant:"))
+        root = QVBoxLayout(self)
+        heading = QLabel("Import a Classic BattleTech record sheet")
+        heading.setStyleSheet("font-size: 20px; font-weight: bold;")
+        root.addWidget(heading)
+        intro = QLabel(
+            "Choose the exact variant, check the values against the PDF, then review the "
+            "finished record sheet. Existing catalogue entries only — this will not add a mech."
+        )
+        intro.setWordWrap(True)
+        root.addWidget(intro)
+
+        identity = QFormLayout()
         self.unit_picker = QComboBox()
         for unit in self.catalogue.search_units():
             self.unit_picker.addItem(
-                f"{unit['chassis']} {unit['variant']} ({unit['unit_id']})",
-                unit["unit_id"],
+                f"{unit['chassis']} {unit['variant']}", unit["unit_id"]
             )
-        identity_row.addWidget(self.unit_picker, 1)
-        layout.addLayout(identity_row)
+        identity.addRow("Catalogue variant:", self.unit_picker)
+        root.addLayout(identity)
 
-        self.pdf_status = QLabel(f"PDF: {self.pdf_path.name}")
+        source_row = QHBoxLayout()
+        self.pdf_status = QLabel(self.pdf_path.name)
         self.pdf_status.setWordWrap(True)
-        layout.addWidget(self.pdf_status)
-        splitter = QSplitter(Qt.Orientation.Horizontal)
-        source_panel = QWidget()
-        source_layout = QVBoxLayout(source_panel)
-        source_layout.addWidget(QLabel("Extracted PDF text — reference only"))
+        source_row.addWidget(self.pdf_status, 1)
+        open_pdf = QPushButton("Open Original PDF")
+        open_pdf.clicked.connect(
+            lambda: QDesktopServices.openUrl(QUrl.fromLocalFile(str(self.pdf_path.resolve())))
+        )
+        source_row.addWidget(open_pdf)
+        root.addLayout(source_row)
+
+        self.tabs = QTabWidget()
+        root.addWidget(self.tabs, 1)
+
+        location_page = QWidget()
+        location_layout = QVBoxLayout(location_page)
+        location_layout.addWidget(QLabel(
+            "Enter the maximum armor and internal structure exactly as printed on the sheet."
+        ))
+        self.location_table = self._table(
+            ["Location", "Name", "Armor max", "Internal max"]
+        )
+        location_layout.addWidget(self.location_table, 1)
+        location_buttons = QHBoxLayout()
+        add_location = QPushButton("Add Location")
+        add_location.clicked.connect(lambda: self._add_row(self.location_table, ["", "", "", ""]))
+        remove_location = QPushButton("Remove Selected")
+        remove_location.clicked.connect(lambda: self._remove_rows(self.location_table))
+        location_buttons.addWidget(add_location)
+        location_buttons.addWidget(remove_location)
+        location_buttons.addStretch(1)
+        location_layout.addLayout(location_buttons)
+        self.tabs.addTab(location_page, "1. Armor & Structure")
+
+        weapon_page = QWidget()
+        weapon_layout = QVBoxLayout(weapon_page)
+        weapon_layout.addWidget(QLabel(
+            "List each weapon or equipment item and its mounted location. Leave unknown "
+            "numbers blank rather than guessing."
+        ))
+        self.weapon_table = self._table([
+            "Weapon / Equipment", "Location", "Qty", "Damage", "Heat",
+            "Min", "Short", "Medium", "Long",
+        ])
+        weapon_layout.addWidget(self.weapon_table, 1)
+        weapon_buttons = QHBoxLayout()
+        add_weapon = QPushButton("Add Weapon / Equipment")
+        add_weapon.clicked.connect(lambda: self._add_row(
+            self.weapon_table, ["", "", "1", "", "", "", "", "", ""]
+        ))
+        remove_weapon = QPushButton("Remove Selected")
+        remove_weapon.clicked.connect(lambda: self._remove_rows(self.weapon_table))
+        weapon_buttons.addWidget(add_weapon)
+        weapon_buttons.addWidget(remove_weapon)
+        weapon_buttons.addStretch(1)
+        weapon_layout.addLayout(weapon_buttons)
+        self.tabs.addTab(weapon_page, "2. Weapons & Equipment")
+
+        critical_page = QWidget()
+        critical_layout = QVBoxLayout(critical_page)
+        critical_layout.addWidget(QLabel(
+            "Enter every critical slot. Use “Roll Again” for empty slots, exactly as the "
+            "record sheet indicates. Slot numbers restart for each location."
+        ))
+        self.critical_table = self._table([
+            "Location", "Slot #", "Equipment / Result"
+        ])
+        critical_layout.addWidget(self.critical_table, 1)
+        critical_buttons = QHBoxLayout()
+        add_critical = QPushButton("Add Critical Slot")
+        add_critical.clicked.connect(lambda: self._add_row(
+            self.critical_table, ["", "", ""]
+        ))
+        remove_critical = QPushButton("Remove Selected")
+        remove_critical.clicked.connect(lambda: self._remove_rows(self.critical_table))
+        critical_buttons.addWidget(add_critical)
+        critical_buttons.addWidget(remove_critical)
+        critical_buttons.addStretch(1)
+        critical_layout.addLayout(critical_buttons)
+        self.tabs.addTab(critical_page, "3. Critical Slots")
+
+        source_page = QWidget()
+        source_layout = QVBoxLayout(source_page)
+        source_layout.addWidget(QLabel(
+            "Source text is a reading aid only. Compare the actual PDF visually; extracted "
+            "text may omit or scramble table and diagram content."
+        ))
         self.source_text = QPlainTextEdit()
         self.source_text.setReadOnly(True)
         self.source_text.setPlaceholderText(
-            "No selectable text found. This may be a scanned PDF; transcribe it manually."
+            "No selectable text was found. This may be a scanned PDF; use Open Original PDF "
+            "and transcribe the values into the tables."
         )
-        source_layout.addWidget(self.source_text)
-        json_panel = QWidget()
-        json_layout = QVBoxLayout(json_panel)
-        json_layout.addWidget(QLabel("Editable record-sheet JSON"))
-        self.json_editor = QPlainTextEdit()
-        self.json_editor.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
-        json_layout.addWidget(self.json_editor)
-        splitter.addWidget(source_panel)
-        splitter.addWidget(json_panel)
-        splitter.setStretchFactor(0, 1)
-        splitter.setStretchFactor(1, 2)
-        layout.addWidget(splitter, 1)
+        source_layout.addWidget(self.source_text, 1)
+        self.tabs.addTab(source_page, "PDF Text Reference")
 
-        self.verification_check = QCheckBox(
-            "I compared the JSON values, locations, weapons, and critical slots against the PDF."
+        provenance = QGroupBox("Source & verification")
+        provenance_layout = QFormLayout(provenance)
+        self.source_title = QLineEdit("Classic BattleTech record sheet (PDF)")
+        self.source_reference = QLineEdit(
+            f"{self.pdf_path.name}; source PDF"
         )
-        layout.addWidget(self.verification_check)
-        self.preview = QLabel(
-            "Choose an existing variant. The importer will create a partial JSON template; "
-            "review and complete it before importing."
+        self.status_picker = QComboBox()
+        self.status_picker.addItem("Partial — some details may be incomplete", "partial")
+        self.status_picker.addItem("Verified — checked against the exact official sheet", "verified")
+        provenance_layout.addRow("Source title:", self.source_title)
+        provenance_layout.addRow("Source reference:", self.source_reference)
+        provenance_layout.addRow("Record-sheet status:", self.status_picker)
+        root.addWidget(provenance)
+
+        self.review = QLabel(
+            "Step 1: Select the exact catalogue variant. Then review the three data tabs "
+            "against the original PDF."
         )
-        self.preview.setWordWrap(True)
-        self.preview.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        layout.addWidget(self.preview)
+        self.review.setWordWrap(True)
+        self.review.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        self.review.setStyleSheet(
+            "QLabel { background: #f4f0e7; border: 1px solid #8b8579; padding: 9px; }"
+        )
+        root.addWidget(self.review)
+
+        self.verify_check = QCheckBox(
+            "I compared the entered locations, armor, structure, weapons, and critical slots "
+            "against the original record sheet."
+        )
+        root.addWidget(self.verify_check)
 
         buttons = QHBoxLayout()
-        load_json = QPushButton("Load Existing JSON…")
-        load_json.clicked.connect(self.load_json_file)
-        buttons.addWidget(load_json)
-        validate_button = QPushButton("Validate & Preview")
-        validate_button.clicked.connect(self.validate_and_preview)
-        buttons.addWidget(validate_button)
+        self.review_button = QPushButton("Review Record Sheet")
+        self.review_button.clicked.connect(self.review_record_sheet)
+        buttons.addWidget(self.review_button)
         buttons.addStretch(1)
-        import_button = QPushButton("Import Verified JSON")
-        import_button.clicked.connect(self.import_json)
-        buttons.addWidget(import_button)
+        self.import_button = QPushButton("Confirm & Import")
+        self.import_button.setEnabled(False)
+        self.import_button.clicked.connect(self.import_record_sheet)
+        buttons.addWidget(self.import_button)
         cancel = QPushButton("Cancel")
         cancel.clicked.connect(self.reject)
         buttons.addWidget(cancel)
-        layout.addLayout(buttons)
+        root.addLayout(buttons)
 
-        try:
-            extracted, self.page_count = extract_pdf_text(self.pdf_path)
-            self.source_text.setPlainText(extracted)
-            if not extracted:
-                self.pdf_status.setText(
-                    f"PDF loaded ({self.page_count} pages), but no selectable text was found. "
-                    "This may be a scanned sheet; manual transcription is required."
-                )
-            else:
-                self.pdf_status.setText(
-                    f"PDF loaded: {self.pdf_path.name} — {self.page_count} page(s). "
-                    "Text extraction is a reference aid, not automatic recognition."
-                )
-        except Exception as exc:
-            self.pdf_status.setText(f"PDF extraction warning: {exc}")
-            self.source_text.setPlainText(
-                "PDF text could not be extracted. You can still transcribe into the JSON editor "
-                "using the visible PDF as your reference."
-            )
+        self.verify_check.toggled.connect(self._update_import_enabled)
         self.unit_picker.currentIndexChanged.connect(self.create_template)
         if self.unit_picker.count():
             self.create_template()
+        else:
+            self.review.setText("No existing catalogue variants are available to import.")
+
+        try:
+            self.extracted_text, self.page_count = extract_pdf_text(self.pdf_path)
+            self.source_text.setPlainText(self.extracted_text)
+            if self.extracted_text:
+                self.pdf_status.setText(
+                    f"{self.pdf_path.name} — {self.page_count} page(s). Selectable text found; "
+                    "it is not automatically interpreted as game data."
+                )
+            else:
+                self.pdf_status.setText(
+                    f"{self.pdf_path.name} — {self.page_count} page(s). No selectable text; "
+                    "possibly scanned. Manual transcription required."
+                )
+        except Exception as exc:
+            self.pdf_status.setText(f"PDF reference warning: {exc}")
+            self.source_text.setPlainText(
+                "The PDF could not be text-extracted. You can still use the original PDF "
+                "and enter values manually."
+            )
+
+    @staticmethod
+    def _table(headers: list[str]) -> QTableWidget:
+        table = QTableWidget(0, len(headers))
+        table.setHorizontalHeaderLabels(headers)
+        table.setAlternatingRowColors(True)
+        table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
+        table.setSelectionMode(QTableWidget.SelectionMode.ExtendedSelection)
+        table.verticalHeader().setVisible(False)
+        table.horizontalHeader().setStretchLastSection(True)
+        return table
+
+    @staticmethod
+    def _add_row(table: QTableWidget, values: list[str]) -> None:
+        row = table.rowCount()
+        table.insertRow(row)
+        for column, value in enumerate(values):
+            table.setItem(row, column, QTableWidgetItem(str(value)))
+
+    @staticmethod
+    def _remove_rows(table: QTableWidget) -> None:
+        rows = sorted({index.row() for index in table.selectionModel().selectedRows()},
+                      reverse=True)
+        for row in rows:
+            table.removeRow(row)
+
+    @staticmethod
+    def _cell(table: QTableWidget, row: int, column: int) -> str:
+        item = table.item(row, column)
+        return item.text().strip() if item else ""
+
+    @staticmethod
+    def _optional_int(value: str, label: str) -> int | None:
+        if not value:
+            return None
+        try:
+            number = int(value)
+        except ValueError as exc:
+            raise ValueError(f"{label} must be a whole number or left blank.") from exc
+        if number < 0:
+            raise ValueError(f"{label} cannot be negative.")
+        return number
+
+    def _populate_table(self, table: QTableWidget, rows: list[list[str]]) -> None:
+        table.setRowCount(0)
+        for row in rows:
+            self._add_row(table, row)
 
     def create_template(self) -> None:
         unit_id = self.unit_picker.currentData()
         if not unit_id:
-            self.json_editor.clear()
-            self.preview.setText("No existing catalogue units are available.")
             return
         unit = self.catalogue.get_unit(unit_id)
         if unit is None:
             return
-        payload = build_record_sheet_template(unit, self.pdf_path, self.page_count)
-        self.json_editor.setPlainText(json.dumps(payload, indent=2))
-        self.verification_check.setChecked(False)
-        self.preview.setText(
-            f"Template created for {unit['chassis']} {unit['variant']}. "
-            "The template reuses known catalogue sheet data as a starting point. "
-            "Check every field against this PDF before importing."
+        self.base_payload = build_record_sheet_template(
+            unit, self.pdf_path, self.page_count
+        )
+        self.source_title.setText(self.base_payload["source_title"])
+        self.source_reference.setText(self.base_payload["source_reference"])
+        sheet = unit.get("record_sheet") or {}
+        status = sheet.get("record_sheet_status", unit.get("record_sheet_status", "unverified"))
+        status_index = self.status_picker.findData(
+            "verified" if status == "verified" else "partial"
+        )
+        self.status_picker.setCurrentIndex(max(0, status_index))
+
+        locations = self.base_payload.get("locations", [])
+        self._populate_table(self.location_table, [
+            [
+                str(item.get("location_code", "")),
+                str(item.get("location_name", "")),
+                "" if item.get("armor_max") is None else str(item["armor_max"]),
+                "" if item.get("internal_max") is None else str(item["internal_max"]),
+            ] for item in locations if item.get("location_code") != "REPLACE"
+        ])
+        weapons = self.base_payload.get("weapons", [])
+        self._populate_table(self.weapon_table, [[
+            str(item.get("name", "")), str(item.get("location", "")),
+            str(item.get("quantity", 1)), str(item.get("damage", "")),
+            str(item.get("heat", "")), str(item.get("minimum_range", "")),
+            str(item.get("short_range", "")), str(item.get("medium_range", "")),
+            str(item.get("long_range", "")),
+        ] for item in weapons])
+
+        critical_rows = []
+        for location in locations:
+            for slot in location.get("critical_slots", []):
+                critical_rows.append([
+                    str(location.get("location_code", "")),
+                    str(slot.get("slot_number", "")),
+                    str(slot.get("equipment", "Roll Again")),
+                ])
+        self._populate_table(self.critical_table, critical_rows)
+        self.verify_check.setChecked(False)
+        self.import_button.setEnabled(False)
+        self.review.setText(
+            f"Loaded the currently stored information for {unit['chassis']} "
+            f"{unit['variant']} as a starting point. It has not been read from this PDF. "
+            "Check and correct every row against the selected sheet."
         )
 
-    def load_json_file(self) -> None:
-        filename, _ = QFileDialog.getOpenFileName(
-            self, "Load Record-Sheet JSON", str(Path.home()), "JSON files (*.json)"
+    def _build_payload(self) -> dict:
+        unit_id = self.unit_picker.currentData()
+        unit = self.catalogue.get_unit(unit_id) if unit_id else None
+        if unit is None:
+            raise ValueError("Select an existing catalogue variant first.")
+        payload = dict(self.base_payload)
+        payload["unit_id"] = unit_id
+        payload["record_sheet_status"] = self.status_picker.currentData()
+        payload["source_title"] = self.source_title.text().strip()
+        payload["source_reference"] = self.source_reference.text().strip()
+        payload["verification_notes"] = (
+            "Entered and reviewed by the user against the selected source PDF. "
+            "PDF text extraction is a reference aid and does not automatically verify values."
         )
-        if not filename:
-            return
-        try:
-            self.json_editor.setPlainText(Path(filename).read_text(encoding="utf-8"))
-            self.verification_check.setChecked(False)
-            self.validate_and_preview()
-        except OSError as exc:
-            QMessageBox.critical(self, "Could not load JSON", str(exc))
 
-    def validate_and_preview(self) -> dict | None:
-        try:
-            payload = parse_record_sheet_json(self.json_editor.toPlainText())
-            validate_record_sheet(payload)
-            if any(
-                location.get("location_code") == "REPLACE"
-                or location.get("location_name", "").startswith("Replace with")
-                for location in payload["locations"]
-            ):
+        locations = []
+        location_by_code = {}
+        for row in range(self.location_table.rowCount()):
+            code = self._cell(self.location_table, row, 0).upper()
+            name = self._cell(self.location_table, row, 1)
+            if not code and not name:
+                continue
+            if not code or not name:
+                raise ValueError(f"Location row {row + 1}: enter both a location code and name.")
+            entry = {
+                "location_code": code,
+                "location_name": name,
+                "armor_max": self._optional_int(
+                    self._cell(self.location_table, row, 2), f"{code} armor"
+                ),
+                "internal_max": self._optional_int(
+                    self._cell(self.location_table, row, 3), f"{code} internal structure"
+                ),
+                "critical_slots": [],
+            }
+            locations.append(entry)
+            location_by_code[code] = entry
+        if not locations:
+            raise ValueError("Add the locations shown on the record sheet.")
+
+        for row in range(self.critical_table.rowCount()):
+            code = self._cell(self.critical_table, row, 0).upper()
+            number_text = self._cell(self.critical_table, row, 1)
+            equipment = self._cell(self.critical_table, row, 2) or "Roll Again"
+            if not code and not number_text and not equipment:
+                continue
+            if code not in location_by_code:
                 raise ValueError(
-                    "The template still contains a placeholder location. Replace it with "
-                    "the exact location data from the record sheet before previewing."
+                    f"Critical slot row {row + 1}: location {code or '(blank)'} "
+                    "is not in the locations table."
                 )
+            try:
+                number = int(number_text)
+            except ValueError as exc:
+                raise ValueError(f"Critical slot row {row + 1}: enter a slot number.") from exc
+            if number < 1:
+                raise ValueError("Critical slot numbers start at 1.")
+            location_by_code[code]["critical_slots"].append({
+                "slot_number": number,
+                "equipment": equipment,
+                "verification_status": "verified" if payload["record_sheet_status"] == "verified"
+                                       else "partial",
+                "source_reference": payload["source_reference"],
+            })
+
+        weapons = []
+        for row in range(self.weapon_table.rowCount()):
+            name = self._cell(self.weapon_table, row, 0)
+            location = self._cell(self.weapon_table, row, 1)
+            if not name and not location:
+                continue
+            if not name or not location:
+                raise ValueError(f"Weapon row {row + 1}: enter both item name and location.")
+            quantity_text = self._cell(self.weapon_table, row, 2) or "1"
+            try:
+                quantity = int(quantity_text)
+            except ValueError as exc:
+                raise ValueError(f"Weapon row {row + 1}: quantity must be a whole number.") from exc
+            if quantity < 1:
+                raise ValueError(f"Weapon row {row + 1}: quantity must be at least 1.")
+            weapons.append({
+                "name": name, "location": location, "quantity": quantity,
+                "damage": self._cell(self.weapon_table, row, 3) or None,
+                "heat": self._optional_int(self._cell(self.weapon_table, row, 4),
+                                           f"Weapon row {row + 1} heat"),
+                "minimum_range": self._optional_int(self._cell(self.weapon_table, row, 5),
+                                                    f"Weapon row {row + 1} minimum range"),
+                "short_range": self._optional_int(self._cell(self.weapon_table, row, 6),
+                                                  f"Weapon row {row + 1} short range"),
+                "medium_range": self._optional_int(self._cell(self.weapon_table, row, 7),
+                                                   f"Weapon row {row + 1} medium range"),
+                "long_range": self._optional_int(self._cell(self.weapon_table, row, 8),
+                                                 f"Weapon row {row + 1} long range"),
+                "verification_status": "verified" if payload["record_sheet_status"] == "verified"
+                                       else "partial",
+                "source_reference": payload["source_reference"],
+            })
+        payload["locations"] = locations
+        payload["weapons"] = weapons
+        validate_record_sheet(payload)
+        return payload
+
+    def review_record_sheet(self) -> None:
+        self.verify_check.setChecked(False)
+        self.import_button.setEnabled(False)
+        try:
+            payload = self._build_payload()
             unit = self.catalogue.get_unit(payload["unit_id"])
-            if unit is None:
-                raise ValueError(
-                    "This importer only accepts an exact unit_id already in the catalogue. "
-                    "It cannot add or expand the 39-mech catalogue."
-                )
-            summary = (
-                f"VALID JSON — {unit['chassis']} {unit['variant']} | "
-                f"Status: {payload['record_sheet_status']} | "
-                f"Locations: {len(payload['locations'])} | "
-                f"Weapons: {len(payload.get('weapons', []))} | "
-                f"Critical slots: {sum(len(x.get('critical_slots', [])) for x in payload['locations'])}. "
-                f"Source: {payload['source_title']} — {payload['source_reference']}. "
-                "No catalogue changes have been made yet."
+            critical_count = sum(len(item["critical_slots"]) for item in payload["locations"])
+            missing_armor = sum(item["armor_max"] is None for item in payload["locations"])
+            missing_internal = sum(item["internal_max"] is None for item in payload["locations"])
+            self.review.setText(
+                f"READY FOR YOUR FINAL CHECK — {unit['chassis']} {unit['variant']}\n"
+                f"{len(payload['locations'])} locations • {len(payload['weapons'])} weapons / "
+                f"equipment entries • {critical_count} critical slots\n"
+                f"Missing armor values: {missing_armor} • Missing internal values: "
+                f"{missing_internal}\n"
+                f"Source: {payload['source_title']} — {payload['source_reference']}\n"
+                "No catalogue changes have been made. Compare every value with the PDF, "
+                "then check the confirmation box."
             )
-            self.preview.setText(summary)
-            return payload
+            self._reviewed_payload = payload
         except (ValueError, TypeError, KeyError) as exc:
-            self.preview.setText(f"NOT READY — {exc}")
-            return None
+            self.review.setText(f"NOT READY — {exc}")
+            self._reviewed_payload = None
 
-    def import_json(self) -> None:
-        payload = self.validate_and_preview()
-        if payload is None:
-            QMessageBox.warning(self, "Record sheet needs correction", self.preview.text())
-            return
-        if not self.verification_check.isChecked():
+    def _update_import_enabled(self, checked: bool) -> None:
+        self.import_button.setEnabled(
+            checked and getattr(self, "_reviewed_payload", None) is not None
+        )
+
+    def import_record_sheet(self) -> None:
+        if not self.verify_check.isChecked() or not getattr(self, "_reviewed_payload", None):
             QMessageBox.warning(
-                self, "Source verification required",
-                "Compare the JSON against the PDF and check the verification box before importing.",
+                self, "Review required",
+                "Review the record sheet and confirm that you checked it against the PDF."
             )
             return
         try:
-            self.catalogue.import_record_sheet(payload)
+            self.catalogue.import_record_sheet(self._reviewed_payload)
         except (ValueError, TypeError, KeyError) as exc:
             QMessageBox.critical(self, "Record-sheet import failed", str(exc))
+            return
+        self.accept()
+lf, "Record-sheet import failed", str(exc))
             return
         self.accept()
 
