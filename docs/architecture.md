@@ -48,3 +48,14 @@ Rules calculations require unit tests against documented official examples or in
 - Changing the preference later affects future battles only; it must not rewrite existing battle rulesets.
 - A battle uses exactly one rules profile at a time. Rules data and modifiers must not be mixed across profiles.
 - Each profile has its own verification status and source provenance. Unverified rules stay disabled for authoritative automatic calculations.
+
+## Battle creation and save format
+
+- Creating a battle snapshots the current `battle/default_ruleset` preference into the battle's `ruleset.id` and display name.
+- The snapshot is battle-owned metadata. Changing the application preference does not mutate an open or previously saved battle.
+- Battle files use the `.btbattle` extension and a versioned JSON envelope. JSON is used so saves are portable and inspectable.
+- The envelope includes a stable battle ID, format version, timestamps, ruleset identity, four active mech slots, and a metadata object for future battle state.
+- Save writes use a temporary file followed by an atomic replace. Opening validates the format version, four-slot limit, and supported ruleset identity before replacing the active battle.
+- Save files are user data and live wherever the user chooses; they are not stored in the Git repository or the catalogue database.
+- The current UI connects New, Save, Save As, and Open. Mech selection and in-battle GATOR/PSR/damage state are future additions to the same save envelope.
+
