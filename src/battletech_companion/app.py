@@ -115,13 +115,14 @@ class UnitPicker(QDialog):
 class MechSlot(QWidget):
     """One lance slot with a snapshot-backed record sheet and damage controls."""
 
-    def __init__(self, slot: int, on_choose, on_clear, on_damage, on_critical,
-                 on_reset, parent=None) -> None:
+    def __init__(self, slot: int, on_choose, on_clear, on_damage, on_location_damage,
+                 on_critical, on_reset, parent=None) -> None:
         super().__init__(parent)
         self.slot = slot
         self.on_choose = on_choose
         self.on_clear = on_clear
         self.on_damage = on_damage
+        self.on_location_damage = on_location_damage
         self.on_critical = on_critical
         self.on_reset = on_reset
         layout = QVBoxLayout(self)
@@ -324,7 +325,7 @@ class MechSlot(QWidget):
                     )
                     button.clicked.connect(
                         lambda _checked=False, s=self.slot, c=code, a=amount:
-                        self.adjust_location_damage(s, c, a)
+                        self.on_location_damage(s, c, a)
                     )
                     pool_row.addWidget(button)
                 detail_layout.addLayout(pool_row)
@@ -537,7 +538,7 @@ class MainWindow(QMainWindow):
         for index in range(1, 5):
             slot_widget = MechSlot(
                 index, self.choose_mech, self.clear_mech, self.adjust_mech_damage,
-                self.toggle_critical, self.reset_mech,
+                self.adjust_location_damage, self.toggle_critical, self.reset_mech,
             )
             self.slots.append(slot_widget)
             self.tabs.addTab(slot_widget, f"Mech {index}")
