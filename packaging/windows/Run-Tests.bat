@@ -11,6 +11,8 @@ python -m pip install -e ".[dev]"
 if errorlevel 1 goto failed
 python -m pytest -v
 if errorlevel 1 goto failed
+python -m ruff check --fix src tests
+if errorlevel 1 goto failed
 python -m ruff check src tests
 if errorlevel 1 goto failed
 echo.
