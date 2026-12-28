@@ -9,6 +9,8 @@ from pathlib import Path
 
 from PySide6.QtCore import QSettings, QStandardPaths, Qt, QUrl
 from PySide6.QtGui import QAction, QActionGroup, QDesktopServices
+from pypdf.errors import PdfReadError
+
 from PySide6.QtWidgets import (
     QApplication,
     QCheckBox,
@@ -1022,7 +1024,7 @@ class PdfRecordSheetImportDialog(QDialog):
                     f"{self.pdf_path.name} — {self.page_count} page(s). No selectable text; "
                     "possibly scanned. Manual transcription required."
                 )
-        except Exception as exc:
+        except (OSError, ValueError, RuntimeError, PdfReadError) as exc:
             self.pdf_status.setText(f"PDF reference warning: {exc}")
             self.source_text.setPlainText(
                 "The PDF could not be text-extracted. You can still use the original PDF "
@@ -1720,8 +1722,8 @@ def run() -> int:
                 f"The application could not start.\n\n"
                 f"An error report was saved to:\n{log_path}",
             )
-        except Exception:
-            pass
+        except RuntimeError:
+            logger.exception("Could not display the startup failure dialog")
         return 1
 
     logger.info("Main window displayed successfully")
