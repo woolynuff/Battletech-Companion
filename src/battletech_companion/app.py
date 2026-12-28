@@ -372,7 +372,7 @@ class MechSlot(QWidget):
                 value = current.get(f"{pool}_current", maximum)
                 title = "Armor" if pool == "armor" else "Internal"
                 button = QPushButton(
-                    f"{location['location_name']} ({code})\\n{value}/{maximum}"
+                    f"{location['location_name']} ({code})\n{value}/{maximum}"
                 )
                 button.setMinimumSize(112, 58)
                 button.setStyleSheet(
