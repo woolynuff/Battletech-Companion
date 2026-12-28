@@ -8,13 +8,27 @@ from pathlib import Path
 from PySide6.QtCore import QSettings, QStandardPaths
 from PySide6.QtGui import QAction, QActionGroup
 from PySide6.QtWidgets import (
-    QApplication, QDialog, QFileDialog, QHBoxLayout, QLabel, QLineEdit,
-    QListWidget, QMainWindow, QMessageBox, QPushButton, QTabWidget, QVBoxLayout,
+    QApplication,
+    QDialog,
+    QFileDialog,
+    QHBoxLayout,
+    QLabel,
+    QLineEdit,
+    QListWidget,
+    QMainWindow,
+    QMessageBox,
+    QPushButton,
+    QTabWidget,
+    QVBoxLayout,
     QWidget,
 )
 
 from battletech_companion.battle import (
-    SUPPORTED_RULESETS, load_battle, new_battle, save_battle, set_battle_mech,
+    SUPPORTED_RULESETS,
+    load_battle,
+    new_battle,
+    save_battle,
+    set_battle_mech,
 )
 from battletech_companion.storage.catalogue import Catalogue
 
@@ -257,7 +271,7 @@ class MainWindow(QMainWindow):
         try:
             payload = json.loads(Path(filename).read_text(encoding="utf-8"))
             if not isinstance(payload, list):
-                raise ValueError("Catalogue import must be a JSON array of unit records.")
+                raise TypeError("Catalogue import must be a JSON array of unit records.")
             count = self.catalogue.import_units(payload)
         except (OSError, json.JSONDecodeError, ValueError, TypeError) as exc:
             QMessageBox.critical(self, "Catalogue import failed", str(exc))
