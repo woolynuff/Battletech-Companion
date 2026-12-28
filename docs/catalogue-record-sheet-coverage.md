@@ -25,3 +25,5 @@ All 39 catalogue entries now have sourced base data. The 38 Partial entries are 
 
 1. Transcribe and verify critical-slot grids for the 38 Partial official sheets, preserving every empty critical slot as `Roll Again`.
 2. Validate each completed entry against its source PDF and the catalogue import validator before promoting it to Verified.
+
+The catalogue import test verifies that older Suggested entries are upgraded to official Partial sheets and that repeated launches do not re-import already sourced sheets.
