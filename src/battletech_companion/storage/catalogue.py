@@ -218,7 +218,11 @@ class Catalogue:
             unit = self.get_unit(sheet.get("unit_id", ""))
             if unit is None:
                 raise ValueError(f"Bundled suggested sheet references unknown unit: {sheet.get('unit_id')}")
-            if unit["record_sheet_status"] in {"verified", "partial", "suggested"}:
+            existing_status = unit["record_sheet_status"]
+            incoming_status = sheet.get("record_sheet_status")
+            if existing_status in {"verified", "partial"}:
+                continue
+            if existing_status == "suggested" and incoming_status != "verified":
                 continue
             self.import_record_sheet(sheet)
             imported += 1
