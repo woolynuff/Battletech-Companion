@@ -126,10 +126,34 @@ class Catalogue:
                          unit_type=excluded.unit_type, tonnage=excluded.tonnage,
                          battle_value=excluded.battle_value, tech_base=excluded.tech_base,
                          introduction_year=excluded.introduction_year,
-                         record_sheet_status=excluded.record_sheet_status,
-                         source_title=excluded.source_title,
-                         source_reference=excluded.source_reference,
-                         verification_notes=excluded.verification_notes""",
+                         record_sheet_status=CASE
+                           WHEN units.record_sheet_status IN ('verified', 'partial')
+                             OR EXISTS (
+                               SELECT 1 FROM record_sheet_quality q
+                               WHERE q.unit_id = units.unit_id
+                             )
+                           THEN units.record_sheet_status ELSE excluded.record_sheet_status END,
+                         source_title=CASE
+                           WHEN units.record_sheet_status IN ('verified', 'partial')
+                             OR EXISTS (
+                               SELECT 1 FROM record_sheet_quality q
+                               WHERE q.unit_id = units.unit_id
+                             )
+                           THEN units.source_title ELSE excluded.source_title END,
+                         source_reference=CASE
+                           WHEN units.record_sheet_status IN ('verified', 'partial')
+                             OR EXISTS (
+                               SELECT 1 FROM record_sheet_quality q
+                               WHERE q.unit_id = units.unit_id
+                             )
+                           THEN units.source_reference ELSE excluded.source_reference END,
+                         verification_notes=CASE
+                           WHEN units.record_sheet_status IN ('verified', 'partial')
+                             OR EXISTS (
+                               SELECT 1 FROM record_sheet_quality q
+                               WHERE q.unit_id = units.unit_id
+                             )
+                           THEN units.verification_notes ELSE excluded.verification_notes END""",
                     (
                         item["unit_id"], item["chassis"], item["variant"],
                         item.get("unit_type", "BattleMech"), item.get("tonnage"),
