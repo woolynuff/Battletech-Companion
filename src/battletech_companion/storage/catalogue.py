@@ -25,6 +25,20 @@ class Catalogue:
         with self.connect() as db:
             db.executescript(schema)
 
+    def seed_if_empty(self, seed_path: str | Path) -> int:
+        """Load bundled identity-only starter records into a brand-new catalogue.
+
+        Existing local catalogue contents are never overwritten or deleted.
+        """
+        with self.connect() as db:
+            existing = db.execute("SELECT COUNT(*) FROM units").fetchone()[0]
+        if existing:
+            return 0
+        records = json.loads(Path(seed_path).read_text(encoding="utf-8"))
+        if not isinstance(records, list):
+            raise ValueError("Bundled starter catalogue must be a JSON array.")
+        return self.import_units(records)
+
     def search_units(self, query: str = "") -> list[dict[str, Any]]:
         pattern = f"%{query.strip()}%"
         match_all = not query.strip()
