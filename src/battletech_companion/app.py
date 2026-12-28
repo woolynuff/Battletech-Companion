@@ -203,7 +203,7 @@ class MechSlot(QWidget):
                 armor_text = "?" if armor_max is None else f"{armor}/{armor_max}"
                 internal_text = "?" if internal_max is None else f"{internal}/{internal_max}"
                 tile = QLabel(
-                    f"<b>{location['location_name']}</b> ({code)<escape>)</escape>\n"
+                    f"<b>{location['location_name']}</b> ({code})\n"
                     f"Armor {armor_text}\nInternal {internal_text}"
                 )
                 tile.setAlignment(Qt.AlignmentFlag.AlignCenter)
