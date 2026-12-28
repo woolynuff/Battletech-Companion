@@ -129,7 +129,13 @@ def reset_mech_damage(data: dict[str, Any], slot: int) -> None:
     mech = data["mechs"][slot - 1]
     if mech is None:
         return
+    previous_history = list(mech.get("damage", {}).get("history", []))
     mech["damage"] = reset_damage_state(mech.get("record_sheet"))
+    mech["damage"]["history"] = previous_history + [{
+        "at": datetime.now(UTC).isoformat(),
+        "type": "reset",
+        "note": "Damage and critical marks reset to record-sheet values.",
+    }]
 
 
 def save_battle(data: dict[str, Any], path: str | Path) -> Path:
