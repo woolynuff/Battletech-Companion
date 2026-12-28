@@ -71,6 +71,17 @@ def sample_sheet():
     }
 
 
+def test_metadata_only_import_cannot_mark_record_sheet_verified(tmp_path):
+    catalogue = make_catalogue(tmp_path)
+    with pytest.raises(ValueError):
+        catalogue.import_units([{
+            "unit_id": "test-mech",
+            "chassis": "TestMech",
+            "variant": "TM-1",
+            "record_sheet_status": "verified",
+        }])
+
+
 def test_record_sheet_import_populates_variant_locations_weapons_and_criticals(tmp_path):
     catalogue = make_catalogue(tmp_path)
     catalogue.import_record_sheet(sample_sheet())
