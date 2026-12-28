@@ -25,6 +25,14 @@ A lightweight desktop companion for **Classic BattleTech** tabletop play, design
 
 The SQLite database and battle saves are stored in the user's local application-data directory, not in this repository.
 
+## Downloads
+
+Windows builds are published on the repository's [GitHub Releases page](https://github.com/woolynuff/Battletech-Companion/releases). Each release provides the main **BattleTech Companion Windows ZIP**. When a redistributable image pack is available, it is published as a separate, optional **Mech Images Pack ZIP** attached to the same release.
+
+To install optional images, download the image pack and use **Settings → Install Mech Images Pack…** in the application. The app stores the images locally and never downloads mech artwork while running. The Art / Sketch setting applies to all four lance tabs. The application works normally without the optional pack.
+
+Image packs use a versioned `manifest.json` and image files named by the existing catalogue unit IDs. Only images cleared for redistribution should be added to `assets/mech_images/`; the release workflow omits the optional image-pack download when the manifest contains no images.
+
 ## Rules and data integrity
 
 See [the official rules policy](docs/official-rules-policy.md). Unverified rules or mech data must be marked as unverified and must not silently feed authoritative calculations.

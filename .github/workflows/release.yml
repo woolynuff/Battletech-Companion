@@ -1,0 +1,74 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  windows-release:
+    name: Build Windows release assets
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install application and test tools
+        run: |
+          python -m pip install -e ".[dev]"
+          python -m pip install pyinstaller
+
+      - name: Run tests and lint
+        run: |
+          python -m pytest
+          python -m ruff check src tests
+
+      - name: Build Windows application
+        run: >
+          pyinstaller --noconfirm --clean --windowed
+          --name "BattleTech Companion"
+          --collect-all battletech_companion
+          src/battletech_companion/app.py
+
+      - name: Archive Windows application
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "dist/BattleTech Companion" -DestinationPath "dist/BattleTech-Companion-Windows.zip"
+
+      - name: Build optional mech image pack
+        id: image-pack
+        shell: pwsh
+        run: |
+          $root = "assets/mech_images"
+          $manifest = Get-Content "$root/manifest.json" -Raw | ConvertFrom-Json
+          if ($manifest.images.Count -gt 0) {
+            python -c "import json,pathlib,zipfile; root=pathlib.Path('assets/mech_images'); data=json.loads((root/'manifest.json').read_text(encoding='utf-8')); z=zipfile.ZipFile('dist/Mech-Images-Pack.zip','w',zipfile.ZIP_DEFLATED); z.write(root/'manifest.json','manifest.json'); [z.write(root/item['file'],item['file']) for item in data['images']]; z.close()"
+            "has_images=true" >> $env:GITHUB_OUTPUT
+          } else {
+            "has_images=false" >> $env:GITHUB_OUTPUT
+            Write-Host "No redistributable mech images are listed; skipping the optional image-pack asset."
+          }
+
+      - name: Publish main program download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: BattleTech Companion ${{ github.ref_name }}
+          generate_release_notes: true
+          files: dist/BattleTech-Companion-Windows.zip
+
+      - name: Publish optional image-pack download
+        if: steps.image-pack.outputs.has_images == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: dist/Mech-Images-Pack.zip

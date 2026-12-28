@@ -4,12 +4,13 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import sys
+import zipfile
 from pathlib import Path
 
-from PySide6.QtCore import QSettings, QStandardPaths, Qt, QUrl
+from PySide6.QtCore import QSettings, QStandardPaths, Qt
 from PySide6.QtGui import QAction, QActionGroup, QDesktopServices, QPixmap, QImage, QColor
-from PySide6.QtNetwork import QNetworkAccessManager, QNetworkRequest
 from pypdf.errors import PdfReadError
 
 from PySide6.QtWidgets import (
@@ -416,7 +417,6 @@ class MechSlot(QWidget):
         layout.addLayout(header)
         self.image_style = "art"
         self._image_unit_id = None
-        self._image_manager = QNetworkAccessManager(self)
         self._image_cache = Path(QStandardPaths.writableLocation(
             QStandardPaths.StandardLocation.AppDataLocation
         )) / "mech_images"
@@ -447,9 +447,14 @@ class MechSlot(QWidget):
     def set_image_style(self, style: str) -> None:
         self.image_style = style if style in ("art", "sketch") else "art"
         if self._image_unit_id:
-            cached = self._image_cache / f"{self._image_unit_id}.webp"
-            if cached.exists():
-                self._show_mech_image(cached.read_bytes(), self._image_unit_id)
+            self._load_mech_image(self._image_unit_id)
+
+    def _find_mech_image(self, unit_id: str) -> Path | None:
+        for suffix in (".webp", ".png", ".jpg", ".jpeg"):
+            candidate = self._image_cache / f"{unit_id}{suffix}"
+            if candidate.is_file():
+                return candidate
+        return None
 
     def _show_mech_image(self, data: bytes, unit_id: str) -> None:
         if unit_id != self._image_unit_id:
@@ -477,69 +482,22 @@ class MechSlot(QWidget):
             pixmap = QPixmap.fromImage(sketch)
         self.mech_image.setPixmap(pixmap)
         self.mech_image.setToolTip(
-            "Official Master Unit List illustration" if self.image_style == "art"
-            else "Monochrome sketch view of the official illustration"
+            "Locally installed mech illustration" if self.image_style == "art"
+            else "Monochrome sketch view of the locally installed illustration"
         )
 
     def _load_mech_image(self, unit_id: str) -> None:
         self._image_unit_id = unit_id
         self.mech_image.clear()
-        cached = self._image_cache / f"{unit_id}.webp"
-        if cached.exists():
-            self._show_mech_image(cached.read_bytes(), unit_id)
+        image_path = self._find_mech_image(unit_id)
+        if image_path is None:
+            self.mech_image.setText("No image installed\nUse Settings to install the optional pack")
+            self.mech_image.setToolTip("Mech images are an optional separate download.")
             return
-        self.mech_image.setText("Loading official image…")
-        url = QUrl(f"https://masterunitlist.battletech.com/units/{unit_id}")
-        request = QNetworkRequest(url)
-        request.setRawHeader(b"User-Agent", b"BattleTech-Companion/1.0")
-        reply = self._image_manager.get(request)
-        reply.finished.connect(
-            lambda current=reply, key=unit_id: self._handle_image_reply(current, key, "page")
-        )
-
-    def _handle_image_reply(self, reply, unit_id: str, stage: str) -> None:
-        data = bytes(reply.readAll())
-        request_error = reply.error()
-        error_text = reply.errorString()
-        reply.deleteLater()
-        if unit_id != self._image_unit_id:
-            return
-        if request_error:
-            self.mech_image.setText(f"Image load failed: {error_text}")
-            return
-        if stage == "page":
-            import re
-            from html import unescape
-            # MUL image links may be absolute or relative, and can carry
-            # query strings. Match the URL itself rather than assuming a
-            # particular HTML attribute/quote format.
-            match = re.search(
-                rb"""((?:https?:)?//[^"'\s<>]*point-backs/unit-art/[^"'\s<>]+|/point-backs/unit-art/[^"'\s<>]+)""",
-                data,
-                re.IGNORECASE,
-            )
-            if not match:
-                self.mech_image.setText("No official image link found")
-                return
-            image_path = unescape(match.group(1).decode("utf-8", errors="ignore"))
-            image_path = image_path.replace("\\/", "/")
-            image_path = image_path.split("?", 1)[0]
-            image_url = QUrl("https://masterunitlist.battletech.com").resolved(QUrl(image_path))
-            image_request = QNetworkRequest(image_url)
-            image_request.setRawHeader(b"User-Agent", b"BattleTech-Companion/1.0")
-            image_reply = self._image_manager.get(image_request)
-            image_reply.finished.connect(
-                lambda current=image_reply, key=unit_id: self._handle_image_reply(
-                    current, key, "image"
-                )
-            )
-            return
-        if not data:
+        try:
+            self._show_mech_image(image_path.read_bytes(), unit_id)
+        except OSError:
             self.mech_image.setText("Image unavailable")
-            return
-        cache_path = self._image_cache / f"{unit_id}.webp"
-        cache_path.write_bytes(data)
-        self._show_mech_image(data, unit_id)
 
     def display_unit(self, unit: dict | None) -> None:
         self._clear_sheet()
@@ -1500,6 +1458,10 @@ class MainWindow(QMainWindow):
             action.setChecked(style_id == selected_image_style)
             self.image_style_actions.addAction(action)
             image_style_menu.addAction(action)
+        settings_menu.addSeparator()
+        install_images_action = QAction("Install Mech Images Pack…", self)
+        install_images_action.triggered.connect(self._install_mech_images_pack)
+        settings_menu.addAction(install_images_action)
 
         database_menu = self.menuBar().addMenu("&Database")
         browse_action = QAction("&Browse Official Catalogue", self)
@@ -1571,6 +1533,63 @@ class MainWindow(QMainWindow):
         self.settings.sync()
         self._render_lance()
         self._refresh_status(f"Mech image style set to {style.title()}.")
+
+    def _install_mech_images_pack(self) -> None:
+        """Validate and install a separately downloaded mech image ZIP."""
+        filename, _ = QFileDialog.getOpenFileName(
+            self, "Install Mech Images Pack", str(Path.home()), "ZIP archives (*.zip)"
+        )
+        if not filename:
+            return
+
+        image_dir = Path(QStandardPaths.writableLocation(
+            QStandardPaths.StandardLocation.AppDataLocation
+        )) / "mech_images"
+        allowed_suffixes = {".webp", ".png", ".jpg", ".jpeg"}
+        installed = 0
+        try:
+            with zipfile.ZipFile(filename) as archive:
+                manifest = json.loads(archive.read("manifest.json").decode("utf-8"))
+                entries = manifest.get("images") if isinstance(manifest, dict) else None
+                if manifest.get("format_version") != 1 or not isinstance(entries, list):
+                    raise ValueError("This is not a supported BattleTech Companion image pack.")
+
+                image_dir.mkdir(parents=True, exist_ok=True)
+                for entry in entries:
+                    if not isinstance(entry, dict):
+                        raise ValueError("The image pack manifest contains an invalid entry.")
+                    unit_id = str(entry.get("unit_id", ""))
+                    file_name = str(entry.get("file", ""))
+                    suffix = Path(file_name).suffix.lower()
+                    if (
+                        not re.fullmatch(r"[A-Za-z0-9_.-]+", unit_id)
+                        or Path(file_name).name != file_name
+                        or suffix not in allowed_suffixes
+                    ):
+                        raise ValueError("The image pack contains an unsafe or unsupported file entry.")
+                    data = archive.read(file_name)
+                    if QImage.fromData(data).isNull():
+                        raise ValueError(f"The image for {unit_id} is not a readable image.")
+                    destination = image_dir / f"{unit_id}{suffix}"
+                    for old_suffix in allowed_suffixes:
+                        old_path = image_dir / f"{unit_id}{old_suffix}"
+                        if old_path.exists() and old_path != destination:
+                            old_path.unlink()
+                    destination.write_bytes(data)
+                    installed += 1
+                (image_dir / "manifest.json").write_text(
+                    json.dumps(manifest, indent=2), encoding="utf-8"
+                )
+        except (OSError, zipfile.BadZipFile, KeyError, json.JSONDecodeError, ValueError, TypeError) as exc:
+            QMessageBox.critical(self, "Image pack installation failed", str(exc))
+            return
+
+        self._render_lance()
+        QMessageBox.information(
+            self, "Mech images installed",
+            f"Installed {installed} mech image(s). Art and Sketch styles are available in Settings."
+        )
+        self._refresh_status(f"Installed {installed} mech image(s).")
 
     def create_new_battle(self) -> None:
         if self.active_battle is not None:
