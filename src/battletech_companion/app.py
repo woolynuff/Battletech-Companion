@@ -1550,7 +1550,9 @@ class MainWindow(QMainWindow):
         try:
             with zipfile.ZipFile(filename) as archive:
                 manifest = json.loads(archive.read("manifest.json").decode("utf-8"))
-                entries = manifest.get("images") if isinstance(manifest, dict) else None
+                if not isinstance(manifest, dict):
+                    raise ValueError("The image pack manifest must contain a JSON object.")
+                entries = manifest.get("images")
                 if manifest.get("format_version") != 1 or not isinstance(entries, list):
                     raise ValueError("This is not a supported BattleTech Companion image pack.")
 
