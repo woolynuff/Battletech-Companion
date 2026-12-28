@@ -159,11 +159,14 @@ class MechSlot(QWidget):
             self.identity.setText("Empty — choose a BattleMech from the catalogue.")
             return
         self.identity.setText(
-            f"{unit['chassis']} {unit['variant']}\n"
-            f"{unit.get('tonnage') if unit.get('tonnage') is not None else 'Unknown'} tons | "
-            f"BV {unit.get('battle_value') if unit.get('battle_value') is not None else 'Unknown'}\n"
-            f"Record sheet status: {unit.get('record_sheet_status', 'unavailable')} | "
-            f"Catalogue ID: {unit['unit_id']}"
+            f"<b>{unit['chassis']} {unit['variant']}</b>  |  "
+            f"{unit.get('unit_type') or 'BattleMech'}  |  "
+            f"{unit.get('tonnage') if unit.get('tonnage') is not None else 'Unknown'} tons  |  "
+            f"BV {unit.get('battle_value') if unit.get('battle_value') is not None else 'Unknown'}"
+        )
+        self.identity.setStyleSheet(
+            "QLabel { background: #292d32; color: #f4f0e7; border: 2px solid #b58a35; "
+            "padding: 10px; font-size: 16px; font-weight: bold; }"
         )
         sheet = unit.get("record_sheet") or {}
         status = sheet.get("record_sheet_status", unit.get("record_sheet_status", "unavailable"))
@@ -376,7 +379,21 @@ class MainWindow(QMainWindow):
             )
 
         self.setWindowTitle("BattleTech Companion v4 — Development")
-        self.resize(1200, 820)
+        self.resize(1400, 900)
+        self.setStyleSheet("""
+            QMainWindow, QWidget { background: #d8d4ca; color: #242424; }
+            QMenuBar, QMenu { background: #292d32; color: #f2eee5; }
+            QMenuBar::item:selected, QMenu::item:selected { background: #555b61; }
+            QTabWidget::pane { border: 1px solid #77736b; background: #e9e5da; }
+            QTabBar::tab { background: #c6c1b6; padding: 8px 18px; border: 1px solid #77736b; }
+            QTabBar::tab:selected { background: #eeeae0; border-bottom: 2px solid #b58a35; }
+            QGroupBox { background: #eeeae0; border: 1px solid #77736b; margin-top: 12px; padding: 8px; font-weight: bold; }
+            QGroupBox::title { subcontrol-origin: margin; left: 8px; padding: 0 5px; color: #37332d; }
+            QPushButton { background: #ded9ce; border: 1px solid #77736b; padding: 5px 8px; }
+            QPushButton:hover { background: #f4e5bf; border-color: #a77b28; }
+            QScrollArea { border: 1px solid #77736b; background: #e9e5da; }
+            QCheckBox { spacing: 6px; }
+        """)
         file_menu = self.menuBar().addMenu("&File")
         new_action = QAction("&New Active Battle", self)
         new_action.triggered.connect(self.create_new_battle)
