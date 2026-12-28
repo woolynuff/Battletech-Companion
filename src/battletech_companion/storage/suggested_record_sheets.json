@@ -4192,5 +4192,695 @@
         "verification_status": "unverified"
       }
     ]
+  },
+  {
+    "unit_id": "griffin-grf-1s",
+    "record_sheet_status": "suggested",
+    "source_title": "Suggested Classic BattleTech record sheet — three-source cross-reference",
+    "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123",
+    "verification_notes": "SUGGESTED ONLY — not transcribed from an official Catalyst digital record sheet. Weapon placement and critical-slot layout agree across the MegaMek MTF and Mordel canonical distribution. Per-location armor and internal structure agree with the archived 3025 Classic record-sheet copy. The archived PDF is hosted by a secondary site, so this remains suggested pending direct official-source confirmation. No Alpha Strike values are used.",
+    "locations": [
+      {
+        "location_code": "LA",
+        "location_name": "Left Arm",
+        "armor_max": 14,
+        "internal_max": 9,
+        "critical_slots": [
+          {
+            "slot_number": 1,
+            "equipment": "Shoulder",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 2,
+            "equipment": "Upper Arm Actuator",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 3,
+            "equipment": "Lower Arm Actuator",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 4,
+            "equipment": "Hand Actuator",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 5,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 6,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 7,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 8,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 9,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 10,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 11,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 12,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          }
+        ]
+      },
+      {
+        "location_code": "RA",
+        "location_name": "Right Arm",
+        "armor_max": 14,
+        "internal_max": 9,
+        "critical_slots": [
+          {
+            "slot_number": 1,
+            "equipment": "Shoulder",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 2,
+            "equipment": "Upper Arm Actuator",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 3,
+            "equipment": "Lower Arm Actuator",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 4,
+            "equipment": "Hand Actuator",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 5,
+            "equipment": "Large Laser",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 6,
+            "equipment": "Large Laser",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 7,
+            "equipment": "Medium Laser",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 8,
+            "equipment": "Medium Laser",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 9,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 10,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 11,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 12,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          }
+        ]
+      },
+      {
+        "location_code": "LT",
+        "location_name": "Left Torso",
+        "armor_max": 20,
+        "internal_max": 13,
+        "critical_slots": [
+          {
+            "slot_number": 1,
+            "equipment": "Jump Jet",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 2,
+            "equipment": "Jump Jet",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 3,
+            "equipment": "LRM 5",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 4,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 5,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 6,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 7,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 8,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 9,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 10,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 11,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 12,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          }
+        ]
+      },
+      {
+        "location_code": "RT",
+        "location_name": "Right Torso",
+        "armor_max": 20,
+        "internal_max": 13,
+        "critical_slots": [
+          {
+            "slot_number": 1,
+            "equipment": "Jump Jet",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 2,
+            "equipment": "Jump Jet",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 3,
+            "equipment": "IS Ammo LRM-5",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 4,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 5,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 6,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 7,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 8,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 9,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 10,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 11,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 12,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          }
+        ]
+      },
+      {
+        "location_code": "CT",
+        "location_name": "Center Torso",
+        "armor_max": 20,
+        "internal_max": 18,
+        "critical_slots": [
+          {
+            "slot_number": 1,
+            "equipment": "Fusion Engine",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 2,
+            "equipment": "Fusion Engine",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 3,
+            "equipment": "Fusion Engine",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 4,
+            "equipment": "Gyro",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 5,
+            "equipment": "Gyro",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 6,
+            "equipment": "Gyro",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 7,
+            "equipment": "Gyro",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 8,
+            "equipment": "Fusion Engine",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 9,
+            "equipment": "Fusion Engine",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 10,
+            "equipment": "Fusion Engine",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 11,
+            "equipment": "Jump Jet",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 12,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          }
+        ]
+      },
+      {
+        "location_code": "HD",
+        "location_name": "Head",
+        "armor_max": 9,
+        "internal_max": 3,
+        "critical_slots": [
+          {
+            "slot_number": 1,
+            "equipment": "Life Support",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 2,
+            "equipment": "Sensors",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 3,
+            "equipment": "Cockpit",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 4,
+            "equipment": "Heat Sink",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 5,
+            "equipment": "Sensors",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 6,
+            "equipment": "Life Support",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 7,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 8,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 9,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 10,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 11,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 12,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          }
+        ]
+      },
+      {
+        "location_code": "LL",
+        "location_name": "Left Leg",
+        "armor_max": 18,
+        "internal_max": 13,
+        "critical_slots": [
+          {
+            "slot_number": 1,
+            "equipment": "Hip",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 2,
+            "equipment": "Upper Leg Actuator",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 3,
+            "equipment": "Lower Leg Actuator",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 4,
+            "equipment": "Foot Actuator",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 5,
+            "equipment": "Heat Sink",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 6,
+            "equipment": "Heat Sink",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 7,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 8,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 9,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 10,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 11,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 12,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          }
+        ]
+      },
+      {
+        "location_code": "RL",
+        "location_name": "Right Leg",
+        "armor_max": 18,
+        "internal_max": 13,
+        "critical_slots": [
+          {
+            "slot_number": 1,
+            "equipment": "Hip",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 2,
+            "equipment": "Upper Leg Actuator",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 3,
+            "equipment": "Lower Leg Actuator",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 4,
+            "equipment": "Foot Actuator",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 5,
+            "equipment": "Heat Sink",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 6,
+            "equipment": "Heat Sink",
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 7,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 8,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 9,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 10,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 11,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          },
+          {
+            "slot_number": 12,
+            "equipment": null,
+            "verification_status": "unverified",
+            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Griffin%20GRF-1S.mtf\nMordel.Net canonical distribution: https://www.mordel.net/tro.php?a=vt&id=136&ut=bm\nArchived Classic 3025 record-sheet copy (secondary host): https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/BattleTech%20%5Bmulti%5D/Record%20Sheets%20%26%20TRO/BattleTech%20-%203025%20Record%20Sheets%20Mechs.pdf#page=123"
+          }
+        ]
+      },
+      {
+        "location_code": "RTC",
+        "location_name": "Center Torso (Rear)",
+        "armor_max": 7,
+        "internal_max": null,
+        "critical_slots": []
+      },
+      {
+        "location_code": "RTL",
+        "location_name": "Left Torso (Rear)",
+        "armor_max": 6,
+        "internal_max": null,
+        "critical_slots": []
+      },
+      {
+        "location_code": "RTR",
+        "location_name": "Right Torso (Rear)",
+        "armor_max": 6,
+        "internal_max": null,
+        "critical_slots": []
+      }
+    ],
+    "weapons": [
+      {
+        "name": "Large Laser",
+        "location": "Right Arm",
+        "quantity": 1,
+        "verification_status": "unverified"
+      },
+      {
+        "name": "Medium Laser",
+        "location": "Right Arm",
+        "quantity": 2,
+        "verification_status": "unverified"
+      },
+      {
+        "name": "LRM 5",
+        "location": "Left Torso",
+        "quantity": 1,
+        "verification_status": "unverified"
+      }
+    ]
   }
 ]
