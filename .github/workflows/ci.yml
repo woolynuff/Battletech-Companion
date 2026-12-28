@@ -20,7 +20,7 @@ jobs:
         shell: bash
         run: |
           curl --fail --location --retry 3 \
-            "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.ref }}" \
+            "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" \
             --output source.tar.gz
           tar -xzf source.tar.gz --strip-components=1
       - uses: actions/setup-python@v5
