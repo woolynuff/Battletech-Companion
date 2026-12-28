@@ -265,6 +265,31 @@ class MechSlot(QWidget):
         else:
             weapon_layout.addWidget(QLabel("No weapon entries supplied for this variant."))
         self.sheet_layout.addWidget(weapon_group)
+
+        history_group = QGroupBox("Damage / Critical History")
+        history_layout = QVBoxLayout(history_group)
+        history = (unit.get("damage") or {}).get("history", [])
+        if history:
+            for event in history[-10:]:
+                event_type = event.get("type")
+                if event_type == "point_adjustment":
+                    label = (
+                        f"{event.get('location_code')} {event.get('pool')}: "
+                        f"{event.get('before')} → {event.get('after')} "
+                        f"({event.get('delta', 0):+})"
+                    )
+                elif event_type == "critical_slot":
+                    state = "destroyed" if event.get("destroyed") else "restored"
+                    label = (
+                        f"{event.get('location_code')} critical slot "
+                        f"{event.get('slot_number')} {state}"
+                    )
+                else:
+                    label = event.get("note", "Damage state reset")
+                history_layout.addWidget(QLabel(f"{event.get('at', '')} — {label}"))
+        else:
+            history_layout.addWidget(QLabel("No damage or critical changes recorded."))
+        self.sheet_layout.addWidget(history_group)
         self.sheet_layout.addStretch(1)
 
 
