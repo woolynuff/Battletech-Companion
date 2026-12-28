@@ -68,7 +68,7 @@ def test_bundled_starter_catalogue_seeds_empty_database_only(tmp_path):
     assert catalogue.search_units("Rifleman")
     assert catalogue.search_units("Thunderbolt")
     assert catalogue.search_units("Atlas")[0]["battle_value"] is None
-    assert catalogue.search_units("Atlas")[0]["record_sheet_status"] == "unavailable"
+    assert catalogue.search_units("Atlas")[0]["record_sheet_status"] == "unverified"
 
     # Seeding is idempotent and never overwrites an existing local catalogue.
     assert catalogue.seed_if_empty(seed) == 0
