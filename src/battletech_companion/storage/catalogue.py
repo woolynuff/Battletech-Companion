@@ -160,7 +160,17 @@ class Catalogue:
                 cursor = db.execute(
                     """UPDATE units SET chassis = ?, variant = ?, unit_type = ?,
                        tonnage = ?, battle_value = ?, tech_base = ?, introduction_year = ?,
-                       metadata_source_title = ?, metadata_source_reference = ?
+                       metadata_source_title = ?, metadata_source_reference = ?,
+                       source_title = CASE
+                           WHEN record_sheet_status IN ('unverified', 'unavailable')
+                           THEN NULL ELSE source_title END,
+                       source_reference = CASE
+                           WHEN record_sheet_status IN ('unverified', 'unavailable')
+                           THEN NULL ELSE source_reference END,
+                       verification_notes = CASE
+                           WHEN record_sheet_status IN ('unverified', 'unavailable')
+                           THEN 'Official MUL unit metadata loaded; no Classic record-sheet data imported.'
+                           ELSE verification_notes END
                        WHERE unit_id = ?""",
                     (
                         item["chassis"], item["variant"], item.get("unit_type", "BattleMech"),
