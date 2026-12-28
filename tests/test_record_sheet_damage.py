@@ -39,7 +39,7 @@ def sample_sheet():
                 "location_code": "CT",
                 "location_name": "Center Torso",
                 "armor_max": 32,
-                "internal_max": coord := 20,
+                "internal_max": 20,
                 "critical_slots": [
                     {"slot_number": 1, "equipment": "Engine", "verification_status": "verified"},
                     {"slot_number": 2, "equipment": "Gyro", "verification_status": "verified"},
