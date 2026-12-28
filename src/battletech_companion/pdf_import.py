@@ -91,5 +91,5 @@ def parse_record_sheet_json(text: str) -> dict[str, Any]:
     except json.JSONDecodeError as exc:
         raise ValueError(f"JSON error on line {exc.lineno}, column {exc.colno}: {exc.msg}") from exc
     if not isinstance(payload, dict):
-        raise ValueError("Record-sheet JSON must contain one object, not an array.")
+        raise TypeError("Record-sheet JSON must contain one object, not an array.")
     return payload
