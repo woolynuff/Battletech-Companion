@@ -59,3 +59,28 @@ Rules calculations require unit tests against documented official examples or in
 - Save files are user data and live wherever the user chooses; they are not stored in the Git repository or the catalogue database.
 - The current UI connects New, Save, Save As, and Open. Mech selection and in-battle GATOR/PSR/damage state are future additions to the same save envelope.
 
+## Catalogue-backed active lance
+
+- The local SQLite catalogue is initialized in the operating system's per-user application-data directory, separately from battle saves.
+- Four active lance slots select units by stable catalogue `unit_id`. The battle save also stores a small chassis/variant/tonnage/BV/record-sheet-status snapshot so the lance remains identifiable if catalogue records are later updated or unavailable.
+- Opening a battle restores all four slot identities from the save; it does not silently substitute a different variant.
+- The catalogue browser supports searching chassis, variant, and unit ID. Catalogue metadata can be imported from a JSON array through Database → Import Catalogue JSON.
+- Import records require `unit_id`, `chassis`, and `variant`. Optional fields include `unit_type`, `tonnage`, `battle_value`, `tech_base`, `introduction_year`, `record_sheet_status`, `source_title`, `source_reference`, and `verification_notes`.
+- Example record:
+  ```json
+  [{
+    "unit_id": "atlas-as7d",
+    "chassis": "Atlas",
+    "variant": "AS7-D",
+    "unit_type": "BattleMech",
+    "tonnage": 100,
+    "battle_value": 1890,
+    "tech_base": "Inner Sphere",
+    "record_sheet_status": "verified",
+    "source_title": "Official record sheet",
+    "source_reference": "Publisher/source locator"
+  }]
+  ```
+- This importer currently handles unit identity and catalogue metadata only. It does not claim to import or verify weapons, armor, internal structure, critical slots, or record-sheet configurations. Those remain separate verified-data work.
+- The repository currently contains the schema and import workflow, not a populated comprehensive official unit dataset. The picker will be empty until catalogue metadata is imported.
+
