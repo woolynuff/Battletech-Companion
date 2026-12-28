@@ -115,15 +115,22 @@ class UnitPicker(QDialog):
         unit = self.catalogue.get_unit(current.data(256))
         if unit is None:
             return
+        bv_source = unit.get("battle_value_source")
+        bv_provenance = (
+            f"BV source: {bv_source['source_title']} | "
+            f"Checked: {bv_source['retrieved_at']}\n"
+            f"BV reference: {bv_source['source_reference']}"
+            if bv_source else
+            "BV source: bundled catalogue value; not yet checked against MUL 2.0"
+        )
         self.details.setText(
             f"ID: {unit['unit_id']}\nType: {unit['unit_type']} | "
             f"Tonnage: {unit.get('tonnage') or 'Unknown'} | "
             f"BV: {unit.get('battle_value') or 'Unknown'}\n"
+            f"{bv_provenance}\n"
             f"Record sheet: {unit['record_sheet_status']} | "
             f"Locations: {len(unit['locations'])} | Weapons: {len(unit['weapons'])}\n"
-            f"Record-sheet source: {unit.get('source_title') or 'Not recorded'}\n"
-            f"Metadata source: {unit.get('metadata_source_title') or 'Not recorded'}\n"
-            f"Metadata reference: {unit.get('metadata_source_reference') or 'Not recorded'}"
+            f"Record-sheet source: {unit.get('source_title') or 'Not recorded'}"
         )
 
     def choose(self) -> None:

@@ -139,7 +139,11 @@ class Catalogue:
                        ON CONFLICT(unit_id) DO UPDATE SET
                          chassis=excluded.chassis, variant=excluded.variant,
                          unit_type=excluded.unit_type, tonnage=excluded.tonnage,
-                         battle_value=excluded.battle_value, tech_base=excluded.tech_base,
+                         battle_value=CASE
+                           WHEN EXISTS (
+                             SELECT 1 FROM unit_bv_history h WHERE h.unit_id = units.unit_id
+                           ) THEN units.battle_value ELSE excluded.battle_value END,
+                         tech_base=excluded.tech_base,
                          introduction_year=excluded.introduction_year,
                          record_sheet_status=CASE
                            WHEN units.record_sheet_status IN ('verified', 'partial')
@@ -256,6 +260,26 @@ class Catalogue:
                 ).fetchone() is None:
                     raise ValueError(f"Official BV references unknown unit: {item['unit_id']}")
             for item in prepared:
+                prior = db.execute(
+                    """SELECT battle_value, metadata_source_reference FROM units
+                       WHERE unit_id = ?""",
+                    (item["unit_id"],),
+                ).fetchone()
+                has_history = db.execute(
+                    "SELECT 1 FROM unit_bv_history WHERE unit_id = ? LIMIT 1",
+                    (item["unit_id"],),
+                ).fetchone()
+                if prior["battle_value"] is not None and has_history is None:
+                    db.execute(
+                        """INSERT OR IGNORE INTO unit_bv_history
+                           (unit_id, battle_value, source_title, source_reference,
+                            source_version, retrieved_at)
+                           VALUES (?, ?, ?, ?, ?, ?)""",
+                        (item["unit_id"], prior["battle_value"],
+                         "Pre-MUL 2.0 local catalogue baseline",
+                         prior["metadata_source_reference"] or item["source_reference"],
+                         "local-baseline", item["retrieved_at"]),
+                    )
                 db.execute(
                     """INSERT OR IGNORE INTO unit_bv_history
                        (unit_id, battle_value, source_title, source_reference,

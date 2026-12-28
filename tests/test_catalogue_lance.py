@@ -219,8 +219,9 @@ def test_official_bv2_import_preserves_history_and_current_value(tmp_path):
     assert unit["battle_value"] == 1901
     assert unit["battle_value_source"]["source_version"] == "MUL 2.0"
     assert [row["battle_value"] for row in catalogue.get_bv_history("atlas-as7d")] == [
-        1901, 1897
+        1901, 1897, 1890
     ]
+    assert catalogue.get_bv_history("atlas-as7d")[-1]["source_version"] == "local-baseline"
 
 
 def test_official_bv2_import_rejects_non_official_source(tmp_path):
@@ -246,3 +247,23 @@ def test_mul2_parser_requires_exact_unit_identity_and_reads_bv():
     assert value == 1897
     with pytest.raises(ValueError):
         parse_mul2_bv(html, "Atlas AS7-K")
+
+
+
+def test_bundled_metadata_does_not_overwrite_verified_mul2_bv(tmp_path):
+    catalogue = make_catalogue(tmp_path)
+    record = {
+        "unit_id": "atlas-as7d", "battle_value": 1897,
+        "source_title": "Catalyst Game Labs Master Unit List 2.0",
+        "source_reference": "https://masterunitlist.battletech.com/units/atlas-as7-d",
+        "source_version": "MUL 2.0", "retrieved_at": "2026-12-28T12:00:00+00:00",
+    }
+    catalogue.import_official_bv_records([record])
+    metadata = dict(
+        unit_id="atlas-as7d", chassis="Atlas", variant="AS7-D",
+        tonnage=100, battle_value=1700, tech_base="Inner Sphere",
+        introduction_year=2755, source_title="Legacy bundled metadata",
+        source_reference="https://masterunitlist.battletech.com/units/atlas-as7-d",
+    )
+    assert catalogue.update_unit_metadata([metadata]) == 1
+    assert catalogue.get_unit("atlas-as7d")["battle_value"] == 1897
