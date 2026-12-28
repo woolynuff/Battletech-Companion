@@ -47,7 +47,7 @@ def test_lance_slot_bounds_and_snapshot_validation():
     with pytest.raises(ValueError):
         set_battle_mech(battle, 5, None)
     battle["mechs"][0] = {"unit_id": "x"}
-    with pytest.raises(ValueError):
+    with pytest.raises(TypeError):
         validate_battle(battle)
 
 
