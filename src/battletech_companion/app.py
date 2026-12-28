@@ -26,8 +26,10 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QPushButton,
     QProgressBar,
+    QPlainTextEdit,
     QSpinBox,
     QScrollArea,
+    QSplitter,
     QTabWidget,
     QVBoxLayout,
     QWidget,
@@ -43,6 +45,10 @@ from battletech_companion.battle import (
 )
 from battletech_companion.damage import adjust_damage, set_critical_destroyed
 from battletech_companion.storage.catalogue import Catalogue
+from battletech_companion.pdf_import import (
+    build_record_sheet_template, extract_pdf_text, parse_record_sheet_json,
+)
+from battletech_companion.record_sheet import validate_record_sheet
 from battletech_companion.rules.gator import (
     AttackerMovement, GatorInput, Modifier, WeaponRanges, calculate_gator,
     two_d6_probability,
@@ -1060,6 +1066,22 @@ class MainWindow(QMainWindow):
             self, "Catalogue imported",
             f"Imported or updated {count} unit records. Existing battle saves were not changed."
         )
+
+    def import_record_sheet_pdf(self) -> None:
+        """Open the PDF-to-JSON preview and verification workflow."""
+        filename, _ = QFileDialog.getOpenFileName(
+            self, "Select Classic BattleTech Record Sheet PDF",
+            str(Path.home()), "PDF files (*.pdf)",
+        )
+        if not filename:
+            return
+        dialog = PdfRecordSheetImportDialog(self.catalogue, filename, self)
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            QMessageBox.information(
+                self, "Record sheet imported",
+                "The verified record sheet was saved to the local catalogue. "
+                "Existing battle saves were not overwritten.",
+            )
 
     def import_record_sheet(self) -> None:
         filename, _ = QFileDialog.getOpenFileName(
