@@ -10,6 +10,7 @@ from PySide6.QtGui import QAction, QActionGroup
 from PySide6.QtWidgets import (
     QApplication,
     QCheckBox,
+    QComboBox,
     QDialog,
     QFileDialog,
     QGridLayout,
@@ -23,6 +24,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QPushButton,
     QProgressBar,
+    QSpinBox,
     QScrollArea,
     QTabWidget,
     QVBoxLayout,
@@ -39,6 +41,10 @@ from battletech_companion.battle import (
 )
 from battletech_companion.damage import adjust_damage, set_critical_destroyed
 from battletech_companion.storage.catalogue import Catalogue
+from battletech_companion.rules.gator import (
+    AttackerMovement, GatorInput, Modifier, WeaponRanges, calculate_gator,
+    two_d6_probability,
+)
 
 RULESET_PROFILES = SUPPORTED_RULESETS
 DEFAULT_RULESET_ID = "core_2026"
@@ -112,11 +118,133 @@ class UnitPicker(QDialog):
             self.accept()
 
 
+
+class GatorDialog(QDialog):
+    """Manual GATOR worksheet with a 2d6 probability result."""
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self.setWindowTitle("GATOR — To-Hit Calculator")
+        self.setMinimumWidth(440)
+        layout = QVBoxLayout(self)
+        intro = QLabel(
+            "Enter the attacker's and target's values, then calculate the "
+            "modified target number and the chance of rolling it on 2d6."
+        )
+        intro.setWordWrap(True)
+        layout.addWidget(intro)
+        form = QGridLayout()
+        layout.addLayout(form)
+
+        self.gunnery = self._spin(0, 20, 4)
+        self.attacker_movement = QComboBox()
+        for movement, label in (
+            (AttackerMovement.STATIONARY, "Stationary"),
+            (AttackerMovement.WALKING, "Walking"),
+            (AttackerMovement.RUNNING, "Running"),
+            (AttackerMovement.JUMPING, "Jumping"),
+            (AttackerMovement.PRONE, "Prone"),
+        ):
+            self.attacker_movement.addItem(label, movement.value)
+        self.target_hexes = self._spin(0, 99, 0)
+        self.target_jumped = QCheckBox("Target jumped")
+        self.target_immobile = QCheckBox("Target is immobile")
+        self.range_hexes = self._spin(1, 999, 3)
+        self.short_range = self._spin(1, 999, 3)
+        self.medium_range = self._spin(1, 999, 6)
+        self.long_range = self._spin(1, 999, 9)
+        self.minimum_range = self._spin(0, 999, 0)
+        self.other_modifier = self._spin(-99, 99, 0)
+        self.line_of_sight = QCheckBox("Line of sight is clear")
+        self.line_of_sight.setChecked(True)
+
+        fields = [
+            ("Attacker gunnery:", self.gunnery),
+            ("Attacker movement:", self.attacker_movement),
+            ("Target hexes moved:", self.target_hexes),
+            ("Target movement:", self.target_jumped),
+            ("Target status:", self.target_immobile),
+            ("Range to target (hexes):", self.range_hexes),
+            ("Weapon short range:", self.short_range),
+            ("Weapon medium range:", self.medium_range),
+            ("Weapon long range:", self.long_range),
+            ("Weapon minimum range:", self.minimum_range),
+            ("Other modifiers (signed total):", self.other_modifier),
+            ("Line of sight:", self.line_of_sight),
+        ]
+        for row, (label, control) in enumerate(fields):
+            form.addWidget(QLabel(label), row, 0)
+            form.addWidget(control, row, 1)
+
+        self.result = QLabel("To hit: —")
+        self.result.setStyleSheet("font-size: 22px; font-weight: bold; padding: 8px;")
+        self.breakdown = QLabel("Enter values and select Calculate.")
+        self.breakdown.setWordWrap(True)
+        layout.addWidget(self.result)
+        layout.addWidget(self.breakdown)
+        buttons = QHBoxLayout()
+        calculate = QPushButton("Calculate")
+        calculate.clicked.connect(self.calculate)
+        close = QPushButton("Close")
+        close.clicked.connect(self.accept)
+        buttons.addWidget(calculate)
+        buttons.addWidget(close)
+        layout.addLayout(buttons)
+
+    @staticmethod
+    def _spin(minimum: int, maximum: int, value: int) -> QSpinBox:
+        control = QSpinBox()
+        control.setRange(minimum, maximum)
+        control.setValue(value)
+        return control
+
+    def calculate(self) -> None:
+        try:
+            movement = AttackerMovement(self.attacker_movement.currentData())
+            ranges = WeaponRanges(
+                short=self.short_range.value(),
+                medium=self.medium_range.value(),
+                long=self.long_range.value(),
+                minimum=self.minimum_range.value(),
+            )
+            result = calculate_gator(GatorInput(
+                gunnery=self.gunnery.value(),
+                attacker_movement=movement,
+                target_hexes_moved=self.target_hexes.value(),
+                target_jumped=self.target_jumped.isChecked(),
+                range_hexes=self.range_hexes.value(),
+                weapon_ranges=ranges,
+                other_modifiers=(Modifier(
+                    "Other modifiers", self.other_modifier.value(),
+                    "Manual entry", False,
+                ),),
+                target_immobile=self.target_immobile.isChecked(),
+                line_of_sight_clear=self.line_of_sight.isChecked(),
+            ))
+        except ValueError as exc:
+            QMessageBox.warning(self, "Invalid GATOR input", str(exc))
+            return
+
+        if not result.valid or result.target_number is None:
+            self.result.setText("To hit: —")
+            self.breakdown.setText(result.message)
+            return
+        chance = two_d6_probability(result.target_number)
+        self.result.setText(f"To hit: {chance:.1f}%  (need {result.target_number}+)")
+        lines = [f"{item.name}: {item.value:+d}" for item in result.components]
+        lines.append(f"Total target number: {result.target_number}+")
+        lines.append(
+            "Modifier profile is provisional; confirm the applicable AGoAC "
+            "rules and situational modifiers before using this as a final ruling."
+        )
+        self.breakdown.setText("\n".join(lines))
+
+
 class MechSlot(QWidget):
     """One lance slot with a snapshot-backed record sheet and damage controls."""
 
     def __init__(self, slot: int, on_choose, on_clear, on_damage, on_location_damage,
-                 on_critical, on_reset, parent=None) -> None:
+                 on_critical, on_reset, on_gator, parent=None) -> None:
         super().__init__(parent)
         self.slot = slot
         self.selected_location_code: str | None = None
@@ -126,6 +254,7 @@ class MechSlot(QWidget):
         self.on_location_damage = on_location_damage
         self.on_critical = on_critical
         self.on_reset = on_reset
+        self.on_gator = on_gator
         layout = QVBoxLayout(self)
         self.title = QLabel(f"Active Lance Slot {slot}")
         self.title.setStyleSheet("font-weight: bold; font-size: 16px;")
@@ -212,6 +341,9 @@ class MechSlot(QWidget):
                 ))
         else:
             weapon_layout.addWidget(QLabel("No weapon entries supplied for this variant."))
+        gator_button = QPushButton("GATOR — Calculate To-Hit %")
+        gator_button.clicked.connect(lambda: self.on_gator(self.slot))
+        weapon_layout.addWidget(gator_button)
         self.sheet_layout.addWidget(weapon_group)
 
 
@@ -565,6 +697,7 @@ class MainWindow(QMainWindow):
             slot_widget = MechSlot(
                 index, self.choose_mech, self.clear_mech, self.adjust_mech_damage,
                 self.adjust_location_damage, self.toggle_critical, self.reset_mech,
+                self.open_gator,
             )
             self.slots.append(slot_widget)
             self.tabs.addTab(slot_widget, f"Mech {index}")
@@ -619,6 +752,13 @@ class MainWindow(QMainWindow):
         set_battle_mech(self.active_battle, slot, None)
         self._render_lance()
         self._refresh_status(f"Cleared lance slot {slot}.")
+
+    def open_gator(self, slot: int) -> None:
+        mech = self.active_battle["mechs"][slot - 1] if self.active_battle else None
+        if mech is None:
+            QMessageBox.information(self, "No BattleMech selected", "Select a BattleMech before calculating an attack.")
+            return
+        GatorDialog(self).exec()
 
     def adjust_location_damage(self, slot: int, location: str, amount: int) -> None:
         """Apply damage to a location's armor first, then internal structure."""
@@ -797,35 +937,3 @@ def run() -> int:
     app = QApplication(sys.argv)
     app.setApplicationName("BattleTech Companion")
     window = MainWindow()
-
-    # Choose the session to work on before showing the main lance interface.
-    startup = QMessageBox(window)
-    startup.setWindowTitle("BattleTech Companion")
-    startup.setText("What would you like to do?")
-    startup.setInformativeText("Start a new battle or open a saved battle.")
-    new_button = startup.addButton(
-        "New Battle", QMessageBox.ButtonRole.AcceptRole
-    )
-    open_button = startup.addButton(
-        "Open Battle", QMessageBox.ButtonRole.ActionRole
-    )
-    exit_button = startup.addButton(
-        "Exit", QMessageBox.ButtonRole.RejectRole
-    )
-    startup.setDefaultButton(new_button)
-    startup.exec()
-    selected = startup.clickedButton()
-
-    if selected is new_button:
-        window.create_new_battle()
-    elif selected is open_button:
-        window.open_active_battle()
-    elif selected is exit_button or selected is None:
-        return 0
-
-    window.show()
-    return app.exec()
-
-
-if __name__ == "__main__":
-    raise SystemExit(run())
