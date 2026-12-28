@@ -655,73 +655,74 @@ class MechSlot(QWidget):
             current_locations = damage.get("locations", {})
             critical_state = damage.get("critical_slots", {})
 
-            # Each body location has a compact always-visible status row and
-            # independently collapsible critical-slot details.
-            location_panels = QVBoxLayout()
-            location_panels.setSpacing(6)
+            # The mech outline is the damage interface. Select a body location
+            # directly on either diagram to reveal its tracking controls below.
+            outline_group = QGroupBox("Mech Damage Outline — select a location")
+            outline_layout = QVBoxLayout(outline_group)
+            diagrams = QHBoxLayout()
 
-            for location in locations:
-                code = location["location_code"]
+            armor_group = QGroupBox("Armor")
+            armor_grid = QGridLayout(armor_group)
+            armor_positions = {
+                "HD": (0, 2), "LT": (1, 1), "RT": (1, 3), "CT": (2, 2),
+                "LA": (2, 0), "RA": (2, 4), "LL": (3, 1), "RL": (3, 3),
+                "LTR": (4, 1), "RTR": (4, 3),
+            }
+            internal_group = QGroupBox("Internal Structure")
+            internal_grid = QGridLayout(internal_group)
+            internal_positions = {
+                "HD": (0, 2), "LT": (1, 1), "RT": (1, 3), "CT": (2, 2),
+                "LA": (2, 0), "RA": (2, 4), "LL": (3, 1), "RL": (3, 3),
+            }
+
+            detail_group = QGroupBox("Select a location on the outline")
+            detail_layout = QVBoxLayout(detail_group)
+
+            def show_location(code):
+                self.selected_location_code = code
+                while detail_layout.count():
+                    item = detail_layout.takeAt(0)
+                    widget = item.widget()
+                    if widget is not None:
+                        widget.deleteLater()
+                location = next((entry for entry in locations
+                                 if entry["location_code"] == code), None)
+                if location is None:
+                    return
                 current = current_locations.get(code, {})
+                detail_group.setTitle(f"{location['location_name']} ({code}) — Damage Tracking")
+                pool_row = QHBoxLayout()
                 armor_max = location.get("armor_max")
                 internal_max = location.get("internal_max")
                 armor_now = current.get("armor_current", armor_max)
                 internal_now = current.get("internal_current", internal_max)
-                armor_text = "—" if armor_max is None else f"{armor_now}/{armor_max}"
-                internal_text = "—" if internal_max is None else f"{internal_now}/{internal_max}"
-                destroyed = internal_now == 0 if internal_now is not None else False
-
-                panel = QGroupBox()
-                panel_layout = QVBoxLayout(panel)
-                header = QHBoxLayout()
-                name_label = QLabel(f"<b>{location['location_name']} ({code})</b>")
-                name_label.setMinimumWidth(150)
-                header.addWidget(name_label)
-
-                health_label = QLabel(
-                    f"Armor: {armor_text}    Internal: {internal_text}"
-                    + ("    DESTROYED" if destroyed else "")
-                )
-                health_label.setMinimumWidth(210)
-                if destroyed:
-                    health_label.setStyleSheet("color: #b3261e; font-weight: bold;")
-                header.addWidget(health_label, 1)
-
+                pool_row.addWidget(QLabel(
+                    f"Armor: {armor_now}/{armor_max if armor_max is not None else '—'}"
+                    f"    Internal: {internal_now}/{internal_max if internal_max is not None else '—'}"
+                ))
                 for amount in (1, 3, 5, 10):
                     button = QPushButton(f"−{amount}")
-                    button.setMaximumWidth(48)
+                    button.setMaximumWidth(54)
                     button.setToolTip(
-                        f"Apply {amount} damage to {location['location_name']}: "
-                        "armor first, then any remaining damage to internal structure."
+                        f"Apply {amount} damage to this location: armor first, "
+                        "then any remaining damage to internal structure."
                     )
                     button.clicked.connect(
                         lambda _checked=False, s=self.slot, c=code, a=amount:
                         self.on_location_damage(s, c, a)
                     )
-                    header.addWidget(button)
+                    pool_row.addWidget(button)
+                detail_layout.addLayout(pool_row)
 
-                details_toggle = QPushButton("Show criticals")
-                details_toggle.setCheckable(True)
-                details_toggle.setMaximumWidth(118)
-                header.addWidget(details_toggle)
-                panel_layout.addLayout(header)
-
-                details = QWidget()
-                details_layout = QVBoxLayout(details)
-                details_layout.setContentsMargins(8, 4, 8, 6)
                 slots = location.get("critical_slots", [])
                 if slots:
-                    details_layout.addWidget(QLabel("Critical slots"))
+                    detail_layout.addWidget(QLabel("Critical slots"))
                     slots_grid = QGridLayout()
                     current_slots = critical_state.get(code, {})
                     for index, critical in enumerate(slots):
                         number = critical["slot_number"]
                         equipment = critical.get("equipment")
-                        if (
-                            equipment is None
-                            or not str(equipment).strip()
-                            or str(equipment).strip().lower() == "roll again"
-                        ):
+                        if equipment is None or not str(equipment).strip() or str(equipment).strip().lower() == "roll again":
                             slot_label = QLabel(f"{number}: Roll Again")
                             slot_label.setStyleSheet("color: #8b8579; font-style: italic;")
                             slots_grid.addWidget(slot_label, index // 3, index % 3)
@@ -737,20 +738,61 @@ class MechSlot(QWidget):
                             self.on_critical(s, c, n, checked)
                         )
                         slots_grid.addWidget(checkbox, index // 3, index % 3)
-                    details_layout.addLayout(slots_grid)
+                    detail_layout.addLayout(slots_grid)
                 else:
-                    details_layout.addWidget(QLabel("No critical-slot data supplied."))
+                    detail_layout.addWidget(QLabel("No critical-slot data supplied."))
 
-                details.setVisible(False)
-                details_toggle.toggled.connect(
-                    lambda expanded, widget=details, button=details_toggle:
-                    (widget.setVisible(expanded),
-                     button.setText("Hide criticals" if expanded else "Show criticals"))
+            def add_location_button(grid, location, pool):
+                code = location["location_code"]
+                maximum = location.get(f"{pool}_max")
+                if maximum is None:
+                    return
+                current = current_locations.get(code, {})
+                value = current.get(f"{pool}_current", maximum)
+                title = "Armor" if pool == "armor" else "Internal"
+                button = QPushButton(
+                    f"{location['location_name']} ({code})\n{value}/{maximum}"
                 )
-                panel_layout.addWidget(details)
-                location_panels.addWidget(panel)
+                button.setMinimumSize(112, 58)
+                if pool == "armor":
+                    # Armor locations use a subtle condition tint: green while
+                    # any armor remains, light red when depleted.
+                    condition_color = "#dcebdc" if value > 0 else "#f2dada"
+                    text_color = "#243324" if value > 0 else "#482727"
+                    button_style = (
+                        f"QPushButton {{ background: {condition_color}; color: {text_color}; "
+                        "border: 2px solid #817b70; border-radius: 5px; padding: 5px; }"
+                        "QPushButton:hover { border-color: #a77b28; }"
+                    )
+                else:
+                    # Keep internal-structure locations neutral.
+                    button_style = (
+                        "QPushButton { background: #34383d; color: #f4f0e7; "
+                        "border: 2px solid #817b70; border-radius: 5px; padding: 5px; }"
+                        "QPushButton:hover { border-color: #d2ad55; background: #454a50; }"
+                    )
+                button.setStyleSheet(button_style)
+                button.setToolTip(f"Select {location['location_name']} {title.lower()} and track damage")
+                button.clicked.connect(lambda _checked=False, c=code: show_location(c))
+                position = armor_positions.get(code) if pool == "armor" else internal_positions.get(code)
+                if position is not None:
+                    grid.addWidget(button, position[0], position[1])
 
-            damage_layout.addLayout(location_panels)
+            for location in locations:
+                add_location_button(armor_grid, location, "armor")
+                add_location_button(internal_grid, location, "internal")
+
+            diagrams.addWidget(armor_group)
+            diagrams.addWidget(internal_group)
+            outline_layout.addLayout(diagrams)
+            outline_layout.addWidget(detail_group)
+            damage_layout.addWidget(outline_group)
+
+            if self.selected_location_code and any(
+                entry["location_code"] == self.selected_location_code
+                for entry in locations
+            ):
+                show_location(self.selected_location_code)
 
             reset = QPushButton("Reset Damage to Record-Sheet Values")
             reset.clicked.connect(lambda: self.on_reset(self.slot))
