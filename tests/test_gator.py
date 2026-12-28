@@ -38,7 +38,7 @@ def test_beyond_long_range_is_invalid():
         range_bracket_and_modifier(10, RANGES)
 
 
-def test_gator_sums_independent_components():
+def test_gator_sums_independent_components_but_stays_provisional():
     result = calculate_gator(GatorInput(
         gunnery=4,
         attacker_movement=AttackerMovement.WALKING,
@@ -50,3 +50,4 @@ def test_gator_sums_independent_components():
     ))
     assert result.valid
     assert result.target_number == 10
+    assert result.all_modifiers_verified is False
