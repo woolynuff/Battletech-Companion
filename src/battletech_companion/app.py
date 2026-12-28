@@ -207,54 +207,47 @@ class MechSlot(QWidget):
             damage = unit.get("damage") or {}
             current_locations = damage.get("locations", {})
             critical_state = damage.get("critical_slots", {})
-            diagram_group = QGroupBox("Mech Damage Layout")
-            diagram = QGridLayout(diagram_group)
-            # Compact mech-shaped overview with live armor/internal health bars.
-            positions = {
-                "HD": (0, 2), "LA": (1, 0), "LT": (1, 1), "CT": (1, 2),
-                "RT": (1, 3), "RA": (1, 4), "LL": (2, 1), "RL": (2, 3),
+            # Separate front/rear armor layout from the internal-structure layout,
+            # following the Classic BattleTech record-sheet diagram.
+            armor_group = QGroupBox("Armor Diagram")
+            armor_grid = QGridLayout(armor_group)
+            armor_positions = {
+                "HD": (0, 2), "LT": (1, 1), "RT": (1, 3), "CT": (2, 2),
+                "LA": (2, 0), "RA": (2, 4), "LL": (3, 1), "RL": (3, 3),
+                "RTL": (4, 1), "RTC": (4, 2), "RTR": (4, 3),
             }
-            unknown_row = 3
-            for location in locations:
+            internal_group = QGroupBox("Internal Structure Diagram")
+            internal_grid = QGridLayout(internal_group)
+            internal_positions = {
+                "HD": (0, 2), "LT": (1, 1), "RT": (1, 3), "CT": (2, 2),
+                "LA": (2, 0), "RA": (2, 4), "LL": (3, 1), "RL": (3, 3),
+            }
+
+            def add_health_tile(grid, location, pool, position):
                 code = location["location_code"]
                 current = current_locations.get(code, {})
+                maximum = location.get(f"{pool}_max")
+                value = current.get(f"{pool}_current", maximum)
+                title = "Armor" if pool == "armor" else "Internal"
+                color = "#b58a35" if pool == "armor" else "#6c9b83"
                 tile = QWidget()
                 tile_layout = QVBoxLayout(tile)
                 tile_layout.setContentsMargins(5, 4, 5, 4)
                 tile_layout.setSpacing(3)
-                tile.setMinimumWidth(100)
+                tile.setMinimumWidth(96)
                 tile.setStyleSheet(
                     "QWidget { background: #34383d; border: 1px solid #817b70; "
                     "border-radius: 5px; }"
                     "QLabel { color: #f4f0e7; border: none; background: transparent; }"
                 )
-                name_label = QLabel(f"<b>{location['location_name']} ({code})</b>")
-                name_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-                tile_layout.addWidget(name_label)
-                armor_max = location.get("armor_max")
-                internal_max = location.get("internal_max")
-                armor = current.get("armor_current", armor_max)
-                internal = current.get("internal_current", internal_max)
-                armor_text = "?" if armor_max is None else str(armor)
-                internal_text = "?" if internal_max is None else str(internal)
-                values = QLabel(
-                    f"Armor {armor_text}/{armor_max if armor_max is not None else '?'}"
-                    f"  |  Internal {internal_text}/{internal_max if internal_max is not None else '?'}"
-                )
-                values.setAlignment(Qt.AlignmentFlag.AlignCenter)
-                tile_layout.addWidget(values)
-
-                # One continuous-looking bar: armor occupies the first segment,
-                # internal structure the segment immediately after it.
-                segments = QHBoxLayout()
-                segments.setContentsMargins(0, 0, 0, 0)
-                segments.setSpacing(2)
-                for maximum, value, bar_color in (
-                    (armor_max, armor, "#b58a35"),
-                    (internal_max, internal, "#6c9b83"),
-                ):
-                    if maximum is None or maximum <= 0:
-                        continue
+                label = QLabel(f"<b>{location['location_name']} ({code})</b>")
+                label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                tile_layout.addWidget(label)
+                shown = "?" if maximum is None else f"{value}/{maximum}"
+                health = QLabel(f"{title}: {shown}")
+                health.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                tile_layout.addWidget(health)
+                if maximum is not None and maximum > 0:
                     bar = QProgressBar()
                     bar.setRange(0, maximum)
                     bar.setValue(max(0, min(maximum, int(value or 0))))
@@ -262,16 +255,22 @@ class MechSlot(QWidget):
                     bar.setFixedHeight(9)
                     bar.setStyleSheet(
                         "QProgressBar { border: none; background: #202327; border-radius: 2px; }"
-                        f"QProgressBar::chunk {{ background: {bar_color}; border-radius: 2px; }}"
+                        f"QProgressBar::chunk {{ background: {color}; border-radius: 2px; }}"
                     )
-                    segments.addWidget(bar, maximum)
-                tile_layout.addLayout(segments)
-                position = positions.get(code)
-                if position is None:
-                    position = (unknown_row, 2)
-                    unknown_row += 1
-                diagram.addWidget(tile, position[0], position[1])
-            self.sheet_layout.addWidget(diagram_group)
+                    tile_layout.addWidget(bar)
+                grid.addWidget(tile, position[0], position[1])
+
+            for location in locations:
+                code = location["location_code"]
+                armor_position = armor_positions.get(code)
+                if armor_position is not None:
+                    add_health_tile(armor_grid, location, "armor", armor_position)
+                internal_position = internal_positions.get(code)
+                if internal_position is not None:
+                    add_health_tile(internal_grid, location, "internal", internal_position)
+
+            self.sheet_layout.addWidget(armor_group)
+            self.sheet_layout.addWidget(internal_group)
             reset = QPushButton("Reset Damage to Record-Sheet Values")
             reset.clicked.connect(lambda: self.on_reset(self.slot))
             self.sheet_layout.addWidget(reset)
