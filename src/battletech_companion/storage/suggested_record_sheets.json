@@ -5572,13 +5572,13 @@
           },
           {
             "slot_number": 9,
-            "equipment": "Ammo (Gauss) 8",
+            "equipment": "Gauss Rifle",
             "source_reference": "https://masterunitlist.battletech.com/units/atlas-as7-k/record-sheet.pdf?v=e022d70c9010",
             "verification_status": "verified"
           },
           {
             "slot_number": 10,
-            "equipment": "Ammo (Gauss) 8",
+            "equipment": "Gauss Rifle",
             "source_reference": "https://masterunitlist.battletech.com/units/atlas-as7-k/record-sheet.pdf?v=e022d70c9010",
             "verification_status": "verified"
           },
@@ -5732,13 +5732,13 @@
           },
           {
             "slot_number": 9,
-            "equipment": "Roll Again",
+            "equipment": "Ammo (Gauss) 8",
             "source_reference": "https://masterunitlist.battletech.com/units/atlas-as7-k/record-sheet.pdf?v=e022d70c9010",
             "verification_status": "verified"
           },
           {
             "slot_number": 10,
-            "equipment": "Roll Again",
+            "equipment": "Ammo (Gauss) 8",
             "source_reference": "https://masterunitlist.battletech.com/units/atlas-as7-k/record-sheet.pdf?v=e022d70c9010",
             "verification_status": "verified"
           },
@@ -9032,7 +9032,7 @@
           },
           {
             "slot_number": 8,
-            "equipment": "PPC",
+            "equipment": "Roll Again",
             "source_reference": "https://masterunitlist.battletech.com/units/griffin-grf-1n/record-sheet.pdf?v=1381a916a611",
             "verification_status": "verified"
           },
@@ -9367,7 +9367,7 @@
           },
           {
             "slot_number": 4,
-            "equipment": "Roll Again",
+            "equipment": "SRM 2",
             "source_reference": "https://masterunitlist.battletech.com/units/shadow-hawk-shd-2h/record-sheet.pdf?v=2da094ab90b3",
             "verification_status": "verified"
           },
@@ -9773,13 +9773,13 @@
           },
           {
             "slot_number": 11,
-            "equipment": "Roll Again",
+            "equipment": "Jump Jet",
             "source_reference": "https://masterunitlist.battletech.com/units/shadow-hawk-shd-2h/record-sheet.pdf?v=2da094ab90b3",
             "verification_status": "verified"
           },
           {
             "slot_number": 12,
-            "equipment": "Roll Again",
+            "equipment": "Ammo (SRM 2) 50",
             "source_reference": "https://masterunitlist.battletech.com/units/shadow-hawk-shd-2h/record-sheet.pdf?v=2da094ab90b3",
             "verification_status": "verified"
           }
@@ -10176,7 +10176,7 @@
           },
           {
             "slot_number": 7,
-            "equipment": "Roll Again",
+            "equipment": "Ammo (SRM 2) 50",
             "source_reference": "https://masterunitlist.battletech.com/units/shadow-hawk-shd-2d/record-sheet.pdf?v=b6e58afc627d",
             "verification_status": "verified"
           },
@@ -10440,13 +10440,13 @@
           },
           {
             "slot_number": 11,
-            "equipment": "Roll Again",
+            "equipment": "Jump Jet",
             "source_reference": "https://masterunitlist.battletech.com/units/shadow-hawk-shd-2d/record-sheet.pdf?v=b6e58afc627d",
             "verification_status": "verified"
           },
           {
             "slot_number": 12,
-            "equipment": "Roll Again",
+            "equipment": "Ammo (SRM 2) 50",
             "source_reference": "https://masterunitlist.battletech.com/units/shadow-hawk-shd-2d/record-sheet.pdf?v=b6e58afc627d",
             "verification_status": "verified"
           }
@@ -11131,13 +11131,13 @@
           },
           {
             "slot_number": 11,
-            "equipment": "Roll Again",
+            "equipment": "Ammo (LRM 15) 8",
             "source_reference": "https://masterunitlist.battletech.com/units/thunderbolt-tdr-5s/record-sheet.pdf?v=f3ffcd3a2005",
             "verification_status": "verified"
           },
           {
             "slot_number": 12,
-            "equipment": "Roll Again",
+            "equipment": "Ammo (LRM 15) 8",
             "source_reference": "https://masterunitlist.battletech.com/units/thunderbolt-tdr-5s/record-sheet.pdf?v=f3ffcd3a2005",
             "verification_status": "verified"
           }
@@ -12201,19 +12201,19 @@
           },
           {
             "slot_number": 3,
-            "equipment": "Medium Laser",
+            "equipment": "Heat Sink",
             "source_reference": "https://masterunitlist.battletech.com/units/catapult-cplt-k2/record-sheet.pdf?v=07d1be42f7a9",
             "verification_status": "verified"
           },
           {
             "slot_number": 4,
-            "equipment": "Machine Gun",
+            "equipment": "Medium Laser",
             "source_reference": "https://masterunitlist.battletech.com/units/catapult-cplt-k2/record-sheet.pdf?v=07d1be42f7a9",
             "verification_status": "verified"
           },
           {
             "slot_number": 5,
-            "equipment": "Roll Again",
+            "equipment": "Machine Gun",
             "source_reference": "https://masterunitlist.battletech.com/units/catapult-cplt-k2/record-sheet.pdf?v=07d1be42f7a9",
             "verification_status": "verified"
           },
@@ -12881,13 +12881,13 @@
           },
           {
             "slot_number": 2,
-            "equipment": "Ammo (AC/5) 20",
+            "equipment": "Roll Again",
             "source_reference": "https://masterunitlist.battletech.com/units/rifleman-rfl-3n/record-sheet.pdf?v=482c3a819665",
             "verification_status": "verified"
           },
           {
             "slot_number": 3,
-            "equipment": "Ammo (AC/5) 20",
+            "equipment": "Roll Again",
             "source_reference": "https://masterunitlist.battletech.com/units/rifleman-rfl-3n/record-sheet.pdf?v=482c3a819665",
             "verification_status": "verified"
           },
@@ -13175,7 +13175,7 @@
           },
           {
             "slot_number": 11,
-            "equipment": "Roll Again",
+            "equipment": "Ammo (AC/5) 20",
             "source_reference": "https://masterunitlist.battletech.com/units/rifleman-rfl-3n/record-sheet.pdf?v=482c3a819665",
             "verification_status": "verified"
           },
@@ -16646,13 +16646,13 @@
           },
           {
             "slot_number": 11,
-            "equipment": "Roll Again",
+            "equipment": "Heat Sink",
             "source_reference": "https://masterunitlist.battletech.com/units/awesome-aws-8q/record-sheet.pdf?v=d14cc9c9584c",
             "verification_status": "verified"
           },
           {
             "slot_number": 12,
-            "equipment": "Roll Again",
+            "equipment": "Heat Sink",
             "source_reference": "https://masterunitlist.battletech.com/units/awesome-aws-8q/record-sheet.pdf?v=d14cc9c9584c",
             "verification_status": "verified"
           }
@@ -17308,13 +17308,13 @@
           },
           {
             "slot_number": 11,
-            "equipment": "Roll Again",
+            "equipment": "LRM 10",
             "source_reference": "https://masterunitlist.battletech.com/units/dragon-drg-1n/record-sheet.pdf?v=d5ed36fd92de",
             "verification_status": "verified"
           },
           {
             "slot_number": 12,
-            "equipment": "Roll Again",
+            "equipment": "LRM 10",
             "source_reference": "https://masterunitlist.battletech.com/units/dragon-drg-1n/record-sheet.pdf?v=d5ed36fd92de",
             "verification_status": "verified"
           }
@@ -17970,13 +17970,13 @@
           },
           {
             "slot_number": 11,
-            "equipment": "Roll Again",
+            "equipment": "Heat Sink",
             "source_reference": "https://masterunitlist.battletech.com/units/warhammer-whm-6d/record-sheet.pdf?v=c6809f26898d",
             "verification_status": "verified"
           },
           {
             "slot_number": 12,
-            "equipment": "Roll Again",
+            "equipment": "Heat Sink",
             "source_reference": "https://masterunitlist.battletech.com/units/warhammer-whm-6d/record-sheet.pdf?v=c6809f26898d",
             "verification_status": "verified"
           }
@@ -18362,7 +18362,7 @@
           },
           {
             "slot_number": 2,
-            "equipment": "Medium Laser",
+            "equipment": "Heat Sink",
             "source_reference": "https://masterunitlist.battletech.com/units/battlemaster-blr-1d/record-sheet.pdf?v=b6093229c37d",
             "verification_status": "verified"
           },
@@ -18374,13 +18374,13 @@
           },
           {
             "slot_number": 4,
-            "equipment": "Ammo (MG) 200",
+            "equipment": "Medium Laser",
             "source_reference": "https://masterunitlist.battletech.com/units/battlemaster-blr-1d/record-sheet.pdf?v=b6093229c37d",
             "verification_status": "verified"
           },
           {
             "slot_number": 5,
-            "equipment": "Roll Again",
+            "equipment": "Ammo (MG) 200",
             "source_reference": "https://masterunitlist.battletech.com/units/battlemaster-blr-1d/record-sheet.pdf?v=b6093229c37d",
             "verification_status": "verified"
           },
@@ -18656,13 +18656,13 @@
           },
           {
             "slot_number": 11,
-            "equipment": "Roll Again",
+            "equipment": "Heat Sink",
             "source_reference": "https://masterunitlist.battletech.com/units/battlemaster-blr-1d/record-sheet.pdf?v=b6093229c37d",
             "verification_status": "verified"
           },
           {
             "slot_number": 12,
-            "equipment": "Roll Again",
+            "equipment": "Heat Sink",
             "source_reference": "https://masterunitlist.battletech.com/units/battlemaster-blr-1d/record-sheet.pdf?v=b6093229c37d",
             "verification_status": "verified"
           }
@@ -23298,13 +23298,13 @@
           },
           {
             "slot_number": 11,
-            "equipment": "Roll Again",
+            "equipment": "Jump Jet",
             "source_reference": "https://masterunitlist.battletech.com/units/vindicator-vnd-1r/record-sheet.pdf?v=956dea6b83ee",
             "verification_status": "verified"
           },
           {
             "slot_number": 12,
-            "equipment": "Roll Again",
+            "equipment": "Jump Jet",
             "source_reference": "https://masterunitlist.battletech.com/units/vindicator-vnd-1r/record-sheet.pdf?v=956dea6b83ee",
             "verification_status": "verified"
           }
@@ -23965,13 +23965,13 @@
           },
           {
             "slot_number": 11,
-            "equipment": "Roll Again",
+            "equipment": "Flamer",
             "source_reference": "https://masterunitlist.battletech.com/units/firestarter-fs9-h/record-sheet.pdf?v=344ffaee5bb8",
             "verification_status": "verified"
           },
           {
             "slot_number": 12,
-            "equipment": "Roll Again",
+            "equipment": "Flamer (R)",
             "source_reference": "https://masterunitlist.battletech.com/units/firestarter-fs9-h/record-sheet.pdf?v=344ffaee5bb8",
             "verification_status": "verified"
           }
@@ -24324,7 +24324,7 @@
           },
           {
             "slot_number": 5,
-            "equipment": "SRM 4",
+            "equipment": "Ammo (SRM 4) 25",
             "source_reference": "https://masterunitlist.battletech.com/units/panther-pnt-9r/record-sheet.pdf?v=94d835eec2f2",
             "verification_status": "verified"
           },
@@ -24680,7 +24680,7 @@
           },
           {
             "slot_number": 11,
-            "equipment": "Roll Again",
+            "equipment": "SRM 4",
             "source_reference": "https://masterunitlist.battletech.com/units/panther-pnt-9r/record-sheet.pdf?v=94d835eec2f2",
             "verification_status": "verified"
           },
@@ -25145,7 +25145,7 @@
           },
           {
             "slot_number": 8,
-            "equipment": "Roll Again",
+            "equipment": "Ammo (LRM 10) 12",
             "source_reference": "https://masterunitlist.battletech.com/units/stalker-stk-3f/record-sheet.pdf?v=96c8fc5c85ad",
             "verification_status": "verified"
           },
@@ -25225,7 +25225,7 @@
           },
           {
             "slot_number": 8,
-            "equipment": "Roll Again",
+            "equipment": "Ammo (LRM 10) 12",
             "source_reference": "https://masterunitlist.battletech.com/units/stalker-stk-3f/record-sheet.pdf?v=96c8fc5c85ad",
             "verification_status": "verified"
           },
@@ -25323,13 +25323,13 @@
           },
           {
             "slot_number": 11,
-            "equipment": "Roll Again",
+            "equipment": "Heat Sink",
             "source_reference": "https://masterunitlist.battletech.com/units/stalker-stk-3f/record-sheet.pdf?v=96c8fc5c85ad",
             "verification_status": "verified"
           },
           {
             "slot_number": 12,
-            "equipment": "Roll Again",
+            "equipment": "Heat Sink",
             "source_reference": "https://masterunitlist.battletech.com/units/stalker-stk-3f/record-sheet.pdf?v=96c8fc5c85ad",
             "verification_status": "verified"
           }
