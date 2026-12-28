@@ -231,27 +231,41 @@ class MechSlot(QWidget):
                 name_label = QLabel(f"<b>{location['location_name']} ({code})</b>")
                 name_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
                 tile_layout.addWidget(name_label)
-                for pool, title, bar_color in (
-                    ("armor", "Armor", "#b58a35"),
-                    ("internal", "Internal", "#6c9b83"),
+                armor_max = location.get("armor_max")
+                internal_max = location.get("internal_max")
+                armor = current.get("armor_current", armor_max)
+                internal = current.get("internal_current", internal_max)
+                armor_text = "?" if armor_max is None else str(armor)
+                internal_text = "?" if internal_max is None else str(internal)
+                values = QLabel(
+                    f"Armor {armor_text}/{armor_max if armor_max is not None else '?'}"
+                    f"  |  Internal {internal_text}/{internal_max if internal_max is not None else '?'}"
+                )
+                values.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                tile_layout.addWidget(values)
+
+                # One continuous-looking bar: armor occupies the first segment,
+                # internal structure the segment immediately after it.
+                segments = QHBoxLayout()
+                segments.setContentsMargins(0, 0, 0, 0)
+                segments.setSpacing(2)
+                for maximum, value, bar_color in (
+                    (armor_max, armor, "#b58a35"),
+                    (internal_max, internal, "#6c9b83"),
                 ):
-                    maximum = location.get(f"{pool}_max")
-                    value = current.get(f"{pool}_current", maximum)
-                    shown = "?" if maximum is None else f"{value}/{maximum}"
-                    value_label = QLabel(f"{title}: {shown}")
-                    value_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-                    tile_layout.addWidget(value_label)
-                    if maximum is not None and maximum > 0:
-                        bar = QProgressBar()
-                        bar.setRange(0, maximum)
-                        bar.setValue(max(0, min(maximum, int(value or 0))))
-                        bar.setTextVisible(False)
-                        bar.setFixedHeight(8)
-                        bar.setStyleSheet(
-                            "QProgressBar { border: none; background: #202327; border-radius: 3px; }"
-                            f"QProgressBar::chunk {{ background: {bar_color}; border-radius: 3px; }}"
-                        )
-                        tile_layout.addWidget(bar)
+                    if maximum is None or maximum <= 0:
+                        continue
+                    bar = QProgressBar()
+                    bar.setRange(0, maximum)
+                    bar.setValue(max(0, min(maximum, int(value or 0))))
+                    bar.setTextVisible(False)
+                    bar.setFixedHeight(9)
+                    bar.setStyleSheet(
+                        "QProgressBar { border: none; background: #202327; border-radius: 2px; }"
+                        f"QProgressBar::chunk {{ background: {bar_color}; border-radius: 2px; }}"
+                    )
+                    segments.addWidget(bar, maximum)
+                tile_layout.addLayout(segments)
                 position = positions.get(code)
                 if position is None:
                     position = (unknown_row, 2)
