@@ -252,3 +252,32 @@ def test_suggested_sheet_cannot_overwrite_verified_sheet(tmp_path):
     with pytest.raises(ValueError, match="cannot replace an existing"):
         catalogue.import_record_sheet(suggestion)
     assert catalogue.get_unit("test-mech")["record_sheet_status"] == "verified"
+
+
+def test_suggested_sheet_does_not_downgrade_shared_verified_weapon(tmp_path):
+    catalogue = make_catalogue(tmp_path)
+    catalogue.import_record_sheet(sample_sheet())
+    catalogue.import_units([{
+        "unit_id": "test-mech-2",
+        "chassis": "TestMech",
+        "variant": "TM-2",
+        "record_sheet_status": "unverified",
+    }])
+    suggestion = sample_sheet()
+    suggestion["unit_id"] = "test-mech-2"
+    suggestion["record_sheet_status"] = "suggested"
+    for location in suggestion["locations"]:
+        for slot in location.get("critical_slots", []):
+            slot["verification_status"] = "unverified"
+    for weapon in suggestion["weapons"]:
+        weapon["verification_status"] = "unverified"
+    suggestion["source_title"] = "Secondary-source suggestion"
+    suggestion["source_reference"] = "Source A; Source B"
+    catalogue.import_record_sheet(suggestion)
+
+    with catalogue.connect() as db:
+        status = db.execute(
+            "SELECT verification_status FROM weapons WHERE weapon_id = ?",
+            ("ppc",),
+        ).fetchone()["verification_status"]
+    assert status == "verified"
