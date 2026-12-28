@@ -116,7 +116,7 @@ def test_bundled_suggested_sheets_import_only_for_existing_catalogue_entries(tmp
         root / "src" / "battletech_companion" / "storage" / "suggested_record_sheets.json"
     )
     catalogue.seed_if_empty(starter)
-    assert catalogue.import_bundled_record_sheets(suggestions_path) == 6
+    assert catalogue.import_bundled_record_sheets(suggestions_path) == 7
     assert catalogue.import_bundled_record_sheets(suggestions_path) == 0
 
     locust = catalogue.get_unit("locust-lct-1e")
@@ -124,4 +124,6 @@ def test_bundled_suggested_sheets_import_only_for_existing_catalogue_entries(tmp
     assert len(locust["locations"]) == 11
     assert len(locust["weapons"]) == 4
     assert locust["locations"][0]["critical_slots"][0]["verification_status"] == "unverified"
-    assert catalogue.get_unit("griffin-grf-1s")["record_sheet_status"] == "unverified"
+    griffin = catalogue.get_unit("griffin-grf-1s")
+    assert griffin["record_sheet_status"] == "suggested"
+    assert catalogue.get_unit("griffin-grf-1n")["record_sheet_status"] == "unverified"
