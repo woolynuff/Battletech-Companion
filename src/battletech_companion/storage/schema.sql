@@ -78,3 +78,10 @@ CREATE TABLE IF NOT EXISTS critical_slots (
     FOREIGN KEY (unit_id, location_code)
         REFERENCES unit_locations(unit_id, location_code) ON DELETE CASCADE
 );
+
+
+-- Full sheet-specific fields retained as structured JSON for forward-compatible migrations.
+CREATE TABLE IF NOT EXISTS unit_record_sheet_details (
+    unit_id TEXT PRIMARY KEY REFERENCES units(unit_id) ON DELETE CASCADE,
+    details_json TEXT NOT NULL
+);
