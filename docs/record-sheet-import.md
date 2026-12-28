@@ -70,6 +70,8 @@ Example structure (replace every example value with data from the actual sheet):
 - A suggested sheet must be visibly identified as provisional and must never be
   treated as an official rules source. Record disagreements and single-source fields
   in `verification_notes`; omit unsupported values rather than guessing.
+- Suggested sheets cannot mark individual weapons or critical slots as verified or
+  partial; those field statuses must remain `unverified`.
 - Importing a sheet updates the local catalogue. It does not rewrite existing
   battle saves. Reselect the unit in an active battle to snapshot the new sheet.
 - Current armor, internal structure, and destroyed critical marks belong to the
