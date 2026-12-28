@@ -207,152 +207,86 @@ class MechSlot(QWidget):
             damage = unit.get("damage") or {}
             current_locations = damage.get("locations", {})
             critical_state = damage.get("critical_slots", {})
-            # Separate front/rear armor layout from the internal-structure layout,
-            # following the Classic BattleTech record-sheet diagram.
-            armor_group = QGroupBox("Armor Diagram")
+
+            # The mech outline is the damage interface. Select a body location
+            # directly on either diagram to reveal its tracking controls below.
+            outline_group = QGroupBox("Mech Damage Outline — select a location")
+            outline_layout = QVBoxLayout(outline_group)
+            diagrams = QHBoxLayout()
+
+            armor_group = QGroupBox("Armor")
             armor_grid = QGridLayout(armor_group)
             armor_positions = {
                 "HD": (0, 2), "LT": (1, 1), "RT": (1, 3), "CT": (2, 2),
                 "LA": (2, 0), "RA": (2, 4), "LL": (3, 1), "RL": (3, 3),
                 "LTR": (4, 1), "RTR": (4, 3),
             }
-            internal_group = QGroupBox("Internal Structure Diagram")
+            internal_group = QGroupBox("Internal Structure")
             internal_grid = QGridLayout(internal_group)
             internal_positions = {
                 "HD": (0, 2), "LT": (1, 1), "RT": (1, 3), "CT": (2, 2),
                 "LA": (2, 0), "RA": (2, 4), "LL": (3, 1), "RL": (3, 3),
             }
 
-            def add_health_tile(grid, location, pool, position):
-                code = location["location_code"]
+            detail_group = QGroupBox("Select a location on the outline")
+            detail_layout = QVBoxLayout(detail_group)
+
+            def show_location(code):
+                while detail_layout.count():
+                    item = detail_layout.takeAt(0)
+                    widget = item.widget()
+                    if widget is not None:
+                        widget.deleteLater()
+                location = next((entry for entry in locations
+                                 if entry["location_code"] == code), None)
+                if location is None:
+                    return
                 current = current_locations.get(code, {})
-                maximum = location.get(f"{pool}_max")
-                value = current.get(f"{pool}_current", maximum)
-                title = "Armor" if pool == "armor" else "Internal"
-                color = "#b58a35" if pool == "armor" else "#6c9b83"
-                tile = QWidget()
-                tile_layout = QVBoxLayout(tile)
-                tile_layout.setContentsMargins(5, 4, 5, 4)
-                tile_layout.setSpacing(3)
-                tile.setMinimumWidth(96)
-                tile.setStyleSheet(
-                    "QWidget { background: #34383d; border: 1px solid #817b70; "
-                    "border-radius: 5px; }"
-                    "QLabel { color: #f4f0e7; border: none; background: transparent; }"
-                )
-                label = QLabel(f"<b>{location['location_name']} ({code})</b>")
-                label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-                tile_layout.addWidget(label)
-                shown = "?" if maximum is None else f"{value}/{maximum}"
-                health = QLabel(f"{title}: {shown}")
-                health.setAlignment(Qt.AlignmentFlag.AlignCenter)
-                tile_layout.addWidget(health)
-                if maximum is not None and maximum > 0:
-                    bar = QProgressBar()
-                    bar.setRange(0, maximum)
-                    bar.setValue(max(0, min(maximum, int(value or 0))))
-                    bar.setTextVisible(False)
-                    bar.setFixedHeight(9)
-                    bar.setStyleSheet(
-                        "QProgressBar { border: none; background: #202327; border-radius: 2px; }"
-                        f"QProgressBar::chunk {{ background: {color}; border-radius: 2px; }}"
-                    )
-                    tile_layout.addWidget(bar)
-                grid.addWidget(tile, position[0], position[1])
-
-            for location in locations:
-                code = location["location_code"]
-                armor_position = armor_positions.get(code)
-                if armor_position is not None:
-                    add_health_tile(armor_grid, location, "armor", armor_position)
-                internal_position = internal_positions.get(code)
-                if internal_position is not None:
-                    add_health_tile(internal_grid, location, "internal", internal_position)
-
-            self.sheet_layout.addWidget(armor_group)
-            self.sheet_layout.addWidget(internal_group)
-            reset = QPushButton("Reset Damage to Record-Sheet Values")
-            reset.clicked.connect(lambda: self.on_reset(self.slot))
-            self.sheet_layout.addWidget(reset)
-            for location in locations:
-                code = location["location_code"]
-                name = location["location_name"]
-                current = current_locations.get(code, {})
-
-                # Keep the location name, current pools, and damage buttons visible
-                # while allowing the detailed critical-slot section to collapse.
-                panel = QGroupBox()
-                panel_layout = QVBoxLayout(panel)
-                header = QHBoxLayout()
-                details_button = QPushButton(f"▶ {name} ({code})")
-                details_button.setCheckable(True)
-                details_button.setChecked(False)
-                details_button.setMinimumWidth(150)
-                header.addWidget(details_button)
-
-                details_button.setStyleSheet(
-                    "QPushButton { text-align: left; font-weight: bold; "
-                    "border: none; padding: 4px; }"
-                )
-
+                detail_group.setTitle(f"{location['location_name']} ({code}) — Damage Tracking")
+                pool_row = QHBoxLayout()
                 for pool, title in (("armor", "Armor"), ("internal", "Internal")):
                     maximum = location.get(f"{pool}_max")
+                    if maximum is None:
+                        continue
                     value = current.get(f"{pool}_current", maximum)
-                    health = "Unknown" if maximum is None else f"{value}/{maximum}"
-                    health_label = QLabel(f"{title}: {health}")
-                    health_label.setMinimumWidth(90)
-                    header.addWidget(health_label)
-
-                    if maximum is not None:
-                        for amount in (1, 3, 5, 10):
-                            button = QPushButton(f"+{amount}")
-                            button.setMaximumWidth(38)
-                            button.setToolTip(f"Add {amount} {title.lower()} points")
-                            button.clicked.connect(
-                                lambda _checked=False, s=self.slot, c=code, p=pool, a=amount:
-                                self.on_damage(s, c, p, a)
-                            )
-                            header.addWidget(button)
-                        for amount in (1, 3, 5, 10):
-                            button = QPushButton(f"−{amount}")
-                            button.setMaximumWidth(38)
-                            button.setToolTip(f"Remove {amount} {title.lower()} points")
-                            button.clicked.connect(
-                                lambda _checked=False, s=self.slot, c=code, p=pool, a=amount:
-                                self.on_damage(s, c, p, -a)
-                            )
-                            header.addWidget(button)
-                header.addStretch(1)
-                panel_layout.addLayout(header)
-
-                details = QWidget()
-                details_layout = QVBoxLayout(details)
-                details_layout.setContentsMargins(8, 2, 8, 6)
-                details_layout.addWidget(QLabel(
-                    f"Armor: {current.get('armor_current', location.get('armor_max'))} / "
-                    f"{location.get('armor_max') if location.get('armor_max') is not None else 'Unknown'}"
-                ))
-                details_layout.addWidget(QLabel(
-                    f"Internal: {current.get('internal_current', location.get('internal_max'))} / "
-                    f"{location.get('internal_max') if location.get('internal_max') is not None else 'Unknown'}"
-                ))
+                    pool_box = QGroupBox(f"{title}: {value}/{maximum}")
+                    pool_box_layout = QHBoxLayout(pool_box)
+                    for amount in (1, 3, 5, 10):
+                        button = QPushButton(f"+{amount}")
+                        button.setMaximumWidth(42)
+                        button.setToolTip(f"Apply {amount} damage to {title.lower()}")
+                        button.clicked.connect(
+                            lambda _checked=False, s=self.slot, c=code, p=pool, a=amount:
+                            self.on_damage(s, c, p, a)
+                        )
+                        pool_box_layout.addWidget(button)
+                    for amount in (1, 3, 5, 10):
+                        button = QPushButton(f"−{amount}")
+                        button.setMaximumWidth(42)
+                        button.setToolTip(f"Restore {amount} {title.lower()} points")
+                        button.clicked.connect(
+                            lambda _checked=False, s=self.slot, c=code, p=pool, a=amount:
+                            self.on_damage(s, c, p, -a)
+                        )
+                        pool_box_layout.addWidget(button)
+                    pool_row.addWidget(pool_box)
+                detail_layout.addLayout(pool_row)
 
                 slots = location.get("critical_slots", [])
                 if slots:
-                    details_layout.addWidget(QLabel("Critical slots"))
+                    detail_layout.addWidget(QLabel("Critical slots"))
+                    slots_grid = QGridLayout()
                     current_slots = critical_state.get(code, {})
-                    for critical in slots:
+                    for index, critical in enumerate(slots):
                         number = critical["slot_number"]
                         equipment = critical.get("equipment")
-                        if equipment is None or not str(equipment).strip():
-                            roll_again = QLabel(f"{number}: Roll Again")
-                            roll_again.setStyleSheet(
-                                "QLabel { color: #6e695f; font-style: italic; padding: 3px; }"
-                            )
-                            details_layout.addWidget(roll_again)
+                        if equipment is None or not str(equipment).strip() or str(equipment).strip().lower() == "roll again":
+                            slot_label = QLabel(f"{number}: Roll Again")
+                            slot_label.setStyleSheet("color: #8b8579; font-style: italic;")
+                            slots_grid.addWidget(slot_label, index // 3, index % 3)
                             continue
                         verification = (
-                            "suggested" if status == "suggested"
+                            "official" if status == "verified"
                             else critical.get("verification_status", "unverified")
                         )
                         checkbox = QCheckBox(f"{number}: {equipment} [{verification}]")
@@ -361,21 +295,47 @@ class MechSlot(QWidget):
                             lambda checked, s=self.slot, c=code, n=number:
                             self.on_critical(s, c, n, checked)
                         )
-                        details_layout.addWidget(checkbox)
+                        slots_grid.addWidget(checkbox, index // 3, index % 3)
+                    detail_layout.addLayout(slots_grid)
                 else:
-                    details_layout.addWidget(QLabel("No critical-slot data supplied."))
+                    detail_layout.addWidget(QLabel("No critical-slot data supplied."))
 
-                details.setVisible(False)
-                details_button.toggled.connect(
-                    lambda expanded, target=details, button=details_button,
-                    label=name, location_code=code:
-                    (target.setVisible(expanded),
-                     button.setText(
-                         f"{'▼' if expanded else '▶'} {label} ({location_code})"
-                     ))
+            def add_location_button(grid, location, pool):
+                code = location["location_code"]
+                maximum = location.get(f"{pool}_max")
+                if maximum is None:
+                    return
+                current = current_locations.get(code, {})
+                value = current.get(f"{pool}_current", maximum)
+                title = "Armor" if pool == "armor" else "Internal"
+                button = QPushButton(
+                    f"{location['location_name']} ({code})\\n{value}/{maximum}"
                 )
-                panel_layout.addWidget(details)
-                self.sheet_layout.addWidget(panel)
+                button.setMinimumSize(112, 58)
+                button.setStyleSheet(
+                    "QPushButton { background: #34383d; color: #f4f0e7; "
+                    "border: 2px solid #817b70; border-radius: 5px; padding: 5px; }"
+                    "QPushButton:hover { border-color: #d2ad55; background: #454a50; }"
+                )
+                button.setToolTip(f"Select {location['location_name']} {title.lower()} and track damage")
+                button.clicked.connect(lambda _checked=False, c=code: show_location(c))
+                position = armor_positions.get(code) if pool == "armor" else internal_positions.get(code)
+                if position is not None:
+                    grid.addWidget(button, position[0], position[1])
+
+            for location in locations:
+                add_location_button(armor_grid, location, "armor")
+                add_location_button(internal_grid, location, "internal")
+
+            diagrams.addWidget(armor_group)
+            diagrams.addWidget(internal_group)
+            outline_layout.addLayout(diagrams)
+            outline_layout.addWidget(detail_group)
+            self.sheet_layout.addWidget(outline_group)
+
+            reset = QPushButton("Reset Damage to Record-Sheet Values")
+            reset.clicked.connect(lambda: self.on_reset(self.slot))
+            self.sheet_layout.addWidget(reset)
 
         weapons = sheet.get("weapons", [])
         weapon_group = QGroupBox("Record-sheet weapons")
