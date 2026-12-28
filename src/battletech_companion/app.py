@@ -1368,6 +1368,20 @@ class MainWindow(QMainWindow):
             self.ruleset_actions.addAction(action)
             ruleset_menu.addAction(action)
 
+        image_style_menu = settings_menu.addMenu("Mech image style")
+        self.image_style_actions = QActionGroup(self)
+        self.image_style_actions.setExclusive(True)
+        self.image_style_actions.triggered.connect(self._save_mech_image_style)
+        selected_image_style = self.settings.value("display/mech_image_style", "art")
+        if selected_image_style not in ("art", "sketch"):
+            selected_image_style = "art"
+        for style_id, label in (("art", "Art"), ("sketch", "Sketch")):
+            action = QAction(label, self, checkable=True)
+            action.setData(style_id)
+            action.setChecked(style_id == selected_image_style)
+            self.image_style_actions.addAction(action)
+            image_style_menu.addAction(action)
+
         database_menu = self.menuBar().addMenu("&Database")
         browse_action = QAction("&Browse Official Catalogue", self)
         browse_action.triggered.connect(self.browse_catalogue)
@@ -1428,6 +1442,16 @@ class MainWindow(QMainWindow):
         self.settings.setValue("battle/default_ruleset", profile_id)
         self.settings.sync()
         self._refresh_status("Default changed. Existing battles keep their saved ruleset.")
+
+    def _save_mech_image_style(self, action: QAction) -> None:
+        """Persist the global mech image preference for all lance tabs."""
+        style = action.data()
+        if style not in ("art", "sketch"):
+            return
+        self.settings.setValue("display/mech_image_style", style)
+        self.settings.sync()
+        self._render_lance()
+        self._refresh_status(f"Mech image style set to {style.title()}.")
 
     def create_new_battle(self) -> None:
         if self.active_battle is not None:
