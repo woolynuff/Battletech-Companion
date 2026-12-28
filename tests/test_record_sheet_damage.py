@@ -135,6 +135,9 @@ def test_battle_snapshots_exact_sheet_and_damage_through_save_load(tmp_path):
     assert restored["damage"]["locations"]["CT"]["armor_current"] == 25
     assert restored["damage"]["critical_slots"]["CT"]["1"] is True
     assert restored["record_sheet"]["weapons"][0]["name"] == "Medium Laser"
+    assert [event["type"] for event in restored["damage"]["history"]] == [
+        "point_adjustment", "critical_slot"
+    ]
 
 
 def test_reselecting_same_mech_preserves_damage_and_reset_restores_sheet(tmp_path):
@@ -156,3 +159,4 @@ def test_reselecting_same_mech_preserves_damage_and_reset_restores_sheet(tmp_pat
     assert battle["mechs"][0]["damage"]["locations"]["HD"]["armor_current"] == 9
     reset_mech_damage(battle, 1)
     assert battle["mechs"][0]["damage"]["locations"]["CT"]["armor_current"] == 32
+    assert battle["mechs"][0]["damage"]["history"][-1]["type"] == "reset"
