@@ -73,6 +73,13 @@ class Catalogue:
             ).fetchone()
             if quality is not None:
                 unit["record_sheet_status"] = quality["status"]
+            detail_row = db.execute(
+                "SELECT details_json FROM unit_record_sheet_details WHERE unit_id = ?",
+                (unit_id,),
+            ).fetchone()
+            unit["record_sheet_details"] = (
+                json.loads(detail_row["details_json"]) if detail_row is not None else {}
+            )
             unit["weapons"] = [
                 dict(item) for item in db.execute(
                     """SELECT w.weapon_id, w.name, uw.location, uw.quantity, uw.notes,
@@ -306,6 +313,20 @@ class Catalogue:
                     (unit_id, weapon_id, weapon["location"], weapon.get("quantity", 1),
                      weapon.get("notes")),
                 )
+            detail_fields = {
+                key: sheet[key] for key in (
+                    "engine", "engine_type", "movement", "heat", "maximum_heat",
+                    "heat_dissipation", "single_heat_sinks", "armor_type",
+                    "internal_structure_type", "physical_attacks",
+                    "record_sheet_data_note",
+                ) if key in sheet
+            }
+            db.execute(
+                """INSERT INTO unit_record_sheet_details (unit_id, details_json)
+                   VALUES (?, ?)
+                   ON CONFLICT(unit_id) DO UPDATE SET details_json=excluded.details_json""",
+                (unit_id, json.dumps(detail_fields)),
+            )
             legacy_status = (
                 "partial" if sheet["record_sheet_status"] == "suggested"
                 else sheet["record_sheet_status"]
