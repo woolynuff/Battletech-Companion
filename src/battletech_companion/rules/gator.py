@@ -3,8 +3,8 @@
 The engine is data-driven: it performs arithmetic and validates inputs, while weapon
 statistics and optional/advanced modifiers must come from verified data. The baseline
 modifier table is taken from Catalyst's official AGoAC reference card (7th printing).
-It has NOT yet been reconciled with this project's designated Total Warfare profile,
-so results are displayed as provisional until the project profile is fully verified.
+The implementation remains provisional until the full AGoAC modifier set is verified
+against the project's selected rules profile.
 """
 from __future__ import annotations
 
