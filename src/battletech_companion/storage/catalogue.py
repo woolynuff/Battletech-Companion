@@ -27,6 +27,11 @@ class Catalogue:
         schema = self.schema_path.read_text(encoding="utf-8")
         with self.connect() as db:
             db.executescript(schema)
+            columns = {row["name"] for row in db.execute("PRAGMA table_info(units)")}
+            if "metadata_source_title" not in columns:
+                db.execute("ALTER TABLE units ADD COLUMN metadata_source_title TEXT")
+            if "metadata_source_reference" not in columns:
+                db.execute("ALTER TABLE units ADD COLUMN metadata_source_reference TEXT")
 
     def seed_if_empty(self, seed_path: str | Path) -> int:
         """Load bundled identity-only starter records into a brand-new catalogue."""
@@ -44,12 +49,15 @@ class Catalogue:
         match_all = not query.strip()
         with self.connect() as db:
             rows = db.execute(
-                """SELECT unit_id, chassis, variant, unit_type, tonnage, battle_value,
-                          tech_base, introduction_year, record_sheet_status,
-                          source_title, source_reference, verification_notes
-                   FROM units
-                   WHERE ? OR chassis LIKE ? OR variant LIKE ? OR unit_id LIKE ?
-                   ORDER BY chassis COLLATE NOCASE, variant COLLATE NOCASE""",
+                """SELECT u.unit_id, u.chassis, u.variant, u.unit_type, u.tonnage, u.battle_value,
+                          u.tech_base, u.introduction_year,
+                          COALESCE(q.status, u.record_sheet_status) AS record_sheet_status,
+                          u.source_title, u.source_reference, u.verification_notes,
+                          u.metadata_source_title, u.metadata_source_reference
+                   FROM units u
+                   LEFT JOIN record_sheet_quality q ON q.unit_id = u.unit_id
+                   WHERE ? OR u.chassis LIKE ? OR u.variant LIKE ? OR u.unit_id LIKE ?
+                   ORDER BY u.chassis COLLATE NOCASE, u.variant COLLATE NOCASE""",
                 (match_all, pattern, pattern, pattern),
             ).fetchall()
         return [dict(row) for row in rows]
@@ -60,6 +68,11 @@ class Catalogue:
             if row is None:
                 return None
             unit = dict(row)
+            quality = db.execute(
+                "SELECT status FROM record_sheet_quality WHERE unit_id = ?", (unit_id,)
+            ).fetchone()
+            if quality is not None:
+                unit["record_sheet_status"] = quality["status"]
             unit["weapons"] = [
                 dict(item) for item in db.execute(
                     """SELECT w.weapon_id, w.name, uw.location, uw.quantity, uw.notes,
@@ -128,6 +141,55 @@ class Catalogue:
                 count += 1
         return count
 
+    def update_unit_metadata(self, records: Iterable[dict[str, Any]]) -> int:
+        """Refresh official identity metadata without touching record sheets or battle saves."""
+        count = 0
+        with self.connect() as db:
+            for item in records:
+                unit_id = item.get("unit_id")
+                if not isinstance(unit_id, str) or not unit_id.strip():
+                    raise ValueError("Official metadata needs a non-empty unit_id.")
+                for field in ("chassis", "variant", "source_title", "source_reference"):
+                    if not isinstance(item.get(field), str) or not item[field].strip():
+                        raise ValueError(f"Official metadata needs a non-empty {field}.")
+                for field in ("tonnage", "battle_value", "introduction_year"):
+                    if not isinstance(item.get(field), int) or item[field] <= 0:
+                        raise ValueError(f"Official metadata {field} must be a positive integer.")
+                if not isinstance(item.get("tech_base"), str) or not item["tech_base"].strip():
+                    raise ValueError("Official metadata needs a non-empty tech_base.")
+                cursor = db.execute(
+                    """UPDATE units SET chassis = ?, variant = ?, unit_type = ?,
+                       tonnage = ?, battle_value = ?, tech_base = ?, introduction_year = ?,
+                       metadata_source_title = ?, metadata_source_reference = ?
+                       WHERE unit_id = ?""",
+                    (
+                        item["chassis"], item["variant"], item.get("unit_type", "BattleMech"),
+                        item["tonnage"], item["battle_value"], item["tech_base"],
+                        item["introduction_year"], item["source_title"],
+                        item["source_reference"], unit_id,
+                    ),
+                )
+                if cursor.rowcount != 1:
+                    raise ValueError(f"Official metadata references unknown unit_id: {unit_id}")
+                count += 1
+        return count
+
+    def import_bundled_record_sheets(self, sheets_path: str | Path) -> int:
+        """Install bundled suggestions only where no sourced sheet already exists."""
+        sheets = json.loads(Path(sheets_path).read_text(encoding="utf-8"))
+        if not isinstance(sheets, list):
+            raise TypeError("Bundled suggested record sheets must be a JSON array.")
+        imported = 0
+        for sheet in sheets:
+            unit = self.get_unit(sheet.get("unit_id", ""))
+            if unit is None:
+                raise ValueError(f"Bundled suggested sheet references unknown unit: {sheet.get('unit_id')}")
+            if unit["record_sheet_status"] in {"verified", "partial", "suggested"}:
+                continue
+            self.import_record_sheet(sheet)
+            imported += 1
+        return imported
+
     def import_record_sheet(self, payload: dict[str, Any]) -> None:
         """Replace one unit's structured sheet only after strict validation."""
         sheet = validate_record_sheet(payload)
@@ -182,9 +244,24 @@ class Catalogue:
                     (unit_id, weapon_id, weapon["location"], weapon.get("quantity", 1),
                      weapon.get("notes")),
                 )
+            legacy_status = (
+                "partial" if sheet["record_sheet_status"] == "suggested"
+                else sheet["record_sheet_status"]
+            )
             db.execute(
                 """UPDATE units SET record_sheet_status = ?, source_title = ?,
                    source_reference = ?, verification_notes = ? WHERE unit_id = ?""",
-                (sheet["record_sheet_status"], sheet.get("source_title"),
+                (legacy_status, sheet.get("source_title"),
                  sheet.get("source_reference"), sheet.get("verification_notes"), unit_id),
+            )
+            db.execute(
+                """INSERT INTO record_sheet_quality
+                   (unit_id, status, source_title, source_reference, verification_notes)
+                   VALUES (?, ?, ?, ?, ?)
+                   ON CONFLICT(unit_id) DO UPDATE SET
+                     status = excluded.status, source_title = excluded.source_title,
+                     source_reference = excluded.source_reference,
+                     verification_notes = excluded.verification_notes""",
+                (unit_id, sheet["record_sheet_status"], sheet["source_title"],
+                 sheet["source_reference"], sheet.get("verification_notes")),
             )
