@@ -227,3 +227,10 @@ def test_bundled_suggestions_do_not_overwrite_existing_sourced_sheets(tmp_path):
     unit = catalogue.get_unit("test-mech")
     assert unit["record_sheet_status"] == "verified"
     assert unit["locations"][0]["armor_max"] == 32
+
+
+def test_suggested_sheet_cannot_mark_any_field_verified():
+    sheet = sample_sheet()
+    sheet["record_sheet_status"] = "suggested"
+    with pytest.raises(ValueError, match="Suggested sheets cannot mark"):
+        validate_record_sheet(sheet)
