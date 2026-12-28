@@ -6687,5 +6687,1809 @@
       }
     ],
     "record_sheet_data_note": "Official PDF transcribed for weapons, armor, internal structure, movement, engine, heat and physical attacks. Critical-slot layout remains to be transcribed."
+  },
+  {
+    "unit_id": "catapult-cplt-c1",
+    "record_sheet_status": "partial",
+    "source_title": "Official Catalyst Game Labs Classic BattleMech Record Sheet — catapult-cplt-c1",
+    "source_reference": "https://masterunitlist.battletech.com/units/catapult-cplt-c1/record-sheet.pdf",
+    "verification_notes": "PARTIAL OFFICIAL TRANSCRIPTION — values below are transcribed from the official Catalyst Game Labs / Master Unit List Classic record sheet. Critical-slot grids have not yet been transcribed into the app data, so this entry remains Partial and must not be treated as a complete record sheet.",
+    "tonnage": 65,
+    "tech_base": "Inner Sphere",
+    "battle_value": 1399,
+    "introduction_year": 2561,
+    "movement": {
+      "walking": 4,
+      "running": 6,
+      "jumping": 4
+    },
+    "engine_type": "260 Fusion",
+    "engine": {
+      "type": "Fusion",
+      "rating": 260
+    },
+    "maximum_heat": 22,
+    "heat_dissipation": 15,
+    "single_heat_sinks": 15,
+    "armor_type": "Standard",
+    "internal_structure_type": "Standard",
+    "heat": {
+      "maximum_heat": 22,
+      "dissipation": 15,
+      "single_heat_sinks": 15,
+      "heat_sink_capacity": 15
+    },
+    "locations": [
+      {
+        "location_code": "HD",
+        "location_name": "Head",
+        "armor_max": 9,
+        "internal_max": 3
+      },
+      {
+        "location_code": "LT",
+        "location_name": "Left Torso",
+        "armor_max": 19,
+        "internal_max": 15
+      },
+      {
+        "location_code": "RT",
+        "location_name": "Right Torso",
+        "armor_max": 19,
+        "internal_max": 15
+      },
+      {
+        "location_code": "LA",
+        "location_name": "Left Arm",
+        "armor_max": 13,
+        "internal_max": 10
+      },
+      {
+        "location_code": "RA",
+        "location_name": "Right Arm",
+        "armor_max": 13,
+        "internal_max": 10
+      },
+      {
+        "location_code": "CT",
+        "location_name": "Center Torso",
+        "armor_max": 24,
+        "internal_max": 21
+      },
+      {
+        "location_code": "LL",
+        "location_name": "Left Leg",
+        "armor_max": 18,
+        "internal_max": 15
+      },
+      {
+        "location_code": "RL",
+        "location_name": "Right Leg",
+        "armor_max": 18,
+        "internal_max": 15
+      },
+      {
+        "location_code": "CTR",
+        "location_name": "Center Torso Rear",
+        "armor_max": 11,
+        "internal_max": null
+      },
+      {
+        "location_code": "LTR",
+        "location_name": "Left Torso Rear",
+        "armor_max": 8,
+        "internal_max": null
+      },
+      {
+        "location_code": "RTR",
+        "location_name": "Right Torso Rear",
+        "armor_max": 8,
+        "internal_max": null
+      }
+    ],
+    "weapons": [
+      {
+        "name": "LRM 15",
+        "location": "Left Arm",
+        "quantity": 1,
+        "heat": 5,
+        "damage": "1/Msl",
+        "minimum_range": 6,
+        "short_range": 7,
+        "medium_range": 14,
+        "long_range": 21,
+        "verification_status": "verified"
+      },
+      {
+        "name": "LRM 15",
+        "location": "Right Arm",
+        "quantity": 1,
+        "heat": 5,
+        "damage": "1/Msl",
+        "minimum_range": 6,
+        "short_range": 7,
+        "medium_range": 14,
+        "long_range": 21,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Medium Laser",
+        "location": "Left Torso",
+        "quantity": 1,
+        "heat": 3,
+        "damage": 5,
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Medium Laser",
+        "location": "Right Torso",
+        "quantity": 1,
+        "heat": 3,
+        "damage": 5,
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Medium Laser",
+        "location": "Center Torso",
+        "quantity": 2,
+        "heat": 3,
+        "damage": 5,
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      }
+    ],
+    "physical_attacks": [
+      {
+        "attack": "Punch",
+        "location": "LA",
+        "damage": 3
+      },
+      {
+        "attack": "Punch",
+        "location": "RA",
+        "damage": 3
+      },
+      {
+        "attack": "Kick",
+        "location": "—",
+        "damage": 13
+      },
+      {
+        "attack": "Death From Above",
+        "location": "—",
+        "damage": 20
+      },
+      {
+        "attack": "Charge",
+        "location": "—",
+        "damage": "13 × (TMM + 1)"
+      },
+      {
+        "attack": "Push",
+        "location": "—",
+        "damage": "—"
+      }
+    ],
+    "record_sheet_data_note": "Official PDF transcribed for weapons, armor, internal structure, movement, engine, heat and physical attacks. Critical-slot layout remains to be transcribed."
+  },
+  {
+    "unit_id": "catapult-cplt-k2",
+    "record_sheet_status": "partial",
+    "source_title": "Official Catalyst Game Labs Classic BattleMech Record Sheet — catapult-cplt-k2",
+    "source_reference": "https://masterunitlist.battletech.com/units/catapult-cplt-k2/record-sheet.pdf",
+    "verification_notes": "PARTIAL OFFICIAL TRANSCRIPTION — values below are transcribed from the official Catalyst Game Labs / Master Unit List Classic record sheet. Critical-slot grids have not yet been transcribed into the app data, so this entry remains Partial and must not be treated as a complete record sheet.",
+    "tonnage": 65,
+    "tech_base": "Inner Sphere",
+    "battle_value": 1319,
+    "introduction_year": 2603,
+    "movement": {
+      "walking": 4,
+      "running": 6,
+      "jumping": 0
+    },
+    "engine_type": "260 Fusion",
+    "engine": {
+      "type": "Fusion",
+      "rating": 260
+    },
+    "maximum_heat": 26,
+    "heat_dissipation": 20,
+    "single_heat_sinks": 20,
+    "armor_type": "Standard",
+    "internal_structure_type": "Standard",
+    "heat": {
+      "maximum_heat": 26,
+      "dissipation": 20,
+      "single_heat_sinks": 20,
+      "heat_sink_capacity": 20
+    },
+    "locations": [
+      {
+        "location_code": "HD",
+        "location_name": "Head",
+        "armor_max": 9,
+        "internal_max": 3
+      },
+      {
+        "location_code": "LT",
+        "location_name": "Left Torso",
+        "armor_max": 20,
+        "internal_max": 15
+      },
+      {
+        "location_code": "RT",
+        "location_name": "Right Torso",
+        "armor_max": 20,
+        "internal_max": 15
+      },
+      {
+        "location_code": "LA",
+        "location_name": "Left Arm",
+        "armor_max": 18,
+        "internal_max": 10
+      },
+      {
+        "location_code": "RA",
+        "location_name": "Right Arm",
+        "armor_max": 18,
+        "internal_max": 10
+      },
+      {
+        "location_code": "CT",
+        "location_name": "Center Torso",
+        "armor_max": 24,
+        "internal_max": 21
+      },
+      {
+        "location_code": "LL",
+        "location_name": "Left Leg",
+        "armor_max": 20,
+        "internal_max": 15
+      },
+      {
+        "location_code": "RL",
+        "location_name": "Right Leg",
+        "armor_max": 20,
+        "internal_max": 15
+      },
+      {
+        "location_code": "CTR",
+        "location_name": "Center Torso Rear",
+        "armor_max": 11,
+        "internal_max": null
+      },
+      {
+        "location_code": "LTR",
+        "location_name": "Left Torso Rear",
+        "armor_max": 8,
+        "internal_max": null
+      },
+      {
+        "location_code": "RTR",
+        "location_name": "Right Torso Rear",
+        "armor_max": 8,
+        "internal_max": null
+      }
+    ],
+    "weapons": [
+      {
+        "name": "PPC",
+        "location": "Left Arm",
+        "quantity": 1,
+        "heat": 10,
+        "damage": 10,
+        "minimum_range": 3,
+        "short_range": 6,
+        "medium_range": 12,
+        "long_range": 18,
+        "verification_status": "verified"
+      },
+      {
+        "name": "PPC",
+        "location": "Right Arm",
+        "quantity": 1,
+        "heat": 10,
+        "damage": 10,
+        "minimum_range": 3,
+        "short_range": 6,
+        "medium_range": 12,
+        "long_range": 18,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Medium Laser",
+        "location": "Left Torso",
+        "quantity": 1,
+        "heat": 3,
+        "damage": 5,
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Machine Gun",
+        "location": "Left Torso",
+        "quantity": 1,
+        "heat": 0,
+        "damage": 2,
+        "minimum_range": null,
+        "short_range": 1,
+        "medium_range": 2,
+        "long_range": 3,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Medium Laser",
+        "location": "Right Torso",
+        "quantity": 1,
+        "heat": 3,
+        "damage": 5,
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Machine Gun",
+        "location": "Right Torso",
+        "quantity": 1,
+        "heat": 0,
+        "damage": 2,
+        "minimum_range": null,
+        "short_range": 1,
+        "medium_range": 2,
+        "long_range": 3,
+        "verification_status": "verified"
+      }
+    ],
+    "physical_attacks": [
+      {
+        "attack": "Punch",
+        "location": "LA",
+        "damage": 3
+      },
+      {
+        "attack": "Punch",
+        "location": "RA",
+        "damage": 3
+      },
+      {
+        "attack": "Kick",
+        "location": "—",
+        "damage": 13
+      },
+      {
+        "attack": "Charge",
+        "location": "—",
+        "damage": "13 × (TMM + 1)"
+      },
+      {
+        "attack": "Push",
+        "location": "—",
+        "damage": "—"
+      }
+    ],
+    "record_sheet_data_note": "Official PDF transcribed for weapons, armor, internal structure, movement, engine, heat and physical attacks. Critical-slot layout remains to be transcribed."
+  },
+  {
+    "unit_id": "rifleman-rfl-3n",
+    "record_sheet_status": "partial",
+    "source_title": "Official Catalyst Game Labs Classic BattleMech Record Sheet — rifleman-rfl-3n",
+    "source_reference": "https://masterunitlist.battletech.com/units/rifleman-rfl-3n/record-sheet.pdf",
+    "verification_notes": "PARTIAL OFFICIAL TRANSCRIPTION — values below are transcribed from the official Catalyst Game Labs / Master Unit List Classic record sheet. Critical-slot grids have not yet been transcribed into the app data, so this entry remains Partial and must not be treated as a complete record sheet.",
+    "tonnage": 60,
+    "tech_base": "Inner Sphere",
+    "battle_value": 1039,
+    "introduction_year": 2770,
+    "movement": {
+      "walking": 4,
+      "running": 6,
+      "jumping": 0
+    },
+    "engine_type": "240 Fusion",
+    "engine": {
+      "type": "Fusion",
+      "rating": 240
+    },
+    "maximum_heat": 24,
+    "heat_dissipation": 10,
+    "single_heat_sinks": 10,
+    "armor_type": "Standard",
+    "internal_structure_type": "Standard",
+    "heat": {
+      "maximum_heat": 24,
+      "dissipation": 10,
+      "single_heat_sinks": 10,
+      "heat_sink_capacity": 10
+    },
+    "locations": [
+      {
+        "location_code": "HD",
+        "location_name": "Head",
+        "armor_max": 6,
+        "internal_max": 3
+      },
+      {
+        "location_code": "LT",
+        "location_name": "Left Torso",
+        "armor_max": 15,
+        "internal_max": 14
+      },
+      {
+        "location_code": "RT",
+        "location_name": "Right Torso",
+        "armor_max": 15,
+        "internal_max": 14
+      },
+      {
+        "location_code": "LA",
+        "location_name": "Left Arm",
+        "armor_max": 15,
+        "internal_max": 10
+      },
+      {
+        "location_code": "RA",
+        "location_name": "Right Arm",
+        "armor_max": 15,
+        "internal_max": 10
+      },
+      {
+        "location_code": "CT",
+        "location_name": "Center Torso",
+        "armor_max": 22,
+        "internal_max": 20
+      },
+      {
+        "location_code": "LL",
+        "location_name": "Left Leg",
+        "armor_max": 12,
+        "internal_max": 14
+      },
+      {
+        "location_code": "RL",
+        "location_name": "Right Leg",
+        "armor_max": 12,
+        "internal_max": 14
+      },
+      {
+        "location_code": "CTR",
+        "location_name": "Center Torso Rear",
+        "armor_max": 4,
+        "internal_max": null
+      },
+      {
+        "location_code": "LTR",
+        "location_name": "Left Torso Rear",
+        "armor_max": 2,
+        "internal_max": null
+      },
+      {
+        "location_code": "RTR",
+        "location_name": "Right Torso Rear",
+        "armor_max": 2,
+        "internal_max": null
+      }
+    ],
+    "weapons": [
+      {
+        "name": "Large Laser",
+        "location": "Left Arm",
+        "quantity": 1,
+        "heat": 8,
+        "damage": 8,
+        "minimum_range": null,
+        "short_range": 5,
+        "medium_range": 10,
+        "long_range": 15,
+        "verification_status": "verified"
+      },
+      {
+        "name": "AC/5",
+        "location": "Left Arm",
+        "quantity": 1,
+        "heat": 1,
+        "damage": 5,
+        "minimum_range": 3,
+        "short_range": 6,
+        "medium_range": 12,
+        "long_range": 18,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Large Laser",
+        "location": "Right Arm",
+        "quantity": 1,
+        "heat": 8,
+        "damage": 8,
+        "minimum_range": null,
+        "short_range": 5,
+        "medium_range": 10,
+        "long_range": 15,
+        "verification_status": "verified"
+      },
+      {
+        "name": "AC/5",
+        "location": "Right Arm",
+        "quantity": 1,
+        "heat": 1,
+        "damage": 5,
+        "minimum_range": 3,
+        "short_range": 6,
+        "medium_range": 12,
+        "long_range": 18,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Medium Laser",
+        "location": "Left Torso",
+        "quantity": 1,
+        "heat": 3,
+        "damage": 5,
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Medium Laser",
+        "location": "Right Torso",
+        "quantity": 1,
+        "heat": 3,
+        "damage": 5,
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      }
+    ],
+    "physical_attacks": [
+      {
+        "attack": "Punch",
+        "location": "LA",
+        "damage": 3
+      },
+      {
+        "attack": "Punch",
+        "location": "RA",
+        "damage": 3
+      },
+      {
+        "attack": "Kick",
+        "location": "—",
+        "damage": 12
+      },
+      {
+        "attack": "Charge",
+        "location": "—",
+        "damage": "12 × (TMM + 1)"
+      },
+      {
+        "attack": "Push",
+        "location": "—",
+        "damage": "—"
+      }
+    ],
+    "record_sheet_data_note": "Official PDF transcribed for weapons, armor, internal structure, movement, engine, heat and physical attacks. Critical-slot layout remains to be transcribed."
+  },
+  {
+    "unit_id": "jagermech-jm6-a",
+    "record_sheet_status": "partial",
+    "source_title": "Official Catalyst Game Labs Classic BattleMech Record Sheet — jagermech-jm6-a",
+    "source_reference": "https://masterunitlist.battletech.com/units/jagermech-jm6-a/record-sheet.pdf",
+    "verification_notes": "PARTIAL OFFICIAL TRANSCRIPTION — values below are transcribed from the official Catalyst Game Labs / Master Unit List Classic record sheet. Critical-slot grids have not yet been transcribed into the app data, so this entry remains Partial and must not be treated as a complete record sheet.",
+    "tonnage": 65,
+    "tech_base": "Inner Sphere",
+    "battle_value": 1122,
+    "introduction_year": 2778,
+    "movement": {
+      "walking": 4,
+      "running": 6,
+      "jumping": 0
+    },
+    "engine_type": "260 Fusion",
+    "engine": {
+      "type": "Fusion",
+      "rating": 260
+    },
+    "maximum_heat": 18,
+    "heat_dissipation": 10,
+    "single_heat_sinks": 10,
+    "armor_type": "Standard",
+    "internal_structure_type": "Standard",
+    "heat": {
+      "maximum_heat": 18,
+      "dissipation": 10,
+      "single_heat_sinks": 10,
+      "heat_sink_capacity": 10
+    },
+    "locations": [
+      {
+        "location_code": "HD",
+        "location_name": "Head",
+        "armor_max": 9,
+        "internal_max": 3
+      },
+      {
+        "location_code": "LT",
+        "location_name": "Left Torso",
+        "armor_max": 17,
+        "internal_max": 15
+      },
+      {
+        "location_code": "RT",
+        "location_name": "Right Torso",
+        "armor_max": 17,
+        "internal_max": 15
+      },
+      {
+        "location_code": "LA",
+        "location_name": "Left Arm",
+        "armor_max": 11,
+        "internal_max": 10
+      },
+      {
+        "location_code": "RA",
+        "location_name": "Right Arm",
+        "armor_max": 11,
+        "internal_max": 10
+      },
+      {
+        "location_code": "CT",
+        "location_name": "Center Torso",
+        "armor_max": 20,
+        "internal_max": 21
+      },
+      {
+        "location_code": "LL",
+        "location_name": "Left Leg",
+        "armor_max": 16,
+        "internal_max": 15
+      },
+      {
+        "location_code": "RL",
+        "location_name": "Right Leg",
+        "armor_max": 16,
+        "internal_max": 15
+      },
+      {
+        "location_code": "CTR",
+        "location_name": "Center Torso Rear",
+        "armor_max": 5,
+        "internal_max": null
+      },
+      {
+        "location_code": "LTR",
+        "location_name": "Left Torso Rear",
+        "armor_max": 3,
+        "internal_max": null
+      },
+      {
+        "location_code": "RTR",
+        "location_name": "Right Torso Rear",
+        "armor_max": 3,
+        "internal_max": null
+      }
+    ],
+    "weapons": [
+      {
+        "name": "LRM 15",
+        "location": "Left Arm",
+        "quantity": 1,
+        "heat": 5,
+        "damage": "1/Msl",
+        "minimum_range": 6,
+        "short_range": 7,
+        "medium_range": 14,
+        "long_range": 21,
+        "verification_status": "verified"
+      },
+      {
+        "name": "AC/2",
+        "location": "Left Arm",
+        "quantity": 1,
+        "heat": 1,
+        "damage": 2,
+        "minimum_range": 4,
+        "short_range": 8,
+        "medium_range": 16,
+        "long_range": 24,
+        "verification_status": "verified"
+      },
+      {
+        "name": "LRM 15",
+        "location": "Right Arm",
+        "quantity": 1,
+        "heat": 5,
+        "damage": "1/Msl",
+        "minimum_range": 6,
+        "short_range": 7,
+        "medium_range": 14,
+        "long_range": 21,
+        "verification_status": "verified"
+      },
+      {
+        "name": "AC/2",
+        "location": "Right Arm",
+        "quantity": 1,
+        "heat": 1,
+        "damage": 2,
+        "minimum_range": 4,
+        "short_range": 8,
+        "medium_range": 16,
+        "long_range": 24,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Medium Laser",
+        "location": "Left Torso",
+        "quantity": 1,
+        "heat": 3,
+        "damage": 5,
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Medium Laser",
+        "location": "Right Torso",
+        "quantity": 1,
+        "heat": 3,
+        "damage": 5,
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      }
+    ],
+    "physical_attacks": [
+      {
+        "attack": "Punch",
+        "location": "LA",
+        "damage": 3
+      },
+      {
+        "attack": "Punch",
+        "location": "RA",
+        "damage": 3
+      },
+      {
+        "attack": "Kick",
+        "location": "—",
+        "damage": 13
+      },
+      {
+        "attack": "Charge",
+        "location": "—",
+        "damage": "13 × (TMM + 1)"
+      },
+      {
+        "attack": "Push",
+        "location": "—",
+        "damage": "—"
+      }
+    ],
+    "record_sheet_data_note": "Official PDF transcribed for weapons, armor, internal structure, movement, engine, heat and physical attacks. Critical-slot layout remains to be transcribed."
+  },
+  {
+    "unit_id": "marauder-mad-3r",
+    "record_sheet_status": "partial",
+    "source_title": "Official Catalyst Game Labs Classic BattleMech Record Sheet — marauder-mad-3r",
+    "source_reference": "https://masterunitlist.battletech.com/units/marauder-mad-3r/record-sheet.pdf",
+    "verification_notes": "PARTIAL OFFICIAL TRANSCRIPTION — values below are transcribed from the official Catalyst Game Labs / Master Unit List Classic record sheet. Critical-slot grids have not yet been transcribed into the app data, so this entry remains Partial and must not be treated as a complete record sheet.",
+    "tonnage": 75,
+    "tech_base": "Inner Sphere",
+    "battle_value": 1363,
+    "introduction_year": 2819,
+    "movement": {
+      "walking": 4,
+      "running": 6,
+      "jumping": 0
+    },
+    "engine_type": "300 Fusion",
+    "engine": {
+      "type": "Fusion",
+      "rating": 300
+    },
+    "maximum_heat": 27,
+    "heat_dissipation": 16,
+    "single_heat_sinks": 16,
+    "armor_type": "Standard",
+    "internal_structure_type": "Standard",
+    "heat": {
+      "maximum_heat": 27,
+      "dissipation": 16,
+      "single_heat_sinks": 16,
+      "heat_sink_capacity": 16
+    },
+    "locations": [
+      {
+        "location_code": "HD",
+        "location_name": "Head",
+        "armor_max": 9,
+        "internal_max": 3
+      },
+      {
+        "location_code": "LT",
+        "location_name": "Left Torso",
+        "armor_max": 17,
+        "internal_max": 16
+      },
+      {
+        "location_code": "RT",
+        "location_name": "Right Torso",
+        "armor_max": 17,
+        "internal_max": 16
+      },
+      {
+        "location_code": "LA",
+        "location_name": "Left Arm",
+        "armor_max": 22,
+        "internal_max": 12
+      },
+      {
+        "location_code": "RA",
+        "location_name": "Right Arm",
+        "armor_max": 22,
+        "internal_max": 12
+      },
+      {
+        "location_code": "CT",
+        "location_name": "Center Torso",
+        "armor_max": 35,
+        "internal_max": 23
+      },
+      {
+        "location_code": "LL",
+        "location_name": "Left Leg",
+        "armor_max": 18,
+        "internal_max": 16
+      },
+      {
+        "location_code": "RL",
+        "location_name": "Right Leg",
+        "armor_max": 18,
+        "internal_max": 16
+      },
+      {
+        "location_code": "CTR",
+        "location_name": "Center Torso Rear",
+        "armor_max": 10,
+        "internal_max": null
+      },
+      {
+        "location_code": "LTR",
+        "location_name": "Left Torso Rear",
+        "armor_max": 8,
+        "internal_max": null
+      },
+      {
+        "location_code": "RTR",
+        "location_name": "Right Torso Rear",
+        "armor_max": 8,
+        "internal_max": null
+      }
+    ],
+    "weapons": [
+      {
+        "name": "PPC",
+        "location": "Left Arm",
+        "quantity": 1,
+        "heat": 10,
+        "damage": 10,
+        "minimum_range": 3,
+        "short_range": 6,
+        "medium_range": 12,
+        "long_range": 18,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Medium Laser",
+        "location": "Left Arm",
+        "quantity": 1,
+        "heat": 3,
+        "damage": 5,
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      },
+      {
+        "name": "PPC",
+        "location": "Right Arm",
+        "quantity": 1,
+        "heat": 10,
+        "damage": 10,
+        "minimum_range": 3,
+        "short_range": 6,
+        "medium_range": 12,
+        "long_range": 18,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Medium Laser",
+        "location": "Right Arm",
+        "quantity": 1,
+        "heat": 3,
+        "damage": 5,
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      },
+      {
+        "name": "AC/5",
+        "location": "Right Torso",
+        "quantity": 1,
+        "heat": 1,
+        "damage": 5,
+        "minimum_range": 3,
+        "short_range": 6,
+        "medium_range": 12,
+        "long_range": 18,
+        "verification_status": "verified"
+      }
+    ],
+    "physical_attacks": [
+      {
+        "attack": "Punch",
+        "location": "LA",
+        "damage": 8
+      },
+      {
+        "attack": "Punch",
+        "location": "RA",
+        "damage": 8
+      },
+      {
+        "attack": "Kick",
+        "location": "—",
+        "damage": 15
+      },
+      {
+        "attack": "Charge",
+        "location": "—",
+        "damage": "15 × (TMM + 1)"
+      },
+      {
+        "attack": "Push",
+        "location": "—",
+        "damage": "—"
+      }
+    ],
+    "record_sheet_data_note": "Official PDF transcribed for weapons, armor, internal structure, movement, engine, heat and physical attacks. Critical-slot layout remains to be transcribed."
+  },
+  {
+    "unit_id": "warhammer-whm-6r",
+    "record_sheet_status": "partial",
+    "source_title": "Official Catalyst Game Labs Classic BattleMech Record Sheet — warhammer-whm-6r",
+    "source_reference": "https://masterunitlist.battletech.com/units/warhammer-whm-6r/record-sheet.pdf",
+    "verification_notes": "PARTIAL OFFICIAL TRANSCRIPTION — values below are transcribed from the official Catalyst Game Labs / Master Unit List Classic record sheet. Critical-slot grids have not yet been transcribed into the app data, so this entry remains Partial and must not be treated as a complete record sheet.",
+    "tonnage": 70,
+    "tech_base": "Inner Sphere",
+    "battle_value": 1299,
+    "introduction_year": 2515,
+    "movement": {
+      "walking": 4,
+      "running": 6,
+      "jumping": 0
+    },
+    "engine_type": "280 Fusion",
+    "engine": {
+      "type": "Fusion",
+      "rating": 280
+    },
+    "maximum_heat": 32,
+    "heat_dissipation": 18,
+    "single_heat_sinks": 18,
+    "armor_type": "Standard",
+    "internal_structure_type": "Standard",
+    "heat": {
+      "maximum_heat": 32,
+      "dissipation": 18,
+      "single_heat_sinks": 18,
+      "heat_sink_capacity": 18
+    },
+    "locations": [
+      {
+        "location_code": "HD",
+        "location_name": "Head",
+        "armor_max": 9,
+        "internal_max": 3
+      },
+      {
+        "location_code": "LT",
+        "location_name": "Left Torso",
+        "armor_max": 17,
+        "internal_max": 15
+      },
+      {
+        "location_code": "RT",
+        "location_name": "Right Torso",
+        "armor_max": 17,
+        "internal_max": 15
+      },
+      {
+        "location_code": "LA",
+        "location_name": "Left Arm",
+        "armor_max": 20,
+        "internal_max": 11
+      },
+      {
+        "location_code": "RA",
+        "location_name": "Right Arm",
+        "armor_max": 20,
+        "internal_max": 11
+      },
+      {
+        "location_code": "CT",
+        "location_name": "Center Torso",
+        "armor_max": 22,
+        "internal_max": 22
+      },
+      {
+        "location_code": "LL",
+        "location_name": "Left Leg",
+        "armor_max": 15,
+        "internal_max": 15
+      },
+      {
+        "location_code": "RL",
+        "location_name": "Right Leg",
+        "armor_max": 15,
+        "internal_max": 15
+      },
+      {
+        "location_code": "CTR",
+        "location_name": "Center Torso Rear",
+        "armor_max": 9,
+        "internal_max": null
+      },
+      {
+        "location_code": "LTR",
+        "location_name": "Left Torso Rear",
+        "armor_max": 8,
+        "internal_max": null
+      },
+      {
+        "location_code": "RTR",
+        "location_name": "Right Torso Rear",
+        "armor_max": 8,
+        "internal_max": null
+      }
+    ],
+    "weapons": [
+      {
+        "name": "PPC",
+        "location": "Left Arm",
+        "quantity": 1,
+        "heat": 10,
+        "damage": 10,
+        "minimum_range": 3,
+        "short_range": 6,
+        "medium_range": 12,
+        "long_range": 18,
+        "verification_status": "verified"
+      },
+      {
+        "name": "PPC",
+        "location": "Right Arm",
+        "quantity": 1,
+        "heat": 10,
+        "damage": 10,
+        "minimum_range": 3,
+        "short_range": 6,
+        "medium_range": 12,
+        "long_range": 18,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Medium Laser",
+        "location": "Left Torso",
+        "quantity": 1,
+        "heat": 3,
+        "damage": 5,
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Small Laser",
+        "location": "Left Torso",
+        "quantity": 1,
+        "heat": 1,
+        "damage": 3,
+        "minimum_range": null,
+        "short_range": 1,
+        "medium_range": 2,
+        "long_range": 3,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Machine Gun",
+        "location": "Left Torso",
+        "quantity": 1,
+        "heat": 0,
+        "damage": 2,
+        "minimum_range": null,
+        "short_range": 1,
+        "medium_range": 2,
+        "long_range": 3,
+        "verification_status": "verified"
+      },
+      {
+        "name": "SRM 6",
+        "location": "Right Torso",
+        "quantity": 1,
+        "heat": 4,
+        "damage": "2/Msl",
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Medium Laser",
+        "location": "Right Torso",
+        "quantity": 1,
+        "heat": 3,
+        "damage": 5,
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Small Laser",
+        "location": "Right Torso",
+        "quantity": 1,
+        "heat": 1,
+        "damage": 3,
+        "minimum_range": null,
+        "short_range": 1,
+        "medium_range": 2,
+        "long_range": 3,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Machine Gun",
+        "location": "Right Torso",
+        "quantity": 1,
+        "heat": 0,
+        "damage": 2,
+        "minimum_range": null,
+        "short_range": 1,
+        "medium_range": 2,
+        "long_range": 3,
+        "verification_status": "verified"
+      }
+    ],
+    "physical_attacks": [
+      {
+        "attack": "Punch",
+        "location": "LA",
+        "damage": 7
+      },
+      {
+        "attack": "Punch",
+        "location": "RA",
+        "damage": 7
+      },
+      {
+        "attack": "Kick",
+        "location": "—",
+        "damage": 14
+      },
+      {
+        "attack": "Charge",
+        "location": "—",
+        "damage": "14 × (TMM + 1)"
+      },
+      {
+        "attack": "Push",
+        "location": "—",
+        "damage": "—"
+      }
+    ],
+    "record_sheet_data_note": "Official PDF transcribed for weapons, armor, internal structure, movement, engine, heat and physical attacks. Critical-slot layout remains to be transcribed."
+  },
+  {
+    "unit_id": "battlemaster-blr-1g",
+    "record_sheet_status": "partial",
+    "source_title": "Official Catalyst Game Labs Classic BattleMech Record Sheet — battlemaster-blr-1g",
+    "source_reference": "https://masterunitlist.battletech.com/units/battlemaster-blr-1g/record-sheet.pdf",
+    "verification_notes": "PARTIAL OFFICIAL TRANSCRIPTION — values below are transcribed from the official Catalyst Game Labs / Master Unit List Classic record sheet. Critical-slot grids have not yet been transcribed into the app data, so this entry remains Partial and must not be treated as a complete record sheet.",
+    "tonnage": 85,
+    "tech_base": "Inner Sphere",
+    "battle_value": 1519,
+    "introduction_year": 2633,
+    "movement": {
+      "walking": 4,
+      "running": 6,
+      "jumping": 0
+    },
+    "engine_type": "340 Fusion",
+    "engine": {
+      "type": "Fusion",
+      "rating": 340
+    },
+    "maximum_heat": 32,
+    "heat_dissipation": 18,
+    "single_heat_sinks": 18,
+    "armor_type": "Standard",
+    "internal_structure_type": "Standard",
+    "heat": {
+      "maximum_heat": 32,
+      "dissipation": 18,
+      "single_heat_sinks": 18,
+      "heat_sink_capacity": 18
+    },
+    "locations": [
+      {
+        "location_code": "HD",
+        "location_name": "Head",
+        "armor_max": 9,
+        "internal_max": 3
+      },
+      {
+        "location_code": "LT",
+        "location_name": "Left Torso",
+        "armor_max": 28,
+        "internal_max": 18
+      },
+      {
+        "location_code": "RT",
+        "location_name": "Right Torso",
+        "armor_max": 28,
+        "internal_max": 18
+      },
+      {
+        "location_code": "LA",
+        "location_name": "Left Arm",
+        "armor_max": 24,
+        "internal_max": 14
+      },
+      {
+        "location_code": "RA",
+        "location_name": "Right Arm",
+        "armor_max": 24,
+        "internal_max": 14
+      },
+      {
+        "location_code": "CT",
+        "location_name": "Center Torso",
+        "armor_max": 40,
+        "internal_max": 27
+      },
+      {
+        "location_code": "LL",
+        "location_name": "Left Leg",
+        "armor_max": 26,
+        "internal_max": 18
+      },
+      {
+        "location_code": "RL",
+        "location_name": "Right Leg",
+        "armor_max": 26,
+        "internal_max": 18
+      },
+      {
+        "location_code": "CTR",
+        "location_name": "Center Torso Rear",
+        "armor_max": 11,
+        "internal_max": null
+      },
+      {
+        "location_code": "LTR",
+        "location_name": "Left Torso Rear",
+        "armor_max": 8,
+        "internal_max": null
+      },
+      {
+        "location_code": "RTR",
+        "location_name": "Right Torso Rear",
+        "armor_max": 8,
+        "internal_max": null
+      }
+    ],
+    "weapons": [
+      {
+        "name": "Machine Gun",
+        "location": "Left Arm",
+        "quantity": 2,
+        "heat": 0,
+        "damage": 2,
+        "minimum_range": null,
+        "short_range": 1,
+        "medium_range": 2,
+        "long_range": 3,
+        "verification_status": "verified"
+      },
+      {
+        "name": "PPC",
+        "location": "Right Arm",
+        "quantity": 1,
+        "heat": 10,
+        "damage": 10,
+        "minimum_range": 3,
+        "short_range": 6,
+        "medium_range": 12,
+        "long_range": 18,
+        "verification_status": "verified"
+      },
+      {
+        "name": "SRM 6",
+        "location": "Left Torso",
+        "quantity": 1,
+        "heat": 4,
+        "damage": "2/Msl",
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Medium Laser",
+        "location": "Left Torso",
+        "quantity": 2,
+        "heat": 3,
+        "damage": 5,
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Medium Laser (Rear)",
+        "location": "Left Torso",
+        "quantity": 1,
+        "heat": 3,
+        "damage": 5,
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Medium Laser",
+        "location": "Right Torso",
+        "quantity": 2,
+        "heat": 3,
+        "damage": 5,
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Medium Laser (Rear)",
+        "location": "Right Torso",
+        "quantity": 1,
+        "heat": 3,
+        "damage": 5,
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      }
+    ],
+    "physical_attacks": [
+      {
+        "attack": "Punch",
+        "location": "LA",
+        "damage": 9
+      },
+      {
+        "attack": "Punch",
+        "location": "RA",
+        "damage": 9
+      },
+      {
+        "attack": "Kick",
+        "location": "—",
+        "damage": 17
+      },
+      {
+        "attack": "Club",
+        "location": "—",
+        "damage": 17
+      },
+      {
+        "attack": "Charge",
+        "location": "—",
+        "damage": "17 × (TMM + 1)"
+      },
+      {
+        "attack": "Push",
+        "location": "—",
+        "damage": "—"
+      }
+    ],
+    "record_sheet_data_note": "Official PDF transcribed for weapons, armor, internal structure, movement, engine, heat and physical attacks. Critical-slot layout remains to be transcribed."
+  },
+  {
+    "unit_id": "awesome-aws-8q",
+    "record_sheet_status": "partial",
+    "source_title": "Official Catalyst Game Labs Classic BattleMech Record Sheet — awesome-aws-8q",
+    "source_reference": "https://masterunitlist.battletech.com/units/awesome-aws-8q/record-sheet.pdf",
+    "verification_notes": "PARTIAL OFFICIAL TRANSCRIPTION — values below are transcribed from the official Catalyst Game Labs / Master Unit List Classic record sheet. Critical-slot grids have not yet been transcribed into the app data, so this entry remains Partial and must not be treated as a complete record sheet.",
+    "tonnage": 80,
+    "tech_base": "Inner Sphere",
+    "battle_value": 1605,
+    "introduction_year": 2665,
+    "movement": {
+      "walking": 3,
+      "running": 5,
+      "jumping": 0
+    },
+    "engine_type": "240 Fusion",
+    "engine": {
+      "type": "Fusion",
+      "rating": 240
+    },
+    "maximum_heat": 31,
+    "heat_dissipation": 28,
+    "single_heat_sinks": 28,
+    "armor_type": "Standard",
+    "internal_structure_type": "Standard",
+    "heat": {
+      "maximum_heat": 31,
+      "dissipation": 28,
+      "single_heat_sinks": 28,
+      "heat_sink_capacity": 28
+    },
+    "locations": [
+      {
+        "location_code": "HD",
+        "location_name": "Head",
+        "armor_max": 9,
+        "internal_max": 3
+      },
+      {
+        "location_code": "LT",
+        "location_name": "Left Torso",
+        "armor_max": 24,
+        "internal_max": 17
+      },
+      {
+        "location_code": "RT",
+        "location_name": "Right Torso",
+        "armor_max": 24,
+        "internal_max": 17
+      },
+      {
+        "location_code": "LA",
+        "location_name": "Left Arm",
+        "armor_max": 24,
+        "internal_max": 13
+      },
+      {
+        "location_code": "RA",
+        "location_name": "Right Arm",
+        "armor_max": 24,
+        "internal_max": 13
+      },
+      {
+        "location_code": "CT",
+        "location_name": "Center Torso",
+        "armor_max": 30,
+        "internal_max": 25
+      },
+      {
+        "location_code": "LL",
+        "location_name": "Left Leg",
+        "armor_max": 33,
+        "internal_max": 17
+      },
+      {
+        "location_code": "RL",
+        "location_name": "Right Leg",
+        "armor_max": 33,
+        "internal_max": 17
+      },
+      {
+        "location_code": "CTR",
+        "location_name": "Center Torso Rear",
+        "armor_max": 19,
+        "internal_max": null
+      },
+      {
+        "location_code": "LTR",
+        "location_name": "Left Torso Rear",
+        "armor_max": 10,
+        "internal_max": null
+      },
+      {
+        "location_code": "RTR",
+        "location_name": "Right Torso Rear",
+        "armor_max": 10,
+        "internal_max": null
+      }
+    ],
+    "weapons": [
+      {
+        "name": "PPC",
+        "location": "Right Arm",
+        "quantity": 1,
+        "heat": 10,
+        "damage": 10,
+        "minimum_range": 3,
+        "short_range": 6,
+        "medium_range": 12,
+        "long_range": 18,
+        "verification_status": "verified"
+      },
+      {
+        "name": "PPC",
+        "location": "Left Torso",
+        "quantity": 1,
+        "heat": 10,
+        "damage": 10,
+        "minimum_range": 3,
+        "short_range": 6,
+        "medium_range": 12,
+        "long_range": 18,
+        "verification_status": "verified"
+      },
+      {
+        "name": "PPC",
+        "location": "Right Torso",
+        "quantity": 1,
+        "heat": 10,
+        "damage": 10,
+        "minimum_range": 3,
+        "short_range": 6,
+        "medium_range": 12,
+        "long_range": 18,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Small Laser",
+        "location": "Head",
+        "quantity": 1,
+        "heat": 1,
+        "damage": 3,
+        "minimum_range": null,
+        "short_range": 1,
+        "medium_range": 2,
+        "long_range": 3,
+        "verification_status": "verified"
+      }
+    ],
+    "physical_attacks": [
+      {
+        "attack": "Punch",
+        "location": "LA",
+        "damage": 8
+      },
+      {
+        "attack": "Punch",
+        "location": "RA",
+        "damage": 8
+      },
+      {
+        "attack": "Kick",
+        "location": "—",
+        "damage": 16
+      },
+      {
+        "attack": "Charge",
+        "location": "—",
+        "damage": "16 × (TMM + 1)"
+      },
+      {
+        "attack": "Push",
+        "location": "—",
+        "damage": "—"
+      }
+    ],
+    "record_sheet_data_note": "Official PDF transcribed for weapons, armor, internal structure, movement, engine, heat and physical attacks. Critical-slot layout remains to be transcribed."
+  },
+  {
+    "unit_id": "dragon-drg-1n",
+    "record_sheet_status": "partial",
+    "source_title": "Official Catalyst Game Labs Classic BattleMech Record Sheet — dragon-drg-1n",
+    "source_reference": "https://masterunitlist.battletech.com/units/dragon-drg-1n/record-sheet.pdf",
+    "verification_notes": "PARTIAL OFFICIAL TRANSCRIPTION — values below are transcribed from the official Catalyst Game Labs / Master Unit List Classic record sheet. Critical-slot grids have not yet been transcribed into the app data, so this entry remains Partial and must not be treated as a complete record sheet.",
+    "tonnage": 60,
+    "tech_base": "Inner Sphere",
+    "battle_value": 1125,
+    "introduction_year": 2754,
+    "movement": {
+      "walking": 5,
+      "running": 8,
+      "jumping": 0
+    },
+    "engine_type": "300 Fusion",
+    "engine": {
+      "type": "Fusion",
+      "rating": 300
+    },
+    "maximum_heat": 11,
+    "heat_dissipation": 10,
+    "single_heat_sinks": 10,
+    "armor_type": "Standard",
+    "internal_structure_type": "Standard",
+    "heat": {
+      "maximum_heat": 11,
+      "dissipation": 10,
+      "single_heat_sinks": 10,
+      "heat_sink_capacity": 10
+    },
+    "locations": [
+      {
+        "location_code": "HD",
+        "location_name": "Head",
+        "armor_max": 9,
+        "internal_max": 3
+      },
+      {
+        "location_code": "LT",
+        "location_name": "Left Torso",
+        "armor_max": 16,
+        "internal_max": 14
+      },
+      {
+        "location_code": "RT",
+        "location_name": "Right Torso",
+        "armor_max": 16,
+        "internal_max": 14
+      },
+      {
+        "location_code": "LA",
+        "location_name": "Left Arm",
+        "armor_max": 14,
+        "internal_max": 10
+      },
+      {
+        "location_code": "RA",
+        "location_name": "Right Arm",
+        "armor_max": 14,
+        "internal_max": 10
+      },
+      {
+        "location_code": "CT",
+        "location_name": "Center Torso",
+        "armor_max": 27,
+        "internal_max": 20
+      },
+      {
+        "location_code": "LL",
+        "location_name": "Left Leg",
+        "armor_max": 18,
+        "internal_max": 14
+      },
+      {
+        "location_code": "RL",
+        "location_name": "Right Leg",
+        "armor_max": 18,
+        "internal_max": 14
+      },
+      {
+        "location_code": "CTR",
+        "location_name": "Center Torso Rear",
+        "armor_max": 12,
+        "internal_max": null
+      },
+      {
+        "location_code": "LTR",
+        "location_name": "Left Torso Rear",
+        "armor_max": 8,
+        "internal_max": null
+      },
+      {
+        "location_code": "RTR",
+        "location_name": "Right Torso Rear",
+        "armor_max": 8,
+        "internal_max": null
+      }
+    ],
+    "weapons": [
+      {
+        "name": "Medium Laser",
+        "location": "Left Arm",
+        "quantity": 1,
+        "heat": 3,
+        "damage": 5,
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      },
+      {
+        "name": "AC/5",
+        "location": "Right Arm",
+        "quantity": 1,
+        "heat": 1,
+        "damage": 5,
+        "minimum_range": 3,
+        "short_range": 6,
+        "medium_range": 12,
+        "long_range": 18,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Medium Laser (Rear)",
+        "location": "Left Torso",
+        "quantity": 1,
+        "heat": 3,
+        "damage": 5,
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      },
+      {
+        "name": "LRM 10",
+        "location": "Center Torso",
+        "quantity": 1,
+        "heat": 4,
+        "damage": "1/Msl",
+        "minimum_range": 6,
+        "short_range": 7,
+        "medium_range": 14,
+        "long_range": 21,
+        "verification_status": "verified"
+      }
+    ],
+    "physical_attacks": [
+      {
+        "attack": "Punch",
+        "location": "LA",
+        "damage": 6
+      },
+      {
+        "attack": "Punch",
+        "location": "RA",
+        "damage": 6
+      },
+      {
+        "attack": "Kick",
+        "location": "—",
+        "damage": 12
+      },
+      {
+        "attack": "Charge",
+        "location": "—",
+        "damage": "12 × (TMM + 1)"
+      },
+      {
+        "attack": "Push",
+        "location": "—",
+        "damage": "—"
+      }
+    ],
+    "record_sheet_data_note": "Official PDF transcribed for weapons, armor, internal structure, movement, engine, heat and physical attacks. Critical-slot layout remains to be transcribed."
   }
 ]
