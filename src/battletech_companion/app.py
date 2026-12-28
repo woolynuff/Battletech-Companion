@@ -214,7 +214,7 @@ class MechSlot(QWidget):
             armor_positions = {
                 "HD": (0, 2), "LT": (1, 1), "RT": (1, 3), "CT": (2, 2),
                 "LA": (2, 0), "RA": (2, 4), "LL": (3, 1), "RL": (3, 3),
-                "RTL": (4, 1), "RTC": (4, 2), "RTR": (4, 3),
+                "LTR": (4, 1), "RTR": (4, 3),
             }
             internal_group = QGroupBox("Internal Structure Diagram")
             internal_grid = QGridLayout(internal_group)
