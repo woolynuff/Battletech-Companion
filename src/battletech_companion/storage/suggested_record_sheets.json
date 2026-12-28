@@ -179,6 +179,42 @@
             "equipment": "Roll Again",
             "verification_status": "verified",
             "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
+          },
+          {
+            "slot_number": 7,
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
+          },
+          {
+            "slot_number": 8,
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
+          },
+          {
+            "slot_number": 9,
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
+          },
+          {
+            "slot_number": 10,
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
+          },
+          {
+            "slot_number": 11,
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
+          },
+          {
+            "slot_number": 12,
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           }
         ]
       },
@@ -220,6 +256,42 @@
           },
           {
             "slot_number": 6,
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
+          },
+          {
+            "slot_number": 7,
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
+          },
+          {
+            "slot_number": 8,
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
+          },
+          {
+            "slot_number": 9,
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
+          },
+          {
+            "slot_number": 10,
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
+          },
+          {
+            "slot_number": 11,
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
+          },
+          {
+            "slot_number": 12,
             "equipment": "Roll Again",
             "verification_status": "verified",
             "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
@@ -479,7 +551,117 @@
     "battle_value": 553,
     "maximum_heat": 8,
     "heat_dissipation": 10,
-    "single_heat_sinks": 10
+    "single_heat_sinks": 10,
+    "armor_type": "Standard",
+    "internal_structure_type": "Standard",
+    "engine": {
+      "type": "Fusion",
+      "rating": 160
+    },
+    "heat": {
+      "maximum_heat": 8,
+      "dissipation": 10,
+      "single_heat_sinks": 10,
+      "heat_sink_capacity": 10,
+      "heat_scale": [
+        {
+          "level": 5,
+          "effect": "-1 Movement Points"
+        },
+        {
+          "level": 8,
+          "effect": "+1 Modifier to Fire"
+        },
+        {
+          "level": 10,
+          "effect": "-2 Movement Points"
+        },
+        {
+          "level": 13,
+          "effect": "+2 Modifier to Fire"
+        },
+        {
+          "level": 14,
+          "effect": "Shutdown; avoid on 4+"
+        },
+        {
+          "level": 15,
+          "effect": "-3 Movement Points"
+        },
+        {
+          "level": 17,
+          "effect": "+3 Modifier to Fire"
+        },
+        {
+          "level": 18,
+          "effect": "Shutdown; avoid on 6+"
+        },
+        {
+          "level": 19,
+          "effect": "Ammo Explosion; avoid on 4+"
+        },
+        {
+          "level": 20,
+          "effect": "-4 Movement Points"
+        },
+        {
+          "level": 22,
+          "effect": "Shutdown; avoid on 8+"
+        },
+        {
+          "level": 23,
+          "effect": "Ammo Explosion; avoid on 6+"
+        },
+        {
+          "level": 24,
+          "effect": "+4 Modifier to Fire"
+        },
+        {
+          "level": 25,
+          "effect": "-5 Movement Points"
+        },
+        {
+          "level": 26,
+          "effect": "Shutdown; avoid on 10+"
+        },
+        {
+          "level": 28,
+          "effect": "Ammo Explosion; avoid on 8+"
+        },
+        {
+          "level": 30,
+          "effect": "Shutdown"
+        }
+      ]
+    },
+    "physical_attacks": [
+      {
+        "attack": "Punch",
+        "location": "LA",
+        "damage": 1
+      },
+      {
+        "attack": "Punch",
+        "location": "RA",
+        "damage": 1
+      },
+      {
+        "attack": "Kick",
+        "location": "—",
+        "damage": 4
+      },
+      {
+        "attack": "Charge",
+        "location": "—",
+        "damage": "4 × (TMM + 1)"
+      },
+      {
+        "attack": "Push",
+        "location": "—",
+        "damage": "—"
+      }
+    ],
+    "record_sheet_data_note": "No ammunition bins are listed on this record sheet. Warrior data fields are blank on the sheet and are pilot-specific, not mech specifications."
   },
   {
     "unit_id": "jagermech-jm6-s",
