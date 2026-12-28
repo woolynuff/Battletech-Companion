@@ -49,3 +49,27 @@ def test_lance_slot_bounds_and_snapshot_validation():
     battle["mechs"][0] = {"unit_id": "x"}
     with pytest.raises(ValueError):
         validate_battle(battle)
+
+
+
+def test_bundled_starter_catalogue_seeds_empty_database_only(tmp_path):
+    from pathlib import Path
+
+    root = Path(__file__).parents[1]
+    catalogue = Catalogue(
+        tmp_path / "starter.sqlite3",
+        root / "src" / "battletech_companion" / "storage" / "schema.sql",
+    )
+    seed = root / "src" / "battletech_companion" / "storage" / "starter_catalogue.json"
+
+    imported = catalogue.seed_if_empty(seed)
+    assert imported >= 30
+    assert catalogue.search_units("Atlas")
+    assert catalogue.search_units("Rifleman")
+    assert catalogue.search_units("Thunderbolt")
+    assert catalogue.search_units("Atlas")[0]["battle_value"] is None
+    assert catalogue.search_units("Atlas")[0]["record_sheet_status"] == "unavailable"
+
+    # Seeding is idempotent and never overwrites an existing local catalogue.
+    assert catalogue.seed_if_empty(seed) == 0
+    assert len(catalogue.search_units()) == imported
