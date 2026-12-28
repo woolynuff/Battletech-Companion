@@ -4,12 +4,12 @@
     "record_sheet_status": "suggested",
     "source_title": "Suggested Classic BattleTech record sheet — MegaMek / Mordel cross-reference",
     "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm",
-    "verification_notes": "SUGGESTED ONLY — not transcribed from an official Catalyst record sheet. Weapon placement and critical-slot distribution agree across MegaMek and Mordel. Per-location armor allocation is omitted because the independent Mordel reference does not confirm the location values; internal structure is derived from the standard IS table for tonnage. Internal structure maxima are derived from the standard Inner Sphere BattleMech internal-structure table for 20 tons. Check all values against an official Classic record sheet before treating them as verified. No Alpha Strike values are used.",
+    "verification_notes": "SUGGESTED ONLY — not transcribed from an official Catalyst record sheet. Weapon placement and critical-slot distribution agree across MegaMek and Mordel. Per-location armor allocation is omitted because the independent Mordel reference does not confirm the location values; internal structure is derived from the standard IS table for tonnage. Internal structure maxima are derived from the standard Inner Sphere BattleMech internal-structure table for 20 tons. Check all values against an official Classic record sheet before treating them as verified. No Alpha Strike values are used. Armor maxima were transcribed from the user-provided LCT-1E armor/internal diagram image; retain Suggested status until checked against an official Catalyst Classic record sheet.",
     "locations": [
       {
         "location_code": "LA",
         "location_name": "Left Arm",
-        "armor_max": null,
+        "armor_max": 4,
         "internal_max": 3,
         "critical_slots": [
           {
@@ -89,7 +89,7 @@
       {
         "location_code": "RA",
         "location_name": "Right Arm",
-        "armor_max": null,
+        "armor_max": 4,
         "internal_max": 3,
         "critical_slots": [
           {
@@ -169,7 +169,7 @@
       {
         "location_code": "LT",
         "location_name": "Left Torso",
-        "armor_max": null,
+        "armor_max": 8,
         "internal_max": 5,
         "critical_slots": [
           {
@@ -249,7 +249,7 @@
       {
         "location_code": "RT",
         "location_name": "Right Torso",
-        "armor_max": null,
+        "armor_max": 8,
         "internal_max": 5,
         "critical_slots": [
           {
@@ -329,7 +329,7 @@
       {
         "location_code": "CT",
         "location_name": "Center Torso",
-        "armor_max": null,
+        "armor_max": 10,
         "internal_max": 6,
         "critical_slots": [
           {
@@ -409,7 +409,7 @@
       {
         "location_code": "HD",
         "location_name": "Head",
-        "armor_max": null,
+        "armor_max": 8,
         "internal_max": 3,
         "critical_slots": [
           {
@@ -489,7 +489,7 @@
       {
         "location_code": "LL",
         "location_name": "Left Leg",
-        "armor_max": null,
+        "armor_max": 8,
         "internal_max": 4,
         "critical_slots": [
           {
@@ -569,7 +569,7 @@
       {
         "location_code": "RL",
         "location_name": "Right Leg",
-        "armor_max": null,
+        "armor_max": 8,
         "internal_max": 4,
         "critical_slots": [
           {
@@ -649,21 +649,21 @@
       {
         "location_code": "RTC",
         "location_name": "Center Torso (Rear)",
-        "armor_max": null,
+        "armor_max": 2,
         "internal_max": null,
         "critical_slots": []
       },
       {
         "location_code": "RTL",
         "location_name": "Left Torso (Rear)",
-        "armor_max": null,
+        "armor_max": 2,
         "internal_max": null,
         "critical_slots": []
       },
       {
         "location_code": "RTR",
         "location_name": "Right Torso (Rear)",
-        "armor_max": null,
+        "armor_max": 2,
         "internal_max": null,
         "critical_slots": []
       }
