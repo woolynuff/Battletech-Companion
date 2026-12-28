@@ -736,7 +736,91 @@ class MechSlot(QWidget):
                 history_layout.addWidget(QLabel(f"{event.get('at', '')} — {label}"))
         else:
             history_layout.addWidget(QLabel("No damage or critical changes recorded."))
-        class PdfRecordSheetImportDialog(QDialog):
+        
+class RecordSheetPreviewDialog(QDialog):
+    """Readable, record-sheet-style review of values before import."""
+
+    def __init__(self, unit: dict, payload: dict, parent=None) -> None:
+        super().__init__(parent)
+        self.setWindowTitle("Review Record Sheet")
+        self.resize(900, 680)
+        root = QVBoxLayout(self)
+        title = QLabel(f"{unit['chassis']} {unit['variant']} — Record Sheet Review")
+        title.setStyleSheet("font-size: 20px; font-weight: bold;")
+        root.addWidget(title)
+        root.addWidget(QLabel("Compare these values with the original PDF. Missing values are not guessed."))
+        tabs = QTabWidget()
+        root.addWidget(tabs, 1)
+
+        location_page = QWidget()
+        location_layout = QVBoxLayout(location_page)
+        location_table = QTableWidget(len(payload["locations"]), 4)
+        location_table.setHorizontalHeaderLabels(["Location", "Armor", "Internal Structure", "Critical Slots"])
+        location_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+        location_table.setAlternatingRowColors(True)
+        location_table.horizontalHeader().setStretchLastSection(True)
+        for row, location in enumerate(payload["locations"]):
+            values = [
+                f"{location['location_name']} ({location['location_code']})",
+                "MISSING" if location["armor_max"] is None else str(location["armor_max"]),
+                "MISSING" if location["internal_max"] is None else str(location["internal_max"]),
+                str(len(location["critical_slots"])),
+            ]
+            for col, value in enumerate(values):
+                location_table.setItem(row, col, QTableWidgetItem(value))
+        location_layout.addWidget(location_table)
+        tabs.addTab(location_page, "Armor & Structure")
+
+        weapon_page = QWidget()
+        weapon_layout = QVBoxLayout(weapon_page)
+        weapon_table = QTableWidget(len(payload["weapons"]), 6)
+        weapon_table.setHorizontalHeaderLabels(["Weapon / Equipment", "Location", "Qty", "Damage", "Heat", "Ranges"])
+        weapon_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+        weapon_table.setAlternatingRowColors(True)
+        weapon_table.horizontalHeader().setStretchLastSection(True)
+        for row, weapon in enumerate(payload["weapons"]):
+            ranges = "/".join("—" if weapon.get(key) is None else str(weapon[key])
+                             for key in ("short_range", "medium_range", "long_range"))
+            values = [weapon["name"], weapon["location"], str(weapon.get("quantity", 1)),
+                      str(weapon.get("damage") or "—"),
+                      str(weapon.get("heat") if weapon.get("heat") is not None else "—"), ranges]
+            for col, value in enumerate(values):
+                weapon_table.setItem(row, col, QTableWidgetItem(value))
+        weapon_layout.addWidget(weapon_table)
+        tabs.addTab(weapon_page, "Weapons & Equipment")
+
+        critical_rows = [
+            (location["location_code"], slot["slot_number"], slot.get("equipment") or "Roll Again")
+            for location in payload["locations"] for slot in location["critical_slots"]
+        ]
+        critical_page = QWidget()
+        critical_layout = QVBoxLayout(critical_page)
+        critical_table = QTableWidget(len(critical_rows), 3)
+        critical_table.setHorizontalHeaderLabels(["Location", "Slot", "Equipment / Result"])
+        critical_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+        critical_table.setAlternatingRowColors(True)
+        critical_table.horizontalHeader().setStretchLastSection(True)
+        for row, values in enumerate(critical_rows):
+            for col, value in enumerate(values):
+                critical_table.setItem(row, col, QTableWidgetItem(str(value)))
+        critical_layout.addWidget(critical_table)
+        tabs.addTab(critical_page, "Critical Slots")
+
+        missing = sum(loc["armor_max"] is None or loc["internal_max"] is None
+                      for loc in payload["locations"])
+        footer = QLabel(
+            f"{len(payload['locations'])} locations • {len(payload['weapons'])} weapons/equipment • "
+            f"{len(critical_rows)} critical slots • {missing} locations with missing values\n"
+            f"Source: {payload['source_title']} — {payload['source_reference']}"
+        )
+        footer.setWordWrap(True)
+        root.addWidget(footer)
+        close = QPushButton("Back to Import")
+        close.clicked.connect(self.accept)
+        root.addWidget(close)
+
+
+class PdfRecordSheetImportDialog(QDialog):
     """Guided, table-based record-sheet transcription and verification."""
 
     def __init__(self, catalogue: Catalogue, pdf_path: str | Path, parent=None) -> None:
@@ -746,7 +830,7 @@ class MechSlot(QWidget):
         self.page_count = 0
         self.extracted_text = ""
         self.base_payload: dict = {}
-        self.setWindowTitle("Record Sheet Import")
+        self.setWindowTitle("Guided Record Sheet Import")
         self.resize(1120, 820)
         self.setMinimumSize(900, 680)
 
@@ -1160,15 +1244,14 @@ class MechSlot(QWidget):
             critical_count = sum(len(item["critical_slots"]) for item in payload["locations"])
             missing_armor = sum(item["armor_max"] is None for item in payload["locations"])
             missing_internal = sum(item["internal_max"] is None for item in payload["locations"])
+            RecordSheetPreviewDialog(unit, payload, self).exec()
             self.review.setText(
-                f"READY FOR YOUR FINAL CHECK — {unit['chassis']} {unit['variant']}\n"
-                f"{len(payload['locations'])} locations • {len(payload['weapons'])} weapons / "
-                f"equipment entries • {critical_count} critical slots\n"
-                f"Missing armor values: {missing_armor} • Missing internal values: "
-                f"{missing_internal}\n"
-                f"Source: {payload['source_title']} — {payload['source_reference']}\n"
-                "No catalogue changes have been made. Compare every value with the PDF, "
-                "then check the confirmation box."
+                f"REVIEWED — {unit['chassis']} {unit['variant']}\\n"
+                f"{len(payload['locations'])} locations • {len(payload['weapons'])} weapons/equipment • "
+                f"{critical_count} critical slots\\n"
+                f"Missing armor values: {missing_armor} • Missing internal values: {missing_internal}\\n"
+                "Compare the preview with the original PDF, then confirm below. "
+                "No catalogue changes have been made yet."
             )
             self._reviewed_payload = payload
         except (ValueError, TypeError, KeyError) as exc:
