@@ -22,4 +22,4 @@ Each entry includes mech specifications, movement, engine, heat, armor, internal
 
 ## Validation still required
 
-The data has been structurally checked for complete slot counts and explicit Roll Again entries. Run the full project test suite and inspect representative sheets in the application before treating the new catalogue as release-validated.
+The data has been structurally checked for complete slot counts and explicit Roll Again entries. CI run 200 passed on both Windows and Ubuntu: 62 tests passed on each platform and Ruff checks passed. A manual visual spot-check in the desktop application remains before calling the catalogue release-validated.
