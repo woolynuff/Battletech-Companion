@@ -97,7 +97,8 @@ class UnitPicker(QDialog):
             f"BV: {unit.get('battle_value') or 'Unknown'}\n"
             f"Record sheet: {unit['record_sheet_status']} | "
             f"Locations: {len(unit['locations'])} | Weapons: {len(unit['weapons'])}\n"
-            f"Source: {unit.get('source_title') or 'Not recorded'}"
+            f"Record-sheet source: {unit.get('source_title') or 'Not recorded'}\n"
+            f"Metadata source: {unit.get('metadata_source_title') or 'Not recorded'}"
         )
 
     def choose(self) -> None:
