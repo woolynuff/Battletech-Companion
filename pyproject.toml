@@ -26,3 +26,6 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+
+[tool.setuptools.package-data]
+"battletech_companion.storage" = ["schema.sql", "starter_catalogue.json"]
