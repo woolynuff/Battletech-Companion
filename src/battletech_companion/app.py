@@ -509,7 +509,7 @@ class MechSlot(QWidget):
             # query strings. Match the URL itself rather than assuming a
             # particular HTML attribute/quote format.
             match = re.search(
-                rb"""((?:https?:)?//[^"'\\s<>]*point-backs/unit-art/[^"'\\s<>]+|/point-backs/unit-art/[^"'\\s<>]+)""",
+                rb"""((?:https?:)?//[^"'\s<>]*point-backs/unit-art/[^"'\s<>]+|/point-backs/unit-art/[^"'\s<>]+)""",
                 data,
                 re.IGNORECASE,
             )
