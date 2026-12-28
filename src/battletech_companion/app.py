@@ -722,6 +722,32 @@ def run() -> int:
     app = QApplication(sys.argv)
     app.setApplicationName("BattleTech Companion")
     window = MainWindow()
+
+    # Choose the session to work on before showing the main lance interface.
+    startup = QMessageBox(window)
+    startup.setWindowTitle("BattleTech Companion")
+    startup.setText("What would you like to do?")
+    startup.setInformativeText("Start a new battle or open a saved battle.")
+    new_button = startup.addButton(
+        "New Battle", QMessageBox.ButtonRole.AcceptRole
+    )
+    open_button = startup.addButton(
+        "Open Battle", QMessageBox.ButtonRole.ActionRole
+    )
+    exit_button = startup.addButton(
+        "Exit", QMessageBox.ButtonRole.RejectRole
+    )
+    startup.setDefaultButton(new_button)
+    startup.exec()
+    selected = startup.clickedButton()
+
+    if selected is new_button:
+        window.create_new_battle()
+    elif selected is open_button:
+        window.open_active_battle()
+    elif selected is exit_button or selected is None:
+        return 0
+
     window.show()
     return app.exec()
 
