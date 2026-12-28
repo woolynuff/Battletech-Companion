@@ -10746,5 +10746,176 @@
       }
     ],
     "record_sheet_data_note": "Official PDF transcribed for weapons, armor, internal structure, movement, engine, heat and physical attacks. Critical-slot layout remains to be transcribed."
+  },
+  {
+    "unit_id": "jenner-jnr-7d",
+    "record_sheet_status": "partial",
+    "source_title": "Official Catalyst Game Labs Classic BattleMech Record Sheet — Jenner JR7-D",
+    "source_reference": "https://masterunitlist.battletech.com/units/jenner-jr7-d/record-sheet.pdf",
+    "verification_notes": "PARTIAL OFFICIAL TRANSCRIPTION — values below are transcribed from the official Catalyst Game Labs / Master Unit List Classic record sheet. Critical-slot grids have not yet been transcribed into the app data, so this entry remains Partial and must not be treated as a complete record sheet.",
+    "tonnage": 35,
+    "tech_base": "Inner Sphere",
+    "battle_value": 875,
+    "introduction_year": 2785,
+    "movement": {
+      "walking": 7,
+      "running": 11,
+      "jumping": 5
+    },
+    "engine_type": "245 Fusion",
+    "engine": {
+      "type": "Fusion",
+      "rating": 245
+    },
+    "maximum_heat": 15,
+    "heat_dissipation": 10,
+    "single_heat_sinks": 10,
+    "armor_type": "Standard",
+    "internal_structure_type": "Standard",
+    "heat": {
+      "maximum_heat": 15,
+      "dissipation": 10,
+      "single_heat_sinks": 10,
+      "heat_sink_capacity": 10
+    },
+    "locations": [
+      {
+        "location_code": "HD",
+        "location_name": "Head",
+        "armor_max": 7,
+        "internal_max": 3
+      },
+      {
+        "location_code": "LA",
+        "location_name": "Left Arm",
+        "armor_max": 4,
+        "internal_max": 6
+      },
+      {
+        "location_code": "RA",
+        "location_name": "Right Arm",
+        "armor_max": 4,
+        "internal_max": 6
+      },
+      {
+        "location_code": "LT",
+        "location_name": "Left Torso",
+        "armor_max": 8,
+        "internal_max": 8
+      },
+      {
+        "location_code": "RT",
+        "location_name": "Right Torso",
+        "armor_max": 8,
+        "internal_max": 8
+      },
+      {
+        "location_code": "CT",
+        "location_name": "Center Torso",
+        "armor_max": 10,
+        "internal_max": 11
+      },
+      {
+        "location_code": "LL",
+        "location_name": "Left Leg",
+        "armor_max": 6,
+        "internal_max": 8
+      },
+      {
+        "location_code": "RL",
+        "location_name": "Right Leg",
+        "armor_max": 6,
+        "internal_max": 8
+      },
+      {
+        "location_code": "CTR",
+        "location_name": "Center Torso Rear",
+        "armor_max": 3,
+        "internal_max": null
+      },
+      {
+        "location_code": "LTR",
+        "location_name": "Left Torso Rear",
+        "armor_max": 4,
+        "internal_max": null
+      },
+      {
+        "location_code": "RTR",
+        "location_name": "Right Torso Rear",
+        "armor_max": 4,
+        "internal_max": null
+      }
+    ],
+    "weapons": [
+      {
+        "name": "Medium Laser",
+        "location": "Left Arm",
+        "quantity": 2,
+        "heat": 3,
+        "damage": 5,
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      },
+      {
+        "name": "Medium Laser",
+        "location": "Right Arm",
+        "quantity": 2,
+        "heat": 3,
+        "damage": 5,
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      },
+      {
+        "name": "SRM 4",
+        "location": "Center Torso",
+        "quantity": 1,
+        "heat": 3,
+        "damage": "2/Msl",
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified"
+      }
+    ],
+    "physical_attacks": [
+      {
+        "attack": "Punch",
+        "location": "LA",
+        "damage": 2
+      },
+      {
+        "attack": "Punch",
+        "location": "RA",
+        "damage": 2
+      },
+      {
+        "attack": "Kick",
+        "location": "—",
+        "damage": 7
+      },
+      {
+        "attack": "Death From Above",
+        "location": "—",
+        "damage": 11
+      },
+      {
+        "attack": "Charge",
+        "location": "—",
+        "damage": "7 × (TMM + 1)"
+      },
+      {
+        "attack": "Push",
+        "location": "—",
+        "damage": "—"
+      }
+    ],
+    "record_sheet_data_note": "Official PDF transcribed for weapons, armor, internal structure, movement, engine, heat and physical attacks. Critical-slot layout remains to be transcribed."
   }
 ]
