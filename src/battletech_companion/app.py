@@ -706,6 +706,28 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(self.tabs)
         self._refresh_status()
 
+    def show_startup_prompt(self) -> None:
+        """Offer the player the usual New Battle / Open Battle entry point."""
+        prompt = QMessageBox(self)
+        prompt.setWindowTitle("BattleTech Companion")
+        prompt.setText("What would you like to do?")
+        prompt.setInformativeText("Start a new battle or continue from a saved battle.")
+        start_button = prompt.addButton(
+            "Start New Battle", QMessageBox.ButtonRole.AcceptRole
+        )
+        open_button = prompt.addButton(
+            "Open Existing Battle", QMessageBox.ButtonRole.ActionRole
+        )
+        prompt.addButton("Not Now", QMessageBox.ButtonRole.RejectRole)
+        prompt.setDefaultButton(start_button)
+        prompt.exec()
+
+        clicked = prompt.clickedButton()
+        if clicked is start_button:
+            self.create_new_battle()
+        elif clicked is open_button:
+            self.open_active_battle()
+
     def _default_ruleset(self) -> str:
         selected = self.settings.value("battle/default_ruleset", DEFAULT_RULESET_ID)
         return selected if selected in RULESET_PROFILES else DEFAULT_RULESET_ID
@@ -977,6 +999,7 @@ def run() -> int:
         app.setApplicationName("BattleTech Companion")
         window = MainWindow()
         window.show()
+        window.show_startup_prompt()
     except Exception:
         logger.exception("Application failed during startup")
         try:
