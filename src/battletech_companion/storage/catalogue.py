@@ -36,7 +36,7 @@ class Catalogue:
             return 0
         records = json.loads(Path(seed_path).read_text(encoding="utf-8"))
         if not isinstance(records, list):
-            raise ValueError("Bundled starter catalogue must be a JSON array.")
+            raise TypeError("Bundled starter catalogue must be a JSON array.")
         return self.import_units(records)
 
     def search_units(self, query: str = "") -> list[dict[str, Any]]:
