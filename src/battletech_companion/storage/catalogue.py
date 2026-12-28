@@ -205,8 +205,20 @@ class Catalogue:
         sheet = validate_record_sheet(payload)
         unit_id = sheet["unit_id"]
         with self.connect() as db:
-            if db.execute("SELECT 1 FROM units WHERE unit_id = ?", (unit_id,)).fetchone() is None:
+            existing = db.execute(
+                """SELECT COALESCE(q.status, u.record_sheet_status) AS status
+                   FROM units u LEFT JOIN record_sheet_quality q ON q.unit_id = u.unit_id
+                   WHERE u.unit_id = ?""",
+                (unit_id,),
+            ).fetchone()
+            if existing is None:
                 raise ValueError(f"Unknown catalogue unit_id: {unit_id}")
+            if sheet["record_sheet_status"] == "suggested" and existing["status"] in {
+                "verified", "partial"
+            }:
+                raise ValueError(
+                    "A suggested sheet cannot replace an existing verified or partial sheet."
+                )
             db.execute("DELETE FROM unit_weapons WHERE unit_id = ?", (unit_id,))
             db.execute("DELETE FROM unit_locations WHERE unit_id = ?", (unit_id,))
             for location in sheet["locations"]:
