@@ -9,7 +9,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-from PySide6.QtCore import QSettings, QStandardPaths, Qt
+from PySide6.QtCore import QSettings, QStandardPaths, Qt, QUrl
 from PySide6.QtGui import QAction, QActionGroup, QDesktopServices, QPixmap, QImage, QColor
 from pypdf.errors import PdfReadError
 
@@ -1563,7 +1563,7 @@ class MainWindow(QMainWindow):
             with zipfile.ZipFile(filename) as archive:
                 manifest = json.loads(archive.read("manifest.json").decode("utf-8"))
                 if not isinstance(manifest, dict):
-                    raise ValueError("The image pack manifest must contain a JSON object.")
+                    raise TypeError("The image pack manifest must contain a JSON object.")
                 entries = manifest.get("images")
                 if manifest.get("format_version") != 1 or not isinstance(entries, list):
                     raise ValueError("This is not a supported BattleTech Companion image pack.")
@@ -1571,7 +1571,7 @@ class MainWindow(QMainWindow):
                 image_dir.mkdir(parents=True, exist_ok=True)
                 for entry in entries:
                     if not isinstance(entry, dict):
-                        raise ValueError("The image pack manifest contains an invalid entry.")
+                        raise TypeError("The image pack manifest contains an invalid entry.")
                     unit_id = str(entry.get("unit_id", ""))
                     file_name = str(entry.get("file", ""))
                     suffix = Path(file_name).suffix.lower()
@@ -1738,7 +1738,7 @@ class MainWindow(QMainWindow):
         QApplication.processEvents()
         try:
             records, failures = fetch_official_bv_updates(units)
-        except Exception as exc:
+        except (OSError, ValueError, TypeError, RuntimeError) as exc:
             self.statusBar().showMessage("Official BV check failed.")
             QMessageBox.critical(self, "Official BV update failed", str(exc))
             return
