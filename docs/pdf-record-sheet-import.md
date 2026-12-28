@@ -1,23 +1,26 @@
 # PDF record-sheet import
 
-The Database menu provides **Import Record Sheet PDF…**. This workflow extracts selectable PDF text as a reference, creates an editable JSON template for an exact existing catalogue unit, and offers validation/preview before import.
+The Database menu provides **Import Record Sheet PDF…**. The importer is a guided, table-based transcription and review workflow for an exact variant already present in the local catalogue.
 
-## Workflow
+## Player workflow
 
-1. Select a Classic BattleTech record-sheet PDF.
-2. Select the exact existing catalogue chassis/variant.
-3. Review the extracted PDF text. If the PDF is scanned or text extraction returns nothing, transcribe the sheet manually into the JSON editor.
-4. Complete or correct the JSON. The template reuses any currently stored locations, critical slots, weapons, and technical details as a starting point.
-5. Select **Validate & Preview**. The importer checks JSON structure and the existing record-sheet validation rules, confirms the unit ID exists, and summarizes locations, weapons, and critical slots.
-6. Compare every value with the visible PDF and check the source-verification box.
-7. Select **Import Verified JSON** to write the reviewed record sheet to the existing catalogue entry.
+1. Choose the Classic BattleTech record-sheet PDF.
+2. Select the exact chassis and variant from the existing catalogue.
+3. Use **Open Original PDF** to view the source sheet while entering values.
+4. Review the **Armor & Structure**, **Weapons & Equipment**, and **Critical Slots** tabs. Existing catalogue values are only a starting point; check each one against the selected PDF. Add or remove rows as needed.
+5. Use **PDF Text Reference** for selectable text extracted from the PDF. It is a reading aid, not an automatically interpreted record sheet.
+6. Enter the source title/reference and choose **Partial** unless every field has been checked against the exact official sheet. Use **Verified** only after that comparison.
+7. Select **Review Record Sheet**. Correct any validation errors and review the counts and missing armor/internal values.
+8. Compare the tables with the PDF and check the confirmation box. Any later edit invalidates the review and requires reviewing again.
+9. Select **Confirm & Import**. The reviewed sheet replaces the record-sheet data for that existing catalogue variant only.
 
-## Important limitations and safeguards
+## Limitations and safeguards
 
-- PDF extraction uses pypdf and extracts selectable text only. It is not OCR and does not reliably interpret arbitrary record-sheet tables, diagrams, or critical-slot grids. Scanned PDFs need manual transcription or a future OCR workflow.
-- Extracted text is never automatically converted into authoritative game statistics. The JSON editor is the structured transcription step; users must compare it against the PDF before import.
-- The default template status is partial. Change it to verified only when the exact official record sheet has been checked. Suggested data remains subject to existing validation and cannot be treated as official.
-- The verification checkbox is an explicit user confirmation, not an automated source authenticity check.
-- The unit ID must already exist in the catalogue. This PDF importer cannot create a unit, add a variant, or expand the frozen 39-entry catalogue.
-- Import changes only the selected catalogue record sheet. It does not overwrite battle saves or current damage state. Reselect the unit in an active battle to snapshot the updated record sheet.
-- The original PDF is not modified. Keep it as the source document; the JSON remains a separate editable data artifact.
+- PDF extraction uses pypdf to read selectable text. It is not OCR and does not reliably interpret arbitrary record-sheet tables, diagrams, armor pips, or critical-slot grids. Scanned PDFs require manual transcription.
+- The importer never claims that extracted text has been recognized as authoritative game data. Users must compare the values against the visible original PDF.
+- The guided tables cover locations, armor/internal maximums, weapon/equipment entries, and critical slots. Existing technical specification details are retained from the template; this importer does not automatically derive missing technical specifications from the PDF.
+- Empty critical slots should be entered as **Roll Again**, matching the record-sheet display rule.
+- The confirmation checkbox records the user's review; it is not an automated authenticity check.
+- The unit must already exist in the frozen 39-entry catalogue. The importer cannot create a mech, add a variant, or expand the catalogue.
+- Only the selected catalogue record sheet is updated. Existing battle saves and current damage state are not overwritten. Reselect the unit in an active battle to refresh its saved sheet snapshot.
+- The original PDF is never modified.
