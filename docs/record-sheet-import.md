@@ -4,9 +4,10 @@ The Database menu includes **Import Record Sheet JSON…**. This imports one
 record sheet for a unit already present in the local catalogue. It does not add
 or expand the mech catalogue.
 
-Only import values transcribed from an official Classic BattleTech record
-sheet and checked against its cited source. The application does not currently
-verify the source document automatically. The status must be `verified` or
+Official and partial sheets should be transcribed from an official Classic BattleTech
+record sheet. Suggested sheets may be assembled from multiple independent secondary
+references when an official sheet cannot be obtained. The application does not
+automatically verify source documents; suggested data remains provisional. The status must be `verified` or
 `partial`, and both source fields are required. Catalogue metadata imports cannot
 mark a record sheet verified; only this sourced record-sheet import can do so.
 
@@ -64,6 +65,9 @@ Example structure (replace every example value with data from the actual sheet):
 - Weapon range and damage fields are optional, but if included they must match
   the source. They are not used by the GATOR engine in this development stage.
 - A partial sheet may contain only the fields that have been verified.
+- A suggested sheet must be visibly identified as provisional and must never be
+  treated as an official rules source. Record disagreements and single-source fields
+  in `verification_notes`; omit unsupported values rather than guessing.
 - Importing a sheet updates the local catalogue. It does not rewrite existing
   battle saves. Reselect the unit in an active battle to snapshot the new sheet.
 - Current armor, internal structure, and destroyed critical marks belong to the
