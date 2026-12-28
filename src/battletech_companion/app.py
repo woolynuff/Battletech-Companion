@@ -600,6 +600,180 @@ class MechSlot(QWidget):
         self.sheet_layout.addStretch(1)
 
 
+class PdfRecordSheetImportDialog(QDialog):
+    """Extract PDF text, edit a JSON record sheet, preview, and explicitly verify."""
+
+    def __init__(self, catalogue: Catalogue, pdf_path: str | Path, parent=None) -> None:
+        super().__init__(parent)
+        self.catalogue = catalogue
+        self.pdf_path = Path(pdf_path)
+        self.page_count = 0
+        self.setWindowTitle("PDF Record-Sheet Import — Preview & Verify")
+        self.resize(1100, 760)
+        layout = QVBoxLayout(self)
+
+        identity_row = QHBoxLayout()
+        identity_row.addWidget(QLabel("Existing catalogue variant:"))
+        self.unit_picker = QComboBox()
+        for unit in self.catalogue.search_units():
+            self.unit_picker.addItem(
+                f"{unit['chassis']} {unit['variant']} ({unit['unit_id']})",
+                unit["unit_id"],
+            )
+        identity_row.addWidget(self.unit_picker, 1)
+        layout.addLayout(identity_row)
+
+        self.pdf_status = QLabel(f"PDF: {self.pdf_path.name}")
+        self.pdf_status.setWordWrap(True)
+        layout.addWidget(self.pdf_status)
+        splitter = QSplitter(Qt.Orientation.Horizontal)
+        source_panel = QWidget()
+        source_layout = QVBoxLayout(source_panel)
+        source_layout.addWidget(QLabel("Extracted PDF text — reference only"))
+        self.source_text = QPlainTextEdit()
+        self.source_text.setReadOnly(True)
+        self.source_text.setPlaceholderText(
+            "No selectable text found. This may be a scanned PDF; transcribe it manually."
+        )
+        source_layout.addWidget(self.source_text)
+        json_panel = QWidget()
+        json_layout = QVBoxLayout(json_panel)
+        json_layout.addWidget(QLabel("Editable record-sheet JSON"))
+        self.json_editor = QPlainTextEdit()
+        self.json_editor.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
+        json_layout.addWidget(self.json_editor)
+        splitter.addWidget(source_panel)
+        splitter.addWidget(json_panel)
+        splitter.setStretchFactor(0, 1)
+        splitter.setStretchFactor(1, 2)
+        layout.addWidget(splitter, 1)
+
+        self.verification_check = QCheckBox(
+            "I compared the JSON values, locations, weapons, and critical slots against the PDF."
+        )
+        layout.addWidget(self.verification_check)
+        self.preview = QLabel(
+            "Choose an existing variant. The importer will create a partial JSON template; "
+            "review and complete it before importing."
+        )
+        self.preview.setWordWrap(True)
+        self.preview.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        layout.addWidget(self.preview)
+
+        buttons = QHBoxLayout()
+        load_json = QPushButton("Load Existing JSON…")
+        load_json.clicked.connect(self.load_json_file)
+        buttons.addWidget(load_json)
+        validate_button = QPushButton("Validate & Preview")
+        validate_button.clicked.connect(self.validate_and_preview)
+        buttons.addWidget(validate_button)
+        buttons.addStretch(1)
+        import_button = QPushButton("Import Verified JSON")
+        import_button.clicked.connect(self.import_json)
+        buttons.addWidget(import_button)
+        cancel = QPushButton("Cancel")
+        cancel.clicked.connect(self.reject)
+        buttons.addWidget(cancel)
+        layout.addLayout(buttons)
+
+        try:
+            extracted, self.page_count = extract_pdf_text(self.pdf_path)
+            self.source_text.setPlainText(extracted)
+            if not extracted:
+                self.pdf_status.setText(
+                    f"PDF loaded ({self.page_count} pages), but no selectable text was found. "
+                    "This may be a scanned sheet; manual transcription is required."
+                )
+            else:
+                self.pdf_status.setText(
+                    f"PDF loaded: {self.pdf_path.name} — {self.page_count} page(s). "
+                    "Text extraction is a reference aid, not automatic recognition."
+                )
+        except Exception as exc:
+            self.pdf_status.setText(f"PDF extraction warning: {exc}")
+            self.source_text.setPlainText(
+                "PDF text could not be extracted. You can still transcribe into the JSON editor "
+                "using the visible PDF as your reference."
+            )
+        self.unit_picker.currentIndexChanged.connect(self.create_template)
+        if self.unit_picker.count():
+            self.create_template()
+
+    def create_template(self) -> None:
+        unit_id = self.unit_picker.currentData()
+        if not unit_id:
+            self.json_editor.clear()
+            self.preview.setText("No existing catalogue units are available.")
+            return
+        unit = self.catalogue.get_unit(unit_id)
+        if unit is None:
+            return
+        payload = build_record_sheet_template(unit, self.pdf_path, self.page_count)
+        self.json_editor.setPlainText(json.dumps(payload, indent=2))
+        self.verification_check.setChecked(False)
+        self.preview.setText(
+            f"Template created for {unit['chassis']} {unit['variant']}. "
+            "The template reuses known catalogue sheet data as a starting point. "
+            "Check every field against this PDF before importing."
+        )
+
+    def load_json_file(self) -> None:
+        filename, _ = QFileDialog.getOpenFileName(
+            self, "Load Record-Sheet JSON", str(Path.home()), "JSON files (*.json)"
+        )
+        if not filename:
+            return
+        try:
+            self.json_editor.setPlainText(Path(filename).read_text(encoding="utf-8"))
+            self.verification_check.setChecked(False)
+            self.validate_and_preview()
+        except OSError as exc:
+            QMessageBox.critical(self, "Could not load JSON", str(exc))
+
+    def validate_and_preview(self) -> dict | None:
+        try:
+            payload = parse_record_sheet_json(self.json_editor.toPlainText())
+            validate_record_sheet(payload)
+            unit = self.catalogue.get_unit(payload["unit_id"])
+            if unit is None:
+                raise ValueError(
+                    "This importer only accepts an exact unit_id already in the catalogue. "
+                    "It cannot add or expand the 39-mech catalogue."
+                )
+            summary = (
+                f"VALID JSON — {unit['chassis']} {unit['variant']} | "
+                f"Status: {payload['record_sheet_status']} | "
+                f"Locations: {len(payload['locations'])} | "
+                f"Weapons: {len(payload.get('weapons', []))} | "
+                f"Critical slots: {sum(len(x.get('critical_slots', [])) for x in payload['locations'])}. "
+                f"Source: {payload['source_title']} — {payload['source_reference']}. "
+                "No catalogue changes have been made yet."
+            )
+            self.preview.setText(summary)
+            return payload
+        except (ValueError, TypeError, KeyError) as exc:
+            self.preview.setText(f"NOT READY — {exc}")
+            return None
+
+    def import_json(self) -> None:
+        payload = self.validate_and_preview()
+        if payload is None:
+            QMessageBox.warning(self, "Record sheet needs correction", self.preview.text())
+            return
+        if not self.verification_check.isChecked():
+            QMessageBox.warning(
+                self, "Source verification required",
+                "Compare the JSON against the PDF and check the verification box before importing.",
+            )
+            return
+        try:
+            self.catalogue.import_record_sheet(payload)
+        except (ValueError, TypeError, KeyError) as exc:
+            QMessageBox.critical(self, "Record-sheet import failed", str(exc))
+            return
+        self.accept()
+
+
 class MainWindow(QMainWindow):
     """Desktop shell with catalogue-backed lance slots and battle persistence."""
 
@@ -692,6 +866,9 @@ class MainWindow(QMainWindow):
         record_sheet_action = QAction("Import Record Sheet JSON…", self)
         record_sheet_action.triggered.connect(self.import_record_sheet)
         database_menu.addAction(record_sheet_action)
+        pdf_import_action = QAction("Import Record Sheet PDF…", self)
+        pdf_import_action.triggered.connect(self.import_record_sheet_pdf)
+        database_menu.addAction(pdf_import_action)
 
         self.tabs = QTabWidget()
         self.slots: list[MechSlot] = []
