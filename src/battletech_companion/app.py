@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import logging
+import os
 import sys
 from pathlib import Path
 
@@ -933,7 +935,66 @@ class MainWindow(QMainWindow):
         self.statusBar().showMessage(message or text)
 
 
+def _configure_error_logging() -> Path:
+    """Create a persistent application log before any Qt startup work."""
+    if os.name == "nt":
+        base_dir = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
+    else:
+        base_dir = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local" / "state"))
+    log_dir = base_dir / "BattleTech Companion" / "logs"
+    log_dir.mkdir(parents=True, exist_ok=True)
+    log_path = log_dir / "error.log"
+    logging.basicConfig(
+        filename=log_path,
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+        encoding="utf-8",
+    )
+
+    def handle_uncaught_exception(exc_type, exc_value, exc_traceback) -> None:
+        if issubclass(exc_type, KeyboardInterrupt):
+            sys.__excepthook__(exc_type, exc_value, exc_traceback)
+            return
+        logging.getLogger("battletech_companion").critical(
+            "Uncaught application exception",
+            exc_info=(exc_type, exc_value, exc_traceback),
+        )
+
+    sys.excepthook = handle_uncaught_exception
+    logging.getLogger("battletech_companion").info(
+        "Starting BattleTech Companion; Python %s; executable %s",
+        sys.version.replace("\\n", " "),
+        sys.executable,
+    )
+    return log_path
+
+
 def run() -> int:
-    app = QApplication(sys.argv)
-    app.setApplicationName("BattleTech Companion")
-    window = MainWindow()
+    log_path = _configure_error_logging()
+    logger = logging.getLogger("battletech_companion")
+    try:
+        app = QApplication(sys.argv)
+        app.setApplicationName("BattleTech Companion")
+        window = MainWindow()
+        window.show()
+    except Exception:
+        logger.exception("Application failed during startup")
+        try:
+            QMessageBox.critical(
+                None,
+                "BattleTech Companion startup failed",
+                f"The application could not start.\n\n"
+                f"An error report was saved to:\n{log_path}",
+            )
+        except Exception:
+            pass
+        return 1
+
+    logger.info("Main window displayed successfully")
+    exit_code = app.exec()
+    logger.info("Application exited with code %s", exit_code)
+    return exit_code
+
+
+if __name__ == "__main__":
+    raise SystemExit(run())
