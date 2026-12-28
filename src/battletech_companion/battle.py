@@ -93,6 +93,7 @@ def set_battle_mech(data: dict[str, Any], slot: int, unit: dict[str, Any] | None
     if same_unit and isinstance(previous.get("damage"), dict):
         damage = create_damage_state(record_sheet)
         old_damage = previous["damage"]
+        damage["history"] = list(old_damage.get("history", []))
         for code, pools in damage["locations"].items():
             old_pools = old_damage.get("locations", {}).get(code, {})
             for pool in ("armor", "internal"):
