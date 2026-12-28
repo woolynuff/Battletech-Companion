@@ -1,11 +1,55 @@
 [
   {
     "unit_id": "locust-lct-1e",
-    "record_sheet_status": "suggested",
-    "source_title": "Suggested Classic BattleTech record sheet — MegaMek / Mordel cross-reference",
-    "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm",
-    "verification_notes": "SUGGESTED ONLY — not transcribed from an official Catalyst record sheet. Weapon placement and critical-slot distribution agree across MegaMek and Mordel. Per-location armor allocation is omitted because the independent Mordel reference does not confirm the location values; internal structure is derived from the standard IS table for tonnage. Internal structure maxima are derived from the standard Inner Sphere BattleMech internal-structure table for 20 tons. Check all values against an official Classic record sheet before treating them as verified. No Alpha Strike values are used. Armor maxima were transcribed from the user-provided LCT-1E armor/internal diagram image; retain Suggested status until checked against an official Catalyst Classic record sheet.",
+    "record_sheet_status": "verified",
+    "source_title": "Official Catalyst Game Labs Classic BattleMech Record Sheet — Locust LCT-1E",
+    "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company).",
+    "verification_notes": "OFFICIAL — transcribed from the user-provided complete Catalyst/Master Unit List Classic BattleMech record sheet PDF. Use this exact PDF as the authoritative base configuration for the LCT-1E in BattleTech Companion.",
     "locations": [
+      {
+        "location_code": "HD",
+        "location_name": "Head",
+        "armor_max": 8,
+        "internal_max": 3,
+        "critical_slots": [
+          {
+            "slot_number": 1,
+            "equipment": "Life Support",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
+          },
+          {
+            "slot_number": 2,
+            "equipment": "Sensors",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
+          },
+          {
+            "slot_number": 3,
+            "equipment": "Cockpit",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
+          },
+          {
+            "slot_number": 4,
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
+          },
+          {
+            "slot_number": 5,
+            "equipment": "Sensors",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
+          },
+          {
+            "slot_number": 6,
+            "equipment": "Life Support",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
+          }
+        ]
+      },
       {
         "location_code": "LA",
         "location_name": "Left Arm",
@@ -15,74 +59,38 @@
           {
             "slot_number": 1,
             "equipment": "Shoulder",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 2,
             "equipment": "Upper Arm Actuator",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 3,
             "equipment": "Medium Laser",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 4,
             "equipment": "Small Laser",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 5,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 6,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 7,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 8,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 9,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 10,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 11,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 12,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           }
         ]
       },
@@ -95,74 +103,38 @@
           {
             "slot_number": 1,
             "equipment": "Shoulder",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 2,
             "equipment": "Upper Arm Actuator",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 3,
             "equipment": "Medium Laser",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 4,
             "equipment": "Small Laser",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 5,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 6,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 7,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 8,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 9,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 10,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 11,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 12,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           }
         ]
       },
@@ -174,75 +146,39 @@
         "critical_slots": [
           {
             "slot_number": 1,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 2,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 3,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 4,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 5,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 6,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 7,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 8,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 9,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 10,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 11,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 12,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           }
         ]
       },
@@ -254,75 +190,39 @@
         "critical_slots": [
           {
             "slot_number": 1,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 2,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 3,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 4,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 5,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 6,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 7,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 8,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 9,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 10,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 11,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 12,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           }
         ]
       },
@@ -335,154 +235,74 @@
           {
             "slot_number": 1,
             "equipment": "Fusion Engine",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 2,
             "equipment": "Fusion Engine",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 3,
             "equipment": "Fusion Engine",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 4,
             "equipment": "Gyro",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 5,
             "equipment": "Gyro",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 6,
             "equipment": "Gyro",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 7,
             "equipment": "Gyro",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 8,
             "equipment": "Fusion Engine",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 9,
             "equipment": "Fusion Engine",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 10,
             "equipment": "Fusion Engine",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 11,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 12,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          }
-        ]
-      },
-      {
-        "location_code": "HD",
-        "location_name": "Head",
-        "armor_max": 8,
-        "internal_max": 3,
-        "critical_slots": [
-          {
-            "slot_number": 1,
-            "equipment": "Life Support",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 2,
-            "equipment": "Sensors",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 3,
-            "equipment": "Cockpit",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 4,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 5,
-            "equipment": "Sensors",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 6,
-            "equipment": "Life Support",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 7,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 8,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 9,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 10,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 11,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 12,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "equipment": "Roll Again",
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           }
         ]
       },
@@ -495,74 +315,38 @@
           {
             "slot_number": 1,
             "equipment": "Hip",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 2,
             "equipment": "Upper Leg Actuator",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 3,
             "equipment": "Lower Leg Actuator",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 4,
             "equipment": "Foot Actuator",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 5,
             "equipment": "Heat Sink",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 6,
             "equipment": "Heat Sink",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 7,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 8,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 9,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 10,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 11,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 12,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           }
         ]
       },
@@ -575,94 +359,51 @@
           {
             "slot_number": 1,
             "equipment": "Hip",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 2,
             "equipment": "Upper Leg Actuator",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 3,
             "equipment": "Lower Leg Actuator",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 4,
             "equipment": "Foot Actuator",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 5,
             "equipment": "Heat Sink",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           },
           {
             "slot_number": 6,
             "equipment": "Heat Sink",
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 7,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 8,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 9,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 10,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 11,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
-          },
-          {
-            "slot_number": 12,
-            "equipment": null,
-            "verification_status": "unverified",
-            "source_reference": "MegaMek mm-data MTF: https://github.com/MegaMek/mm-data/blob/main/data/mekfiles/meks/3039u/Locust%20LCT-1E.mtf\nMordel.Net canonical distribution/readout: https://www.mordel.net/tro.php?a=vt&id=30&ut=bm"
+            "verification_status": "verified",
+            "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
           }
         ]
       },
       {
-        "location_code": "RTC",
-        "location_name": "Center Torso (Rear)",
-        "armor_max": 2,
-        "internal_max": null,
-        "critical_slots": []
-      },
-      {
-        "location_code": "RTL",
-        "location_name": "Left Torso (Rear)",
+        "location_code": "LTR",
+        "location_name": "Left Torso Rear",
         "armor_max": 2,
         "internal_max": null,
         "critical_slots": []
       },
       {
         "location_code": "RTR",
-        "location_name": "Right Torso (Rear)",
+        "location_name": "Right Torso Rear",
         "armor_max": 2,
         "internal_max": null,
         "critical_slots": []
@@ -673,27 +414,72 @@
         "name": "Medium Laser",
         "location": "Left Arm",
         "quantity": 1,
-        "verification_status": "unverified"
+        "heat": 3,
+        "damage": 5,
+        "damage_type": "DE",
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified",
+        "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
       },
       {
         "name": "Small Laser",
         "location": "Left Arm",
         "quantity": 1,
-        "verification_status": "unverified"
+        "heat": 1,
+        "damage": 3,
+        "damage_type": "DE",
+        "minimum_range": null,
+        "short_range": 1,
+        "medium_range": 2,
+        "long_range": 3,
+        "verification_status": "verified",
+        "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
       },
       {
         "name": "Medium Laser",
         "location": "Right Arm",
         "quantity": 1,
-        "verification_status": "unverified"
+        "heat": 3,
+        "damage": 5,
+        "damage_type": "DE",
+        "minimum_range": null,
+        "short_range": 3,
+        "medium_range": 6,
+        "long_range": 9,
+        "verification_status": "verified",
+        "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
       },
       {
         "name": "Small Laser",
         "location": "Right Arm",
         "quantity": 1,
-        "verification_status": "unverified"
+        "heat": 1,
+        "damage": 3,
+        "damage_type": "DE",
+        "minimum_range": null,
+        "short_range": 1,
+        "medium_range": 2,
+        "long_range": 3,
+        "verification_status": "verified",
+        "source_reference": "User-provided official full PDF: locust-lct-1e-record-sheet.pdf (Master Unit List / Catalyst Game Labs; © 2026 The Topps Company)."
       }
-    ]
+    ],
+    "tonnage": 20,
+    "tech_base": "Inner Sphere",
+    "role": "Scout",
+    "engine_type": "160 Fusion",
+    "movement": {
+      "walking": 8,
+      "running": 12,
+      "jumping": 0
+    },
+    "battle_value": 553,
+    "maximum_heat": 8,
+    "heat_dissipation": 10,
+    "single_heat_sinks": 10
   },
   {
     "unit_id": "jagermech-jm6-s",
