@@ -97,8 +97,11 @@ class Catalogue:
                 if any(not isinstance(item.get(key), str) or not item[key].strip() for key in required):
                     raise ValueError("Each unit needs non-empty unit_id, chassis, and variant.")
                 status = item.get("record_sheet_status", "unavailable")
-                if status not in {"verified", "partial", "unverified", "unavailable"}:
-                    raise ValueError(f"Invalid record_sheet_status: {status}")
+                if status not in {"unverified", "unavailable"}:
+                    raise ValueError(
+                        "Catalogue metadata cannot mark a record sheet verified; "
+                        "use the sourced record-sheet import instead."
+                    )
                 db.execute(
                     """INSERT INTO units
                        (unit_id, chassis, variant, unit_type, tonnage, battle_value,
