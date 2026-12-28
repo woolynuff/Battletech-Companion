@@ -14,7 +14,8 @@ def validate_record_sheet(data: Any) -> dict[str, Any]:
         raise TypeError("Record sheet unit_id must be a string.")
     if not data["unit_id"].strip():
         raise ValueError("Record sheet requires a non-empty unit_id.")
-    if data.get("record_sheet_status") not in {"verified", "partial", "suggested"}:
+    status = data.get("record_sheet_status")
+    if status not in {"verified", "partial", "suggested"}:
         raise ValueError("Imported record sheets must be marked verified, partial, or suggested.")
     for field in ("source_title", "source_reference"):
         if not isinstance(data.get(field), str) or not data[field].strip():
@@ -60,8 +61,11 @@ def validate_record_sheet(data: Any) -> dict[str, Any]:
             if number < 1 or number in slot_numbers:
                 raise ValueError("Critical slot numbers must be unique positive integers per location.")
             slot_numbers.add(number)
-            if slot.get("verification_status", "unverified") not in VERIFICATION_STATUSES:
+            slot_status = slot.get("verification_status", "unverified")
+            if slot_status not in VERIFICATION_STATUSES:
                 raise ValueError("Invalid critical-slot verification status.")
+            if status == "suggested" and slot_status != "unverified":
+                raise ValueError("Suggested sheets cannot mark critical slots verified or partial.")
 
     weapons = data.get("weapons", [])
     if not isinstance(weapons, list):
@@ -81,6 +85,9 @@ def validate_record_sheet(data: Any) -> dict[str, Any]:
             raise TypeError("Weapon quantity must be an integer.")
         if weapon.get("quantity", 1) < 1:
             raise ValueError("Weapon quantity must be positive.")
-        if weapon.get("verification_status", "unverified") not in VERIFICATION_STATUSES:
+        weapon_status = weapon.get("verification_status", "unverified")
+        if weapon_status not in VERIFICATION_STATUSES:
             raise ValueError("Invalid weapon verification status.")
+        if status == "suggested" and weapon_status != "unverified":
+            raise ValueError("Suggested sheets cannot mark weapons verified or partial.")
     return data
