@@ -16,7 +16,7 @@ def make_catalogue(tmp_path):
         "tonnage": 100,
         "battle_value": 1890,
         "tech_base": "Inner Sphere",
-        "record_sheet_status": "verified",
+        "record_sheet_status": "unverified",
         "source_title": "Official Record Sheet",
     }])
     return catalogue
