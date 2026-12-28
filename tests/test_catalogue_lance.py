@@ -259,11 +259,11 @@ def test_bundled_metadata_does_not_overwrite_verified_mul2_bv(tmp_path):
         "source_version": "MUL 2.0", "retrieved_at": "2026-12-28T12:00:00+00:00",
     }
     catalogue.import_official_bv_records([record])
-    metadata = dict(
-        unit_id="atlas-as7d", chassis="Atlas", variant="AS7-D",
-        tonnage=100, battle_value=1700, tech_base="Inner Sphere",
-        introduction_year=2755, source_title="Legacy bundled metadata",
-        source_reference="https://masterunitlist.battletech.com/units/atlas-as7-d",
-    )
+    metadata = {
+        "unit_id": "atlas-as7d", "chassis": "Atlas", "variant": "AS7-D",
+        "tonnage": 100, "battle_value": 1700, "tech_base": "Inner Sphere",
+        "introduction_year": 2755, "source_title": "Legacy bundled metadata",
+        "source_reference": "https://masterunitlist.battletech.com/units/atlas-as7-d",
+    }
     assert catalogue.update_unit_metadata([metadata]) == 1
     assert catalogue.get_unit("atlas-as7d")["battle_value"] == 1897
