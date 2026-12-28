@@ -244,22 +244,34 @@ class Catalogue:
                 weapon_id = weapon.get("weapon_id") or re.sub(
                     r"[^a-z0-9]+", "-", weapon["name"].lower()
                 ).strip("-")
-                db.execute(
-                    """INSERT INTO weapons
-                       (weapon_id, name, damage, heat, minimum_range, short_range,
-                        medium_range, long_range, source_title, verification_status)
-                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                       ON CONFLICT(weapon_id) DO UPDATE SET
-                         name=excluded.name, damage=excluded.damage, heat=excluded.heat,
-                         minimum_range=excluded.minimum_range, short_range=excluded.short_range,
-                         medium_range=excluded.medium_range, long_range=excluded.long_range,
-                         source_title=excluded.source_title,
-                         verification_status=excluded.verification_status""",
-                    (weapon_id, weapon["name"], weapon.get("damage"), weapon.get("heat"),
-                     weapon.get("minimum_range"), weapon.get("short_range"),
-                     weapon.get("medium_range"), weapon.get("long_range"),
-                     sheet.get("source_title"), weapon.get("verification_status", "unverified")),
+                weapon_values = (
+                    weapon_id, weapon["name"], weapon.get("damage"), weapon.get("heat"),
+                    weapon.get("minimum_range"), weapon.get("short_range"),
+                    weapon.get("medium_range"), weapon.get("long_range"),
+                    sheet.get("source_title"), weapon.get("verification_status", "unverified"),
                 )
+                if sheet["record_sheet_status"] == "suggested":
+                    db.execute(
+                        """INSERT OR IGNORE INTO weapons
+                           (weapon_id, name, damage, heat, minimum_range, short_range,
+                            medium_range, long_range, source_title, verification_status)
+                           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                        weapon_values,
+                    )
+                else:
+                    db.execute(
+                        """INSERT INTO weapons
+                           (weapon_id, name, damage, heat, minimum_range, short_range,
+                            medium_range, long_range, source_title, verification_status)
+                           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                           ON CONFLICT(weapon_id) DO UPDATE SET
+                             name=excluded.name, damage=excluded.damage, heat=excluded.heat,
+                             minimum_range=excluded.minimum_range, short_range=excluded.short_range,
+                             medium_range=excluded.medium_range, long_range=excluded.long_range,
+                             source_title=excluded.source_title,
+                             verification_status=excluded.verification_status""",
+                        weapon_values,
+                    )
                 db.execute(
                     """INSERT INTO unit_weapons (unit_id, weapon_id, location, quantity, notes)
                        VALUES (?, ?, ?, ?, ?)""",
