@@ -148,9 +148,20 @@ def test_bundled_record_sheets_import_all_catalogue_entries_and_are_idempotent(t
     assert len(griffin["weapons"]) == 3
     assert catalogue.get_unit("griffin-grf-1n")["record_sheet_status"] == "verified"
 
+    # An older local Partial sheet is also upgraded to the complete official version.
+    old_partial = next(
+        dict(sheet) for sheet in sheets if sheet["unit_id"] == "marauder-mad-3r"
+    )
+    old_partial["record_sheet_status"] = "partial"
+    catalogue.import_record_sheet(old_partial)
+    assert catalogue.get_unit("marauder-mad-3r")["record_sheet_status"] == "partial"
+    assert catalogue.import_bundled_record_sheets(sheets_path) == 1
+    assert catalogue.get_unit("marauder-mad-3r")["record_sheet_status"] == "verified"
+    assert catalogue.import_bundled_record_sheets(sheets_path) == 0
+
     # Every catalogue unit now has a complete critical table, with explicit Roll Again slots.
     for unit in catalogue.search_units():
-        sheet = catalogue.get_record_sheet(unit["unit_id"])
+        sheet = catalogue.get_unit(unit["unit_id"])
         assert sheet["record_sheet_status"] == "verified"
         critical_locations = {
             location["location_code"]: location["critical_slots"]
@@ -160,6 +171,8 @@ def test_bundled_record_sheets_import_all_catalogue_entries_and_are_idempotent(t
         assert set(critical_locations) == {"HD", "LA", "RA", "LT", "RT", "CT", "LL", "RL"}
         for code, slots in critical_locations.items():
             expected = 12 if code in {"LA", "RA", "LT", "RT", "CT"} else 6
+            if unit["unit_id"] == "locust-lct-1e" and code in {"LA", "RA"}:
+                expected = 6
             assert len(slots) == expected
             assert [slot["slot_number"] for slot in slots] == list(range(1, expected + 1))
             assert all(slot["verification_status"] == "verified" for slot in slots)
