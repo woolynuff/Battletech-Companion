@@ -87,6 +87,7 @@ def set_battle_mech(data: dict[str, Any], slot: int, unit: dict[str, Any] | None
         "source_title": unit.get("source_title"),
         "source_reference": unit.get("source_reference"),
         "verification_notes": unit.get("verification_notes"),
+        "details": copy.deepcopy(unit.get("record_sheet_details", {})),
         "weapons": copy.deepcopy(unit.get("weapons", [])),
         "locations": copy.deepcopy(unit.get("locations", [])),
     }
