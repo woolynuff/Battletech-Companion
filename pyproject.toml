@@ -28,4 +28,9 @@ line-length = 100
 target-version = "py311"
 
 [tool.setuptools.package-data]
-"battletech_companion.storage" = ["schema.sql", "starter_catalogue.json"]
+"battletech_companion.storage" = [
+  "schema.sql",
+  "starter_catalogue.json",
+  "official_unit_metadata.json",
+  "suggested_record_sheets.json",
+]
