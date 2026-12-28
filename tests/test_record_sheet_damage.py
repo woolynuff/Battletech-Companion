@@ -234,3 +234,21 @@ def test_suggested_sheet_cannot_mark_any_field_verified():
     sheet["record_sheet_status"] = "suggested"
     with pytest.raises(ValueError, match="Suggested sheets cannot mark"):
         validate_record_sheet(sheet)
+
+
+def test_suggested_sheet_cannot_overwrite_verified_sheet(tmp_path):
+    catalogue = make_catalogue(tmp_path)
+    catalogue.import_record_sheet(sample_sheet())
+    suggestion = sample_sheet()
+    suggestion["record_sheet_status"] = "suggested"
+    for location in suggestion["locations"]:
+        for slot in location.get("critical_slots", []):
+            slot["verification_status"] = "unverified"
+    for weapon in suggestion["weapons"]:
+        weapon["verification_status"] = "unverified"
+    suggestion["source_title"] = "Secondary-source suggestion"
+    suggestion["source_reference"] = "Source A; Source B"
+
+    with pytest.raises(ValueError, match="cannot replace an existing"):
+        catalogue.import_record_sheet(suggestion)
+    assert catalogue.get_unit("test-mech")["record_sheet_status"] == "verified"
