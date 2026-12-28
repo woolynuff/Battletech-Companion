@@ -281,3 +281,25 @@ def test_suggested_sheet_does_not_downgrade_shared_verified_weapon(tmp_path):
             ("medium-laser",),
         ).fetchone()["verification_status"]
     assert status == "verified"
+
+
+def test_metadata_import_does_not_overwrite_sourced_record_sheet_provenance(tmp_path):
+    catalogue = make_catalogue(tmp_path)
+    catalogue.import_record_sheet(sample_sheet())
+    catalogue.import_units([{
+        "unit_id": "test-mech",
+        "chassis": "TestMech",
+        "variant": "TM-1",
+        "tonnage": 50,
+        "battle_value": 1000,
+        "record_sheet_status": "unverified",
+        "source_title": "Generic catalogue metadata",
+        "source_reference": "https://example.invalid/metadata",
+        "verification_notes": "Metadata only.",
+    }])
+
+    unit = catalogue.get_unit("test-mech")
+    assert unit["record_sheet_status"] == "verified"
+    assert unit["source_title"] == "Official Classic BattleTech record sheet"
+    assert unit["source_reference"] == "Official source reference"
+    assert unit["locations"][0]["armor_max"] == 32
