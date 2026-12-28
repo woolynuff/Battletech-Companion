@@ -7,7 +7,8 @@ or expand the mech catalogue.
 Only import values transcribed from an official Classic BattleTech record
 sheet and checked against its cited source. The application does not currently
 verify the source document automatically. The status must be `verified` or
-`partial`, and both source fields are required.
+`partial`, and both source fields are required. Catalogue metadata imports cannot
+mark a record sheet verified; only this sourced record-sheet import can do so.
 
 Example structure (replace every example value with data from the actual sheet):
 
