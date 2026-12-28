@@ -38,3 +38,13 @@ The repository must not contain personal battle saves or a user's mutable local 
 ## Testing
 
 Rules calculations require unit tests against documented official examples or independently verified expected results. UI tests must not be used as a substitute for rules verification. Unknown or incomplete data must fail closed rather than produce authoritative-looking results.
+
+
+## Ruleset profiles and defaults
+
+- The application supports selectable official Classic rules profiles: *2026 Core Rulebook*, *Total Warfare*, *BattleMech Manual*, and *A Game of Armored Combat*.
+- The user-configured default is **2026 Core Rulebook** for newly created battles.
+- The default is a preference only: a new battle copies the selected profile into its own saved battle metadata.
+- Changing the preference later affects future battles only; it must not rewrite existing battle rulesets.
+- A battle uses exactly one rules profile at a time. Rules data and modifiers must not be mixed across profiles.
+- Each profile has its own verification status and source provenance. Unverified rules stay disabled for authoritative automatic calculations.
