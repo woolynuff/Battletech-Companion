@@ -310,12 +310,16 @@ def test_damage_history_records_only_real_changes():
     adjust_damage(state, "CT", "armor", 0)
     adjust_damage(state, "CT", "armor", -5)
     adjust_damage(state, "CT", "armor", -5)
-    assert len(state["history"]) == 1
-    event = state["history"][0]
-    assert event["before"] == 32
-    assert event["after"] == 27
-    assert event["delta"] == -5
-    assert event["type"] == "point_adjustment"
+    assert len(state["history"]) == 2
+    first, second = state["history"]
+    assert first["before"] == 32
+    assert first["after"] == 27
+    assert first["delta"] == -5
+    assert first["type"] == "point_adjustment"
+    assert second["before"] == 27
+    assert second["after"] == 22
+    assert second["delta"] == -5
+    assert second["type"] == "point_adjustment"
 
 
 def test_critical_history_does_not_duplicate_unchanged_state():
