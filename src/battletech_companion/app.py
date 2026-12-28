@@ -734,6 +734,15 @@ class PdfRecordSheetImportDialog(QDialog):
         try:
             payload = parse_record_sheet_json(self.json_editor.toPlainText())
             validate_record_sheet(payload)
+            if any(
+                location.get("location_code") == "REPLACE"
+                or location.get("location_name", "").startswith("Replace with")
+                for location in payload["locations"]
+            ):
+                raise ValueError(
+                    "The template still contains a placeholder location. Replace it with "
+                    "the exact location data from the record sheet before previewing."
+                )
             unit = self.catalogue.get_unit(payload["unit_id"])
             if unit is None:
                 raise ValueError(
