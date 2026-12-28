@@ -138,19 +138,29 @@ def test_bundled_record_sheets_import_all_catalogue_entries_and_are_idempotent(t
 
     locust = catalogue.get_unit("locust-lct-1e")
     assert locust["record_sheet_status"] == "verified"
-    assert len(locust["locations"]) == 11
+    assert len(locust["locations"]) == 10
     assert len(locust["weapons"]) == 4
     assert locust["locations"][0]["critical_slots"][0]["verification_status"] == "verified"
 
-    # The newer official partial sheet replaces an older secondary suggestion.
+    # Official complete sheets upgrade older suggestions to Verified.
     griffin = catalogue.get_unit("griffin-grf-1s")
-    assert griffin["record_sheet_status"] == "partial"
+    assert griffin["record_sheet_status"] == "verified"
     assert len(griffin["weapons"]) == 3
-    assert catalogue.get_unit("griffin-grf-1n")["record_sheet_status"] == "partial"
+    assert catalogue.get_unit("griffin-grf-1n")["record_sheet_status"] == "verified"
 
-    # All official partial sheets include the base damage and weapon data.
+    # Every catalogue unit now has a complete critical table, with explicit Roll Again slots.
     for unit in catalogue.search_units():
-        if unit["record_sheet_status"] == "partial":
-            assert unit["locations"]
-            assert unit["weapons"]
-            assert all(location["armor_max"] is not None for location in unit["locations"])
+        sheet = catalogue.get_record_sheet(unit["unit_id"])
+        assert sheet["record_sheet_status"] == "verified"
+        critical_locations = {
+            location["location_code"]: location["critical_slots"]
+            for location in sheet["locations"]
+            if location["location_code"] in {"HD", "LA", "RA", "LT", "RT", "CT", "LL", "RL"}
+        }
+        assert set(critical_locations) == {"HD", "LA", "RA", "LT", "RT", "CT", "LL", "RL"}
+        for code, slots in critical_locations.items():
+            expected = 12 if code in {"LA", "RA", "LT", "RT", "CT"} else 6
+            assert len(slots) == expected
+            assert [slot["slot_number"] for slot in slots] == list(range(1, expected + 1))
+            assert all(slot["verification_status"] == "verified" for slot in slots)
+            assert all(slot["equipment"] for slot in slots)
