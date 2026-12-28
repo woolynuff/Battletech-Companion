@@ -823,7 +823,44 @@ class MechSlot(QWidget):
                 history_layout.addWidget(QLabel(f"{event.get('at', '')} — {label}"))
         else:
             history_layout.addWidget(QLabel("No damage or critical changes recorded."))
-        
+
+        self.sheet_layout.addWidget(history_group)
+        if len(history) > 10:
+            view_history = QPushButton(f"View all {len(history)} history events")
+            def open_full_history():
+                dialog = QDialog(self)
+                dialog.setWindowTitle("Complete Damage / Critical History")
+                dialog.resize(760, 520)
+                dialog_layout = QVBoxLayout(dialog)
+                history_text = QPlainTextEdit()
+                history_text.setReadOnly(True)
+                lines = []
+                for event in history:
+                    event_type = event.get("type")
+                    if event_type == "point_adjustment":
+                        description = (
+                            f"{event.get('location_code')} {event.get('pool')}: "
+                            f"{event.get('before')} → {event.get('after')} "
+                            f"({event.get('delta', 0):+})"
+                        )
+                    elif event_type == "critical_slot":
+                        state = "destroyed" if event.get("destroyed") else "restored"
+                        description = (
+                            f"{event.get('location_code')} critical slot "
+                            f"{event.get('slot_number')} {state}"
+                        )
+                    else:
+                        description = event.get("note", "Damage state reset")
+                    lines.append(f"{event.get('at', '')} — {description}")
+                history_text.setPlainText("\\n".join(lines))
+                dialog_layout.addWidget(history_text)
+                close = QPushButton("Close")
+                close.clicked.connect(dialog.accept)
+                dialog_layout.addWidget(close)
+                dialog.exec()
+            view_history.clicked.connect(open_full_history)
+            history_layout.addWidget(view_history)
+
 class RecordSheetPreviewDialog(QDialog):
     """Readable, record-sheet-style review of values before import."""
 
@@ -1749,25 +1786,29 @@ class MainWindow(QMainWindow):
             for item in records
             if current[item["unit_id"]].get("battle_value") != item["battle_value"]
         ]
-        lines = [
-            f"{unit['chassis']} {unit['variant']}: "
-            f"{unit.get('battle_value') if unit.get('battle_value') is not None else '—'}"
-            f" → {item['battle_value']}"
-            for unit, item in changed
-        ]
+        changed_ids = {
+            item["unit_id"] for item in records
+            if current[item["unit_id"]].get("battle_value") != item["battle_value"]
+        }
+        report_lines = []
+        for item in records:
+            unit = current[item["unit_id"]]
+            old_value = unit.get("battle_value")
+            status = "CHANGED" if item["unit_id"] in changed_ids else "UNCHANGED"
+            report_lines.append(
+                f"{status:9} {unit['chassis']} {unit['variant']}: "
+                f"stored {old_value if old_value is not None else '—'} | "
+                f"official {item['battle_value']} | {item['source_reference']}"
+            )
         summary = (
             f"Successfully checked {len(records)} of {len(units)} catalogue variants "
-            f"against Catalyst's current MUL 2.0.\n"
-            f"Changed BV values: {len(changed)}. Unchanged values are also recorded as checked.\n\n"
+            f"against Catalyst's current MUL 2.0.\\n"
+            f"Changed: {len(changed)} | Unchanged: {len(records) - len(changed)} | "
+            f"Unavailable / failed: {len(failures)}.\\n\\n"
+            + "\\n".join(report_lines)
         )
-        if lines:
-            summary += "\n".join(lines[:30])
-            if len(lines) > 30:
-                summary += f"\n…and {len(lines) - 30} more changes."
-        else:
-            summary += "No BV changes were found."
         if failures:
-            summary += f"\n\nCould not verify {len(failures)} variants; these will remain unchanged."
+            summary += "\\n\\nFAILED — left unchanged:\\n" + "\\n".join(failures)
         answer = QMessageBox.question(
             self, "Review Official BV2 Updates",
             summary + "\n\nApply the verified values and preserve their history?",

@@ -303,3 +303,49 @@ def test_metadata_import_does_not_overwrite_sourced_record_sheet_provenance(tmp_
     assert unit["source_title"] == "Official Classic BattleTech record sheet"
     assert unit["source_reference"] == "Official source reference"
     assert unit["locations"][0]["armor_max"] == 32
+
+
+def test_damage_history_records_only_real_changes():
+    state = create_damage_state(sample_sheet())
+    adjust_damage(state, "CT", "armor", 0)
+    adjust_damage(state, "CT", "armor", -5)
+    adjust_damage(state, "CT", "armor", -5)
+    assert len(state["history"]) == 1
+    event = state["history"][0]
+    assert event["before"] == 32
+    assert event["after"] == 27
+    assert event["delta"] == -5
+    assert event["type"] == "point_adjustment"
+
+
+def test_critical_history_does_not_duplicate_unchanged_state():
+    state = create_damage_state(sample_sheet())
+    set_critical_destroyed(state, "CT", 1, True)
+    set_critical_destroyed(state, "CT", 1, True)
+    set_critical_destroyed(state, "CT", 1, False)
+    assert [event["destroyed"] for event in state["history"]] == [True, False]
+
+
+def test_invalid_damage_pool_and_location_are_rejected():
+    state = create_damage_state(sample_sheet())
+    with pytest.raises(ValueError, match="Damage pool"):
+        adjust_damage(state, "CT", "heat", -1)
+    with pytest.raises(KeyError, match="Unknown record-sheet location"):
+        adjust_damage(state, "UNKNOWN", "armor", -1)
+
+
+def test_critical_slot_must_exist_on_selected_location():
+    state = create_damage_state(sample_sheet())
+    with pytest.raises(KeyError, match="Unknown critical slot"):
+        set_critical_destroyed(state, "CT", 99, True)
+
+
+def test_reset_damage_state_restores_sheet_maxima_and_clears_history():
+    from battletech_companion.damage import reset_damage_state
+
+    state = create_damage_state(sample_sheet())
+    adjust_damage(state, "CT", "armor", -10)
+    reset = reset_damage_state(sample_sheet())
+    assert reset["locations"]["CT"]["armor_current"] == 32
+    assert reset["locations"]["CT"]["internal_current"] == 20
+    assert reset["history"] == []
