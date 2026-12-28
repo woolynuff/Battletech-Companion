@@ -42,7 +42,7 @@ def test_template_is_bound_to_existing_catalogue_unit_and_defaults_partial(tmp_p
 
 def test_json_parser_accepts_object_and_rejects_array():
     assert parse_record_sheet_json('{"unit_id":"atlas-as7-d"}')["unit_id"] == "atlas-as7-d"
-    with pytest.raises(ValueError, match="one object"):
+    with pytest.raises(TypeError, match="one object"):
         parse_record_sheet_json("[]")
     with pytest.raises(ValueError, match="line 1"):
         parse_record_sheet_json("{broken}")
