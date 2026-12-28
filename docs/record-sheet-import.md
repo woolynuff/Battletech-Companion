@@ -72,6 +72,8 @@ Example structure (replace every example value with data from the actual sheet):
   in `verification_notes`; omit unsupported values rather than guessing.
 - Suggested sheets cannot mark individual weapons or critical slots as verified or
   partial; those field statuses must remain `unverified`.
+- A suggested sheet cannot replace an existing verified or partial sheet. The mech
+  panel displays its source references as selectable text so they can be copied and checked.
 - Importing a sheet updates the local catalogue. It does not rewrite existing
   battle saves. Reselect the unit in an active battle to snapshot the new sheet.
 - Current armor, internal structure, and destroyed critical marks belong to the
