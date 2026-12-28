@@ -490,7 +490,9 @@ class MechSlot(QWidget):
             return
         self.mech_image.setText("Loading official image…")
         url = QUrl(f"https://masterunitlist.battletech.com/units/{unit_id}")
-        reply = self._image_manager.get(QNetworkRequest(url))
+        request = QNetworkRequest(url)
+        request.setRawHeader(b"User-Agent", b"BattleTech-Companion/1.0")
+        reply = self._image_manager.get(request)
         reply.finished.connect(
             lambda current=reply, key=unit_id: self._handle_image_reply(current, key, "page")
         )
@@ -503,15 +505,20 @@ class MechSlot(QWidget):
         if stage == "page":
             import re
             from html import unescape
+            # MUL image links may be absolute or relative, and can carry
+            # query strings. Match the URL itself rather than assuming a
+            # particular HTML attribute/quote format.
             match = re.search(
-                rb"""["']([^"']*point-backs/unit-art/[^"']+\.(?:webp|png|jpe?g))["']""",
+                rb"""((?:https?:)?//[^"'\\s<>]*point-backs/unit-art/[^"'\\s<>]+|/point-backs/unit-art/[^"'\\s<>]+)""",
                 data,
                 re.IGNORECASE,
             )
             if not match:
-                self.mech_image.setText("No official image")
+                self.mech_image.setText("No official image link found")
                 return
             image_path = unescape(match.group(1).decode("utf-8", errors="ignore"))
+            image_path = image_path.replace(b"\\/", b"/").decode("utf-8", errors="ignore")
+            image_path = image_path.split("?", 1)[0]
             image_url = QUrl("https://masterunitlist.battletech.com").resolved(QUrl(image_path))
             image_reply = self._image_manager.get(QNetworkRequest(image_url))
             image_reply.finished.connect(
