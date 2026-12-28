@@ -21,7 +21,17 @@ CREATE TABLE IF NOT EXISTS units (
     source_title TEXT,
     source_reference TEXT,
     verification_notes TEXT,
+    metadata_source_title TEXT,
+    metadata_source_reference TEXT,
     UNIQUE (chassis, variant)
+);
+
+CREATE TABLE IF NOT EXISTS record_sheet_quality (
+    unit_id TEXT PRIMARY KEY REFERENCES units(unit_id) ON DELETE CASCADE,
+    status TEXT NOT NULL CHECK (status IN ('verified', 'partial', 'suggested')),
+    source_title TEXT NOT NULL,
+    source_reference TEXT NOT NULL,
+    verification_notes TEXT
 );
 
 CREATE TABLE IF NOT EXISTS weapons (
