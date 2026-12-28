@@ -22,6 +22,7 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QMessageBox,
     QPushButton,
+    QProgressBar,
     QScrollArea,
     QTabWidget,
     QVBoxLayout,
@@ -208,6 +209,7 @@ class MechSlot(QWidget):
             critical_state = damage.get("critical_slots", {})
             diagram_group = QGroupBox("Mech Damage Layout")
             diagram = QGridLayout(diagram_group)
+            # Compact mech-shaped overview with live armor/internal health bars.
             positions = {
                 "HD": (0, 2), "LA": (1, 0), "LT": (1, 1), "CT": (1, 2),
                 "RT": (1, 3), "RA": (1, 4), "LL": (2, 1), "RL": (2, 3),
@@ -216,21 +218,40 @@ class MechSlot(QWidget):
             for location in locations:
                 code = location["location_code"]
                 current = current_locations.get(code, {})
-                armor = current.get("armor_current", location.get("armor_max"))
-                armor_max = location.get("armor_max")
-                internal = current.get("internal_current", location.get("internal_max"))
-                internal_max = location.get("internal_max")
-                armor_text = "?" if armor_max is None else f"{armor}/{armor_max}"
-                internal_text = "?" if internal_max is None else f"{internal}/{internal_max}"
-                tile = QLabel(
-                    f"<b>{location['location_name']}</b> ({code})\n"
-                    f"Armor {armor_text}\nInternal {internal_text}"
-                )
-                tile.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                tile = QWidget()
+                tile_layout = QVBoxLayout(tile)
+                tile_layout.setContentsMargins(5, 4, 5, 4)
+                tile_layout.setSpacing(3)
+                tile.setMinimumWidth(100)
                 tile.setStyleSheet(
-                    "QLabel { border: 1px solid palette(mid); border-radius: 5px; "
-                    "padding: 6px; min-width: 88px; }"
+                    "QWidget { background: #34383d; border: 1px solid #817b70; "
+                    "border-radius: 5px; }"
+                    "QLabel { color: #f4f0e7; border: none; background: transparent; }"
                 )
+                name_label = QLabel(f"<b>{location['location_name']} ({code})</b>")
+                name_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                tile_layout.addWidget(name_label)
+                for pool, title, bar_color in (
+                    ("armor", "Armor", "#b58a35"),
+                    ("internal", "Internal", "#6c9b83"),
+                ):
+                    maximum = location.get(f"{pool}_max")
+                    value = current.get(f"{pool}_current", maximum)
+                    shown = "?" if maximum is None else f"{value}/{maximum}"
+                    value_label = QLabel(f"{title}: {shown}")
+                    value_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                    tile_layout.addWidget(value_label)
+                    if maximum is not None and maximum > 0:
+                        bar = QProgressBar()
+                        bar.setRange(0, maximum)
+                        bar.setValue(max(0, min(maximum, int(value or 0))))
+                        bar.setTextVisible(False)
+                        bar.setFixedHeight(8)
+                        bar.setStyleSheet(
+                            "QProgressBar { border: none; background: #202327; border-radius: 3px; }"
+                            f"QProgressBar::chunk {{ background: {bar_color}; border-radius: 3px; }}"
+                        )
+                        tile_layout.addWidget(bar)
                 position = positions.get(code)
                 if position is None:
                     position = (unknown_row, 2)
