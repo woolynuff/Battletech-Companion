@@ -2,7 +2,9 @@
 
 The Database menu includes **Import Record Sheet JSON…**. This imports one
 record sheet for a unit already present in the local catalogue. It does not add
-or expand the mech catalogue.
+or expand the mech catalogue. The application also refreshes official MUL unit
+metadata and installs bundled suggested sheets only when a unit has no existing
+sourced sheet. Existing verified/partial sheets and battle saves are preserved.
 
 Official and partial sheets should be transcribed from an official Classic BattleTech
 record sheet. Suggested sheets may be assembled from multiple independent secondary
