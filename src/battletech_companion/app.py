@@ -276,6 +276,10 @@ class MechSlot(QWidget):
                 note_label = QLabel(note)
                 note_label.setWordWrap(True)
                 specs_layout.addWidget(note_label, row, 0, 1, 2)
+        self.sheet_layout.addWidget(specs_group)
+
+        damage_group = QGroupBox("Mech Damage")
+        damage_layout = QVBoxLayout(damage_group)
         locations = sheet.get("locations", [])
         if not locations:
             missing = QLabel(
@@ -284,7 +288,7 @@ class MechSlot(QWidget):
                 "when a sourced record sheet is imported. No generic layout is assumed."
             )
             missing.setWordWrap(True)
-            specs_layout.addWidget(missing, specs_layout.rowCount(), 0, 1, 2)
+            damage_layout.addWidget(missing)
         else:
             damage = unit.get("damage") or {}
             current_locations = damage.get("locations", {})
@@ -421,7 +425,7 @@ class MechSlot(QWidget):
             diagrams.addWidget(internal_group)
             outline_layout.addLayout(diagrams)
             outline_layout.addWidget(detail_group)
-            specs_layout.addWidget(outline_group, specs_layout.rowCount(), 0, 1, 2)
+            damage_layout.addWidget(outline_group)
 
             if self.selected_location_code and any(
                 entry["location_code"] == self.selected_location_code
@@ -431,9 +435,9 @@ class MechSlot(QWidget):
 
             reset = QPushButton("Reset Damage to Record-Sheet Values")
             reset.clicked.connect(lambda: self.on_reset(self.slot))
-            specs_layout.addWidget(reset, specs_layout.rowCount(), 0, 1, 2)
+            damage_layout.addWidget(reset)
 
-        self.sheet_layout.addWidget(specs_group)
+        self.sheet_layout.addWidget(damage_group)
 
         history_group = QGroupBox("Damage / Critical History")
         history_layout = QVBoxLayout(history_group)
