@@ -1,11 +1,12 @@
 """Piloting Skill Roll (PSR) event tracker.
 
 This module tracks independent PSR triggers and phase modifiers. It does not roll dice:
-players roll physical 2D6 and enter the result.
+players roll physical 2D6 and enter the result. Phase-end PSRs are finalized together so
+every roll receives all modifiers that have accrued by the end of that phase.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 
 @dataclass(frozen=True)
@@ -35,6 +36,7 @@ class PSRPhase:
     cumulative_modifier: int = 0
     damage_total: int = 0
     damage_triggered: bool = False
+    finalized: bool = False
     records: list[PSRRecord] = field(default_factory=list)
 
     def __post_init__(self) -> None:
@@ -49,6 +51,8 @@ class PSRPhase:
         notes: str = "",
         automatic_fall: bool = False,
     ) -> PSRRecord:
+        if self.finalized:
+            raise RuntimeError("Cannot add PSR triggers after the phase is finalized.")
         if not trigger.strip():
             raise ValueError("A PSR trigger must have a description.")
         self.cumulative_modifier += modifier
@@ -67,6 +71,8 @@ class PSRPhase:
 
     def record_damage(self, damage: int) -> PSRRecord | None:
         """Record damage received in this phase; 20+ total creates one damage PSR."""
+        if self.finalized:
+            raise RuntimeError("Cannot record damage after the phase is finalized.")
         if damage < 0:
             raise ValueError("Damage cannot be negative.")
         self.damage_total += damage
@@ -79,7 +85,24 @@ class PSRPhase:
             )
         return None
 
+    def finalize(self) -> tuple[PSRRecord, ...]:
+        """Freeze phase inputs and apply all phase modifiers to each phase-end PSR."""
+        if not self.finalized:
+            final_target = self.piloting_skill + self.cumulative_modifier
+            self.records = [
+                replace(
+                    record,
+                    cumulative_modifier=self.cumulative_modifier,
+                    target_number=final_target,
+                )
+                for record in self.records
+            ]
+            self.finalized = True
+        return tuple(self.records)
+
     def resolve(self, record: PSRRecord, dice_total: int) -> PSROutcome:
+        if not self.finalized:
+            raise RuntimeError("Finalize the phase before resolving its phase-end PSRs.")
         if record not in self.records:
             raise ValueError("PSR record does not belong to this phase.")
         if not 2 <= dice_total <= 12:
