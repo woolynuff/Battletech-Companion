@@ -90,6 +90,24 @@ def set_battle_mech(data: dict[str, Any], slot: int, unit: dict[str, Any] | None
         "weapons": copy.deepcopy(unit.get("weapons", [])),
         "locations": copy.deepcopy(unit.get("locations", [])),
     }
+    if same_unit and isinstance(previous.get("damage"), dict):
+        damage = create_damage_state(record_sheet)
+        old_damage = previous["damage"]
+        for code, pools in damage["locations"].items():
+            old_pools = old_damage.get("locations", {}).get(code, {})
+            for pool in ("armor", "internal"):
+                current_key, maximum_key = f"{pool}_current", f"{pool}_max"
+                old_value = old_pools.get(current_key)
+                maximum = pools[maximum_key]
+                if old_value is not None and maximum is not None:
+                    pools[current_key] = max(0, min(maximum, old_value))
+        for code, slots in damage["critical_slots"].items():
+            old_slots = old_damage.get("critical_slots", {}).get(code, {})
+            for number in slots:
+                if number in old_slots:
+                    slots[number] = bool(old_slots[number])
+    else:
+        damage = create_damage_state(record_sheet)
     data["mechs"][slot - 1] = {
         "unit_id": unit["unit_id"],
         "chassis": unit["chassis"],
@@ -99,11 +117,7 @@ def set_battle_mech(data: dict[str, Any], slot: int, unit: dict[str, Any] | None
         "battle_value": unit.get("battle_value"),
         "record_sheet_status": unit.get("record_sheet_status", "unavailable"),
         "record_sheet": record_sheet,
-        "damage": (
-            copy.deepcopy(previous.get("damage"))
-            if same_unit and isinstance(previous.get("damage"), dict)
-            else create_damage_state(record_sheet)
-        ),
+        "damage": damage,
     }
 
 
