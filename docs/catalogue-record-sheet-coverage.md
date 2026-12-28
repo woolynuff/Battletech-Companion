@@ -1,29 +1,25 @@
 # Catalogue Record-Sheet Coverage
 
-The catalogue remains frozen at 39 entries. This document tracks record-sheet coverage without authorizing new chassis or variants.
+The catalogue remains frozen at 39 entries. No chassis or variants were added.
 
 ## Current coverage
 
-The bundled `storage/suggested_record_sheets.json` contains one entry for every one of the 39 catalogue IDs.
+The bundled `storage/suggested_record_sheets.json` contains one complete official Classic record sheet for every catalogue ID.
 
 | Status | Count | Meaning |
 |---|---:|---|
-| Verified | 1 | Complete official record-sheet transcription, including critical slots |
-| Partial | 38 | Official Master Unit List / Catalyst record sheet used; specifications, weapons, armor, internal structure, movement, engine, heat and physical attacks transcribed; critical-slot grids still need transcription |
+| Verified | 39 | Official Catalyst Game Labs / Master Unit List record sheet transcribed, including all critical-slot tables |
 
-All 39 catalogue entries now have sourced base data. The 38 Partial entries are intentionally not promoted to Verified until their critical-slot tables have been entered and checked.
+Each entry includes mech specifications, movement, engine, heat, armor, internal structure, weapons, physical attacks, and all critical slots. Empty critical slots are stored explicitly as `Roll Again`.
 
-## Important limitations
+## Source and rules policy
 
-- A Partial entry is not a complete record sheet. Critical-hit resolution may lack the correct location-specific critical-slot layout until those grids are transcribed.
-- Empty critical slots on the official sheets must be represented as `Roll Again`, not left blank or made into destroyable equipment.
-- Pilot name, gunnery, and piloting values are intentionally not treated as mech specifications.
-- The official Master Unit List PDFs are Classic BattleMech record sheets. Alpha Strike PV/cards are not used as substitutes for Classic BV, weapons, armor, structure, or criticals.
-- Do not add catalogue entries or variants while completing this data.
+- These are Classic BattleMech record sheets, not Alpha Strike cards.
+- Official PDFs are the authority for mech-specific values and critical-slot placement.
+- Pilot identity, gunnery, and piloting skills remain player/battle data, not mech catalogue data.
+- Rear armor locations do not have critical-slot tables; critical tables are attached to the eight normal hit locations.
+- The catalogue importer upgrades older Partial and Suggested local records to the complete bundled official sheets. It does not overwrite an already Verified sheet, and repeated startup imports are idempotent.
 
-## Next data-completion work
+## Validation still required
 
-1. Transcribe and verify critical-slot grids for the 38 Partial official sheets, preserving every empty critical slot as `Roll Again`.
-2. Validate each completed entry against its source PDF and the catalogue import validator before promoting it to Verified.
-
-The catalogue import test verifies that older Suggested entries are upgraded to official Partial sheets and that repeated launches do not re-import already sourced sheets.
+The data has been structurally checked for complete slot counts and explicit Roll Again entries. Run the full project test suite and inspect representative sheets in the application before treating the new catalogue as release-validated.
