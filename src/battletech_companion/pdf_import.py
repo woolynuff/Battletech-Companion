@@ -12,18 +12,17 @@ from typing import Any
 
 def extract_pdf_text(path: str | Path) -> tuple[str, int]:
     """Extract selectable text from a PDF; scanned PDFs require OCR/manual review."""
+    pdf_path = Path(path)
+    if not pdf_path.is_file():
+        raise FileNotFoundError(pdf_path)
+    if pdf_path.suffix.lower() != ".pdf":
+        raise ValueError("Choose a PDF record sheet.")
     try:
         from pypdf import PdfReader
     except ImportError as exc:
         raise RuntimeError(
             "PDF support is not installed. Reinstall BattleTech Companion so pypdf is available."
         ) from exc
-
-    pdf_path = Path(path)
-    if not pdf_path.is_file():
-        raise FileNotFoundError(pdf_path)
-    if pdf_path.suffix.lower() != ".pdf":
-        raise ValueError("Choose a PDF record sheet.")
     reader = PdfReader(str(pdf_path))
     if reader.is_encrypted:
         try:
