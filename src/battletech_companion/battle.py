@@ -1,0 +1,77 @@
+"""Battle creation and portable JSON save/load.
+
+Battle files are user data and are deliberately stored outside the application
+repository and catalogue database.
+"""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+from typing import Any
+from uuid import uuid4
+
+BATTLE_FORMAT_VERSION = 1
+SUPPORTED_RULESETS = {
+    "core_2026": "2026 Core Rulebook",
+    "total_warfare": "Total Warfare",
+    "battlemech_manual": "BattleMech Manual",
+    "agoac": "A Game of Armored Combat",
+}
+
+
+def new_battle(ruleset_id: str, name: str | None = None) -> dict[str, Any]:
+    """Create a fresh battle snapshot using the chosen rules profile."""
+    if ruleset_id not in SUPPORTED_RULESETS:
+        raise ValueError(f"Unsupported ruleset profile: {ruleset_id}")
+    now = datetime.now(timezone.utc).isoformat()
+    return {
+        "format_version": BATTLE_FORMAT_VERSION,
+        "battle_id": str(uuid4()),
+        "name": name or "Untitled Battle",
+        "created_at": now,
+        "updated_at": now,
+        "ruleset": {
+            "id": ruleset_id,
+            "name": SUPPORTED_RULESETS[ruleset_id],
+        },
+        "mechs": [None, None, None, None],
+        "metadata": {},
+    }
+
+
+def validate_battle(data: Any) -> dict[str, Any]:
+    """Validate the save envelope and reject unknown formats/profiles."""
+    if not isinstance(data, dict):
+        raise ValueError("Battle save must contain a JSON object.")
+    if data.get("format_version") != BATTLE_FORMAT_VERSION:
+        raise ValueError("Unsupported battle save format version.")
+    ruleset = data.get("ruleset")
+    if not isinstance(ruleset, dict) or ruleset.get("id") not in SUPPORTED_RULESETS:
+        raise ValueError("Battle save has a missing or unsupported ruleset profile.")
+    if ruleset.get("name") != SUPPORTED_RULESETS[ruleset["id"]]:
+        raise ValueError("Battle save ruleset metadata does not match its profile ID.")
+    if not isinstance(data.get("mechs"), list) or len(data["mechs"]) != 4:
+        raise ValueError("Battle save must contain exactly four active mech slots.")
+    if not isinstance(data.get("battle_id"), str) or not data["battle_id"]:
+        raise ValueError("Battle save is missing its battle ID.")
+    return data
+
+
+def save_battle(data: dict[str, Any], path: str | Path) -> Path:
+    """Atomically write a battle file without touching catalogue data."""
+    battle = validate_battle(data)
+    destination = Path(path).expanduser()
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    battle["updated_at"] = datetime.now(timezone.utc).isoformat()
+    temporary = destination.with_name(destination.name + ".tmp")
+    temporary.write_text(json.dumps(battle, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    temporary.replace(destination)
+    return destination
+
+
+def load_battle(path: str | Path) -> dict[str, Any]:
+    """Load and validate a battle file."""
+    source = Path(path).expanduser()
+    data = json.loads(source.read_text(encoding="utf-8"))
+    return validate_battle(data)
