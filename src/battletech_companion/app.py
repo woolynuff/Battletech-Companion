@@ -372,11 +372,24 @@ class MechSlot(QWidget):
                     f"{location['location_name']} ({code})\n{value}/{maximum}"
                 )
                 button.setMinimumSize(112, 58)
-                button.setStyleSheet(
-                    "QPushButton { background: #34383d; color: #f4f0e7; "
-                    "border: 2px solid #817b70; border-radius: 5px; padding: 5px; }"
-                    "QPushButton:hover { border-color: #d2ad55; background: #454a50; }"
-                )
+                if pool == "armor":
+                    # Armor locations use a subtle condition tint: green while
+                    # any armor remains, light red when depleted.
+                    condition_color = "#dcebdc" if value > 0 else "#f2dada"
+                    text_color = "#243324" if value > 0 else "#482727"
+                    button_style = (
+                        f"QPushButton {{ background: {condition_color}; color: {text_color}; "
+                        "border: 2px solid #817b70; border-radius: 5px; padding: 5px; }"
+                        "QPushButton:hover { border-color: #a77b28; }"
+                    )
+                else:
+                    # Keep internal-structure locations neutral.
+                    button_style = (
+                        "QPushButton { background: #34383d; color: #f4f0e7; "
+                        "border: 2px solid #817b70; border-radius: 5px; padding: 5px; }"
+                        "QPushButton:hover { border-color: #d2ad55; background: #454a50; }"
+                    )
+                button.setStyleSheet(button_style)
                 button.setToolTip(f"Select {location['location_name']} {title.lower()} and track damage")
                 button.clicked.connect(lambda _checked=False, c=code: show_location(c))
                 position = armor_positions.get(code) if pool == "armor" else internal_positions.get(code)
