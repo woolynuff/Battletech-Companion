@@ -161,3 +161,64 @@ def test_reselecting_same_mech_preserves_damage_and_reset_restores_sheet(tmp_pat
     reset_mech_damage(battle, 1)
     assert battle["mechs"][0]["damage"]["locations"]["CT"]["armor_current"] == 32
     assert battle["mechs"][0]["damage"]["history"][-1]["type"] == "reset"
+
+
+def test_suggested_record_sheet_status_is_preserved_and_visible_in_battle(tmp_path):
+    catalogue = make_catalogue(tmp_path)
+    sheet = sample_sheet()
+    sheet["record_sheet_status"] = "suggested"
+    sheet["source_title"] = "Cross-referenced secondary-source suggestion"
+    sheet["source_reference"] = "MegaMek MTF; Mordel canonical distribution"
+    sheet["verification_notes"] = "Suggested only; not an official record sheet."
+    catalogue.import_record_sheet(sheet)
+
+    unit = catalogue.get_unit("test-mech")
+    assert unit["record_sheet_status"] == "suggested"
+    assert unit["locations"][0]["armor_max"] == 32
+    assert unit["weapons"][0]["verification_status"] == "unverified"
+
+    battle = new_battle("total_warfare")
+    set_battle_mech(battle, 1, unit)
+    assert battle["mechs"][0]["record_sheet_status"] == "suggested"
+    assert battle["mechs"][0]["record_sheet"]["record_sheet_status"] == "suggested"
+
+
+def test_official_metadata_refresh_preserves_existing_record_sheet(tmp_path):
+    catalogue = make_catalogue(tmp_path)
+    catalogue.import_record_sheet(sample_sheet())
+    updated = catalogue.update_unit_metadata([{
+        "unit_id": "test-mech",
+        "chassis": "TestMech",
+        "variant": "TM-1",
+        "tonnage": 50,
+        "battle_value": 1000,
+        "tech_base": "Inner Sphere",
+        "introduction_year": 3025,
+        "source_title": "Catalyst Game Labs Master Unit List",
+        "source_reference": "https://masterunitlist.battletech.com/units/test-tm-1",
+    }])
+    assert updated == 1
+    unit = catalogue.get_unit("test-mech")
+    assert unit["tonnage"] == 50
+    assert unit["battle_value"] == 1000
+    assert unit["record_sheet_status"] == "verified"
+    assert unit["locations"][0]["armor_max"] == 32
+    assert unit["metadata_source_title"] == "Catalyst Game Labs Master Unit List"
+
+
+def test_bundled_suggestions_do_not_overwrite_existing_sourced_sheets(tmp_path):
+    catalogue = make_catalogue(tmp_path)
+    catalogue.import_record_sheet(sample_sheet())
+    suggestion = sample_sheet()
+    suggestion["record_sheet_status"] = "suggested"
+    suggestion["source_title"] = "Secondary source suggestion"
+    suggestion["source_reference"] = "Source A; Source B"
+    suggestion["locations"][0]["armor_max"] = 99
+    path = tmp_path / "suggestions.json"
+    import json
+    path.write_text(json.dumps([suggestion]), encoding="utf-8")
+
+    assert catalogue.import_bundled_record_sheets(path) == 0
+    unit = catalogue.get_unit("test-mech")
+    assert unit["record_sheet_status"] == "verified"
+    assert unit["locations"][0]["armor_max"] == 32
