@@ -231,7 +231,7 @@ class Catalogue:
                 continue
             if existing_status == "verified" and incoming_status != "verified":
                 continue
-            if existing_status == "suggested" and incoming_status != "verified":
+            if existing_status == "suggested" and incoming_status not in {"partial", "verified"}:
                 continue
             self.import_record_sheet(sheet)
             imported += 1
