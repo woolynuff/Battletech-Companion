@@ -4,7 +4,7 @@ The engine is data-driven: it performs arithmetic and validates inputs, while we
 statistics and optional/advanced modifiers must come from verified data. The baseline
 modifier table is taken from Catalyst's official AGoAC reference card (7th printing).
 It has NOT yet been reconciled with this project's designated Total Warfare profile,
-so results are explicitly non-authoritative pending that cross-check.
+so results are displayed as provisional until the project profile is fully verified.
 """
 from __future__ import annotations
 
@@ -185,10 +185,24 @@ def calculate_gator(data: GatorInput) -> GatorResult:
         total,
         tuple(components),
         True,
-        "Calculated using the AGoAC reference-card baseline; not yet authoritative for the project's Total Warfare profile.",
+        "Calculated using the AGoAC reference-card baseline; modifier profile remains provisional pending full project verification.",
         verified,
     )
 
 
 def sum_modifiers(modifiers: Iterable[Modifier]) -> int:
     return sum(modifier.value for modifier in modifiers)
+
+
+
+def two_d6_probability(target_number: int) -> float:
+    """Return the exact percentage chance that 2d6 meets or exceeds a target number."""
+    if target_number <= 2:
+        return 100.0
+    if target_number > 12:
+        return 0.0
+    successful = sum(
+        1 for first in range(1, 7) for second in range(1, 7)
+        if first + second >= target_number
+    )
+    return successful / 36 * 100
