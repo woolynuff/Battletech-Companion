@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from PySide6.QtCore import QSettings, QStandardPaths
+from PySide6.QtCore import QSettings, QStandardPaths, Qt
 from PySide6.QtGui import QAction, QActionGroup
 from PySide6.QtWidgets import (
     QApplication,
@@ -186,6 +186,37 @@ class MechSlot(QWidget):
             damage = unit.get("damage") or {}
             current_locations = damage.get("locations", {})
             critical_state = damage.get("critical_slots", {})
+            diagram_group = QGroupBox("Mech Damage Layout")
+            diagram = QGridLayout(diagram_group)
+            positions = {
+                "HD": (0, 2), "LA": (1, 0), "LT": (1, 1), "CT": (1, 2),
+                "RT": (1, 3), "RA": (1, 4), "LL": (2, 1), "RL": (2, 3),
+            }
+            unknown_row = 3
+            for location in locations:
+                code = location["location_code"]
+                current = current_locations.get(code, {})
+                armor = current.get("armor_current", location.get("armor_max"))
+                armor_max = location.get("armor_max")
+                internal = current.get("internal_current", location.get("internal_max"))
+                internal_max = location.get("internal_max")
+                armor_text = "?" if armor_max is None else f"{armor}/{armor_max}"
+                internal_text = "?" if internal_max is None else f"{internal}/{internal_max}"
+                tile = QLabel(
+                    f"<b>{location['location_name']}</b> ({code)<escape>)</escape>\n"
+                    f"Armor {armor_text}\nInternal {internal_text}"
+                )
+                tile.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                tile.setStyleSheet(
+                    "QLabel { border: 1px solid palette(mid); border-radius: 5px; "
+                    "padding: 6px; min-width: 88px; }"
+                )
+                position = positions.get(code)
+                if position is None:
+                    position = (unknown_row, 2)
+                    unknown_row += 1
+                diagram.addWidget(tile, position[0], position[1])
+            self.sheet_layout.addWidget(diagram_group)
             reset = QPushButton("Reset Damage to Record-Sheet Values")
             reset.clicked.connect(lambda: self.on_reset(self.slot))
             self.sheet_layout.addWidget(reset)
