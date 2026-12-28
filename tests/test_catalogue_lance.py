@@ -73,3 +73,55 @@ def test_bundled_starter_catalogue_seeds_empty_database_only(tmp_path):
     # Seeding is idempotent and never overwrites an existing local catalogue.
     assert catalogue.seed_if_empty(seed) == 0
     assert len(catalogue.search_units()) == imported
+
+
+def test_bundled_official_metadata_updates_all_existing_mechs_without_sheet_data(tmp_path):
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).parents[1]
+    catalogue = Catalogue(
+        tmp_path / "official-metadata.sqlite3",
+        root / "src" / "battletech_companion" / "storage" / "schema.sql",
+    )
+    starter = root / "src" / "battletech_companion" / "storage" / "starter_catalogue.json"
+    metadata_path = (
+        root / "src" / "battletech_companion" / "storage" / "official_unit_metadata.json"
+    )
+    catalogue.seed_if_empty(starter)
+    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+
+    assert len(metadata) == 39
+    assert catalogue.update_unit_metadata(metadata) == 39
+    atlas = catalogue.get_unit("atlas-as7-d")
+    assert atlas["tonnage"] == 100
+    assert atlas["battle_value"] == 1897
+    assert atlas["metadata_source_title"] == "Catalyst Game Labs Master Unit List — unit detail page"
+    jenner = catalogue.get_unit("jenner-jnr-7d")
+    assert jenner["variant"] == "JR7-D"
+    assert jenner["record_sheet_status"] == "unverified"
+
+
+def test_bundled_suggested_sheets_import_only_for_existing_catalogue_entries(tmp_path):
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).parents[1]
+    catalogue = Catalogue(
+        tmp_path / "suggested-sheets.sqlite3",
+        root / "src" / "battletech_companion" / "storage" / "schema.sql",
+    )
+    starter = root / "src" / "battletech_companion" / "storage" / "starter_catalogue.json"
+    suggestions_path = (
+        root / "src" / "battletech_companion" / "storage" / "suggested_record_sheets.json"
+    )
+    catalogue.seed_if_empty(starter)
+    assert catalogue.import_bundled_record_sheets(suggestions_path) == 6
+    assert catalogue.import_bundled_record_sheets(suggestions_path) == 0
+
+    locust = catalogue.get_unit("locust-lct-1e")
+    assert locust["record_sheet_status"] == "suggested"
+    assert len(locust["locations"]) == 11
+    assert len(locust["weapons"]) == 4
+    assert locust["locations"][0]["critical_slots"][0]["verification_status"] == "unverified"
+    assert catalogue.get_unit("griffin-grf-1s")["record_sheet_status"] == "unverified"
