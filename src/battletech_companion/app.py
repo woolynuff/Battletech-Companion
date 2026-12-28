@@ -119,6 +119,7 @@ class MechSlot(QWidget):
                  on_critical, on_reset, parent=None) -> None:
         super().__init__(parent)
         self.slot = slot
+        self.selected_location_code: str | None = None
         self.on_choose = on_choose
         self.on_clear = on_clear
         self.on_damage = on_damage
@@ -296,6 +297,7 @@ class MechSlot(QWidget):
             detail_layout = QVBoxLayout(detail_group)
 
             def show_location(code):
+                self.selected_location_code = code
                 while detail_layout.count():
                     item = detail_layout.takeAt(0)
                     widget = item.widget()
@@ -390,6 +392,12 @@ class MechSlot(QWidget):
             outline_layout.addLayout(diagrams)
             outline_layout.addWidget(detail_group)
             self.sheet_layout.addWidget(outline_group)
+
+            if self.selected_location_code and any(
+                entry["location_code"] == self.selected_location_code
+                for entry in locations
+            ):
+                show_location(self.selected_location_code)
 
             reset = QPushButton("Reset Damage to Record-Sheet Values")
             reset.clicked.connect(lambda: self.on_reset(self.slot))
@@ -604,15 +612,25 @@ class MainWindow(QMainWindow):
         pools = mech["damage"].get("locations", {}).get(location)
         if pools is None:
             return
-        remaining = amount
+        remaining = max(0, amount)
         armor = pools.get("armor_current")
         if armor is not None and remaining > 0:
             absorbed = min(armor, remaining)
             adjust_damage(mech["damage"], location, "armor", -absorbed)
             remaining -= absorbed
-        internal = pools.get("internal_current")
-        if internal is not None and remaining > 0:
-            adjust_damage(mech["damage"], location, "internal", -remaining)
+
+        if remaining > 0:
+            # Rear torso armor is tracked separately, but overflow damages
+            # the corresponding torso's internal structure.
+            internal_location = {"LTR": "LT", "RTR": "RT"}.get(location, location)
+            try:
+                internal_pools = mech["damage"].get("locations", {}).get(internal_location)
+                if internal_pools and internal_pools.get("internal_current") is not None:
+                    adjust_damage(mech["damage"], internal_location, "internal", -remaining)
+            except (KeyError, ValueError) as exc:
+                QMessageBox.warning(self, "Damage adjustment unavailable", str(exc))
+                return
+
         self._render_lance()
 
     def adjust_mech_damage(self, slot: int, location: str, pool: str, delta: int) -> None:
@@ -639,6 +657,7 @@ class MainWindow(QMainWindow):
         except KeyError as exc:
             QMessageBox.warning(self, "Critical slot unavailable", str(exc))
             return
+        self._render_lance()
 
     def reset_mech(self, slot: int) -> None:
         if self.active_battle is None:
