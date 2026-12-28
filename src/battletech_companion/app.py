@@ -823,7 +823,44 @@ class MechSlot(QWidget):
                 history_layout.addWidget(QLabel(f"{event.get('at', '')} — {label}"))
         else:
             history_layout.addWidget(QLabel("No damage or critical changes recorded."))
-        
+
+        self.sheet_layout.addWidget(history_group)
+        if len(history) > 10:
+            view_history = QPushButton(f"View all {len(history)} history events")
+            def open_full_history():
+                dialog = QDialog(self)
+                dialog.setWindowTitle("Complete Damage / Critical History")
+                dialog.resize(760, 520)
+                dialog_layout = QVBoxLayout(dialog)
+                history_text = QPlainTextEdit()
+                history_text.setReadOnly(True)
+                lines = []
+                for event in history:
+                    event_type = event.get("type")
+                    if event_type == "point_adjustment":
+                        description = (
+                            f"{event.get('location_code')} {event.get('pool')}: "
+                            f"{event.get('before')} → {event.get('after')} "
+                            f"({event.get('delta', 0):+})"
+                        )
+                    elif event_type == "critical_slot":
+                        state = "destroyed" if event.get("destroyed") else "restored"
+                        description = (
+                            f"{event.get('location_code')} critical slot "
+                            f"{event.get('slot_number')} {state}"
+                        )
+                    else:
+                        description = event.get("note", "Damage state reset")
+                    lines.append(f"{event.get('at', '')} — {description}")
+                history_text.setPlainText("\\n".join(lines))
+                dialog_layout.addWidget(history_text)
+                close = QPushButton("Close")
+                close.clicked.connect(dialog.accept)
+                dialog_layout.addWidget(close)
+                dialog.exec()
+            view_history.clicked.connect(open_full_history)
+            history_layout.addWidget(view_history)
+
 class RecordSheetPreviewDialog(QDialog):
     """Readable, record-sheet-style review of values before import."""
 
