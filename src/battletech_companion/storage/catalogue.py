@@ -26,7 +26,8 @@ class Catalogue:
             db.executescript(schema)
 
     def search_units(self, query: str = "") -> list[dict[str, Any]]:
-        pattern = f"%{query.strip()}%"\n        match_all = not query.strip()
+        pattern = f"%{query.strip()}%"
+        match_all = not query.strip()
         with self.connect() as db:
             rows = db.execute(
                 """SELECT unit_id, chassis, variant, unit_type, tonnage, battle_value,
