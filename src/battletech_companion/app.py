@@ -212,7 +212,7 @@ class MechSlot(QWidget):
                             button.setMaximumWidth(42)
                             button.clicked.connect(
                                 lambda _checked=False, s=self.slot, c=code, p=pool, a=amount:
-                                self.on_damage(s, c, p, -a)
+                                self.on_damage(s, c, p, a)
                             )
                             controls.addWidget(button)
                         for amount in (1, 3, 5, 10):
@@ -220,7 +220,7 @@ class MechSlot(QWidget):
                             button.setMaximumWidth(42)
                             button.clicked.connect(
                                 lambda _checked=False, s=self.slot, c=code, p=pool, a=amount:
-                                self.on_damage(s, c, p, a)
+                                self.on_damage(s, c, p, -a)
                             )
                             controls.addWidget(button)
                     else:
