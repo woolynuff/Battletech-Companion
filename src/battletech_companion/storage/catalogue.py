@@ -227,7 +227,9 @@ class Catalogue:
                 raise ValueError(f"Bundled suggested sheet references unknown unit: {sheet.get('unit_id')}")
             existing_status = unit["record_sheet_status"]
             incoming_status = sheet.get("record_sheet_status")
-            if existing_status in {"verified", "partial"}:
+            if existing_status == "partial":
+                continue
+            if existing_status == "verified" and incoming_status != "verified":
                 continue
             if existing_status == "suggested" and incoming_status != "verified":
                 continue
