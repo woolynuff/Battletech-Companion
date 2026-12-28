@@ -184,7 +184,7 @@ class MechSlot(QWidget):
             self.sheet_layout.addWidget(note)
         references = sheet.get("source_reference")
         if references:
-            source_label = QLabel(f"Sources (select and copy):\\n{references}")
+            source_label = QLabel(f"Sources (select and copy):\n{references}")
             source_label.setWordWrap(True)
             source_label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
             self.sheet_layout.addWidget(source_label)
