@@ -8,7 +8,7 @@ version = "4.0.0-dev0"
 description = "A lightweight Classic BattleTech tabletop desktop companion."
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["PySide6>=6.6,<7"]
+dependencies = ["PySide6>=6.6,<7", "pypdf>=5,<7"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<9", "ruff>=0.6,<1"]
