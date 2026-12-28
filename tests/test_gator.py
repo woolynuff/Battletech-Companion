@@ -51,3 +51,15 @@ def test_gator_sums_independent_components_but_stays_provisional():
     assert result.valid
     assert result.target_number == 10
     assert result.all_modifiers_verified is False
+
+
+
+@pytest.mark.parametrize(
+    ("target", "expected"),
+    [(2, 100.0), (4, 91.6666666667), (7, 58.3333333333),
+     (8, 41.6666666667), (10, 16.6666666667), (12, 2.7777777778),
+     (13, 0.0)],
+)
+def test_two_d6_probability(target, expected):
+    from battletech_companion.rules.gator import two_d6_probability
+    assert two_d6_probability(target) == pytest.approx(expected)
