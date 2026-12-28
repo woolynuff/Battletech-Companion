@@ -5,11 +5,14 @@ repository and catalogue database.
 """
 from __future__ import annotations
 
+import copy
 import json
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
+
+from battletech_companion.damage import create_damage_state, reset_damage_state
 
 BATTLE_FORMAT_VERSION = 1
 SUPPORTED_RULESETS = {
@@ -31,17 +34,14 @@ def new_battle(ruleset_id: str, name: str | None = None) -> dict[str, Any]:
         "name": name or "Untitled Battle",
         "created_at": now,
         "updated_at": now,
-        "ruleset": {
-            "id": ruleset_id,
-            "name": SUPPORTED_RULESETS[ruleset_id],
-        },
+        "ruleset": {"id": ruleset_id, "name": SUPPORTED_RULESETS[ruleset_id]},
         "mechs": [None, None, None, None],
         "metadata": {},
     }
 
 
 def validate_battle(data: Any) -> dict[str, Any]:
-    """Validate the save envelope and reject unknown formats/profiles."""
+    """Validate the save envelope while accepting older v1 mech snapshots."""
     if not isinstance(data, dict):
         raise TypeError("Battle save must contain a JSON object.")
     if data.get("format_version") != BATTLE_FORMAT_VERSION:
@@ -56,16 +56,19 @@ def validate_battle(data: Any) -> dict[str, Any]:
     if not isinstance(data.get("battle_id"), str) or not data["battle_id"]:
         raise ValueError("Battle save is missing its battle ID.")
     for index, mech in enumerate(data["mechs"], start=1):
-        if mech is not None:
-            if not isinstance(mech, dict) or not isinstance(mech.get("unit_id"), str) or not mech["unit_id"]:
-                raise ValueError(f"Mech slot {index} must contain a catalogue unit ID or be empty.")
-            if not isinstance(mech.get("chassis"), str) or not isinstance(mech.get("variant"), str):
-                raise ValueError(f"Mech slot {index} is missing its chassis/variant snapshot.")
+        if mech is None:
+            continue
+        if not isinstance(mech, dict) or not isinstance(mech.get("unit_id"), str) or not mech["unit_id"]:
+            raise ValueError(f"Mech slot {index} must contain a catalogue unit ID or be empty.")
+        if not isinstance(mech.get("chassis"), str) or not isinstance(mech.get("variant"), str):
+            raise ValueError(f"Mech slot {index} is missing its chassis/variant snapshot.")
+        if "damage" in mech and not isinstance(mech["damage"], dict):
+            raise ValueError(f"Mech slot {index} has invalid damage state.")
     return data
 
 
 def set_battle_mech(data: dict[str, Any], slot: int, unit: dict[str, Any] | None) -> None:
-    """Set one 1-based active lance slot using a catalogue unit snapshot."""
+    """Set one 1-based active lance slot and snapshot its exact record sheet."""
     validate_battle(data)
     if slot not in range(1, 5):
         raise ValueError("Active lance slot must be between 1 and 4.")
@@ -75,6 +78,18 @@ def set_battle_mech(data: dict[str, Any], slot: int, unit: dict[str, Any] | None
     required = ("unit_id", "chassis", "variant")
     if any(not isinstance(unit.get(key), str) or not unit[key].strip() for key in required):
         raise ValueError("Catalogue unit is missing its stable ID, chassis, or variant.")
+    previous = data["mechs"][slot - 1]
+    same_unit = isinstance(previous, dict) and previous.get("unit_id") == unit["unit_id"]
+    record_sheet = {
+        "record_sheet_status": unit.get("record_sheet_status", "unavailable"),
+        "tonnage": unit.get("tonnage"),
+        "battle_value": unit.get("battle_value"),
+        "source_title": unit.get("source_title"),
+        "source_reference": unit.get("source_reference"),
+        "verification_notes": unit.get("verification_notes"),
+        "weapons": copy.deepcopy(unit.get("weapons", [])),
+        "locations": copy.deepcopy(unit.get("locations", [])),
+    }
     data["mechs"][slot - 1] = {
         "unit_id": unit["unit_id"],
         "chassis": unit["chassis"],
@@ -83,7 +98,24 @@ def set_battle_mech(data: dict[str, Any], slot: int, unit: dict[str, Any] | None
         "tonnage": unit.get("tonnage"),
         "battle_value": unit.get("battle_value"),
         "record_sheet_status": unit.get("record_sheet_status", "unavailable"),
+        "record_sheet": record_sheet,
+        "damage": (
+            copy.deepcopy(previous.get("damage"))
+            if same_unit and isinstance(previous.get("damage"), dict)
+            else create_damage_state(record_sheet)
+        ),
     }
+
+
+def reset_mech_damage(data: dict[str, Any], slot: int) -> None:
+    """Restore armor/internal structure and critical marks for a lance slot."""
+    validate_battle(data)
+    if slot not in range(1, 5):
+        raise ValueError("Active lance slot must be between 1 and 4.")
+    mech = data["mechs"][slot - 1]
+    if mech is None:
+        return
+    mech["damage"] = reset_damage_state(mech.get("record_sheet"))
 
 
 def save_battle(data: dict[str, Any], path: str | Path) -> Path:
@@ -93,7 +125,9 @@ def save_battle(data: dict[str, Any], path: str | Path) -> Path:
     destination.parent.mkdir(parents=True, exist_ok=True)
     battle["updated_at"] = datetime.now(UTC).isoformat()
     temporary = destination.with_name(destination.name + ".tmp")
-    temporary.write_text(json.dumps(battle, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    temporary.write_text(
+        json.dumps(battle, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     temporary.replace(destination)
     return destination
 
