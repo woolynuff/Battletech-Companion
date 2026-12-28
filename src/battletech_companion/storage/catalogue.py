@@ -80,6 +80,14 @@ class Catalogue:
             unit["record_sheet_details"] = (
                 json.loads(detail_row["details_json"]) if detail_row is not None else {}
             )
+            bv_row = db.execute(
+                """SELECT battle_value, source_title, source_reference, source_version,
+                          retrieved_at
+                   FROM unit_bv_history WHERE unit_id = ?
+                   ORDER BY retrieved_at DESC, bv_history_id DESC LIMIT 1""",
+                (unit_id,),
+            ).fetchone()
+            unit["battle_value_source"] = dict(bv_row) if bv_row is not None else None
             unit["weapons"] = [
                 dict(item) for item in db.execute(
                     """SELECT w.weapon_id, w.name, uw.location, uw.quantity, uw.notes,
@@ -190,7 +198,12 @@ class Catalogue:
                     raise ValueError("Official metadata needs a non-empty tech_base.")
                 cursor = db.execute(
                     """UPDATE units SET chassis = ?, variant = ?, unit_type = ?,
-                       tonnage = ?, battle_value = ?, tech_base = ?, introduction_year = ?,
+                       tonnage = ?,
+                       battle_value = CASE
+                           WHEN EXISTS (
+                               SELECT 1 FROM unit_bv_history h WHERE h.unit_id = units.unit_id
+                           ) THEN units.battle_value ELSE ? END,
+                       tech_base = ?, introduction_year = ?,
                        metadata_source_title = ?, metadata_source_reference = ?,
                        source_title = CASE
                            WHEN record_sheet_status IN ('unverified', 'unavailable')
@@ -214,6 +227,62 @@ class Catalogue:
                     raise ValueError(f"Official metadata references unknown unit_id: {unit_id}")
                 count += 1
         return count
+
+    def import_official_bv_records(self, records: Iterable[dict[str, Any]]) -> int:
+        """Apply validated MUL 2.0 BV2 snapshots while preserving every prior check."""
+        from urllib.parse import urlparse
+
+        prepared = list(records)
+        for item in prepared:
+            if not isinstance(item.get("unit_id"), str) or not item["unit_id"].strip():
+                raise ValueError("Official BV record needs a unit_id.")
+            if not isinstance(item.get("battle_value"), int) or item["battle_value"] <= 0:
+                raise ValueError("Official BV must be a positive integer.")
+            if item.get("source_title") != "Catalyst Game Labs Master Unit List 2.0":
+                raise ValueError("BV source must be the official Catalyst MUL 2.0.")
+            parsed = urlparse(item.get("source_reference") or "")
+            if (parsed.scheme != "https" or parsed.hostname != "masterunitlist.battletech.com"
+                    or not parsed.path.startswith("/units/")):
+                raise ValueError("BV source URL must be an official MUL 2.0 unit page.")
+            if not isinstance(item.get("retrieved_at"), str) or not item["retrieved_at"].strip():
+                raise ValueError("Official BV record needs a retrieval timestamp.")
+            if item.get("source_version") != "MUL 2.0":
+                raise ValueError("Unsupported official BV source version.")
+
+        with self.connect() as db:
+            for item in prepared:
+                if db.execute(
+                    "SELECT 1 FROM units WHERE unit_id = ?", (item["unit_id"],)
+                ).fetchone() is None:
+                    raise ValueError(f"Official BV references unknown unit: {item['unit_id']}")
+            for item in prepared:
+                db.execute(
+                    """INSERT OR IGNORE INTO unit_bv_history
+                       (unit_id, battle_value, source_title, source_reference,
+                        source_version, retrieved_at)
+                       VALUES (?, ?, ?, ?, ?, ?)""",
+                    (item["unit_id"], item["battle_value"], item["source_title"],
+                     item["source_reference"], item["source_version"], item["retrieved_at"]),
+                )
+                db.execute(
+                    """UPDATE units SET battle_value = ?, metadata_source_title = ?,
+                       metadata_source_reference = ? WHERE unit_id = ?""",
+                    (item["battle_value"], item["source_title"], item["source_reference"],
+                     item["unit_id"]),
+                )
+        return len(prepared)
+
+    def get_bv_history(self, unit_id: str) -> list[dict[str, Any]]:
+        """Return official BV checks newest first."""
+        with self.connect() as db:
+            rows = db.execute(
+                """SELECT battle_value, source_title, source_reference, source_version,
+                          retrieved_at
+                   FROM unit_bv_history WHERE unit_id = ?
+                   ORDER BY retrieved_at DESC, bv_history_id DESC""",
+                (unit_id,),
+            ).fetchall()
+        return [dict(row) for row in rows]
 
     def import_bundled_record_sheets(self, sheets_path: str | Path) -> int:
         """Install bundled sheets and upgrade older suggestions without replacing sourced sheets."""

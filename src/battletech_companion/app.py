@@ -52,6 +52,7 @@ from battletech_companion.battle import (
 )
 from battletech_companion.damage import adjust_damage, set_critical_destroyed
 from battletech_companion.storage.catalogue import Catalogue
+from battletech_companion.storage.bv import fetch_official_bv_updates
 from battletech_companion.pdf_import import (
     build_record_sheet_template, extract_pdf_text, parse_record_sheet_json,
 )
@@ -1476,6 +1477,10 @@ class MainWindow(QMainWindow):
         pdf_import_action = QAction("Import Record Sheet PDF…", self)
         pdf_import_action.triggered.connect(self.import_record_sheet_pdf)
         database_menu.addAction(pdf_import_action)
+        database_menu.addSeparator()
+        bv_update_action = QAction("Check Official BV2 Updates…", self)
+        bv_update_action.triggered.connect(self.check_official_bv_updates)
+        database_menu.addAction(bv_update_action)
 
         self.tabs = QTabWidget()
         self.slots: list[MechSlot] = []
@@ -1718,6 +1723,73 @@ class MainWindow(QMainWindow):
     def browse_catalogue(self) -> None:
         picker = UnitPicker(self.catalogue, self)
         picker.exec()
+
+    def check_official_bv_updates(self) -> None:
+        """Check exact MUL 2.0 unit pages, review changes, then apply them explicitly."""
+        units = self.catalogue.search_units()
+        self.statusBar().showMessage("Checking official Master Unit List 2.0 BV values…")
+        QApplication.processEvents()
+        try:
+            records, failures = fetch_official_bv_updates(units)
+        except Exception as exc:
+            self.statusBar().showMessage("Official BV check failed.")
+            QMessageBox.critical(self, "Official BV update failed", str(exc))
+            return
+
+        current = {unit["unit_id"]: unit for unit in units}
+        changed = [
+            (current[item["unit_id"]], item)
+            for item in records
+            if current[item["unit_id"]].get("battle_value") != item["battle_value"]
+        ]
+        lines = [
+            f"{unit['chassis']} {unit['variant']}: "
+            f"{unit.get('battle_value') if unit.get('battle_value') is not None else '—'}"
+            f" → {item['battle_value']}"
+            for unit, item in changed
+        ]
+        summary = (
+            f"Successfully checked {len(records)} of {len(units)} catalogue variants "
+            f"against Catalyst's current MUL 2.0.\n"
+            f"Changed BV values: {len(changed)}. Unchanged values are also recorded as checked.\n\n"
+        )
+        if lines:
+            summary += "\n".join(lines[:30])
+            if len(lines) > 30:
+                summary += f"\n…and {len(lines) - 30} more changes."
+        else:
+            summary += "No BV changes were found."
+        if failures:
+            summary += f"\n\nCould not verify {len(failures)} variants; these will remain unchanged."
+        answer = QMessageBox.question(
+            self, "Review Official BV2 Updates",
+            summary + "\n\nApply the verified values and preserve their history?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.Yes,
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            self.statusBar().showMessage("Official BV check completed; no values changed.")
+            return
+        try:
+            count = self.catalogue.import_official_bv_records(records)
+        except (ValueError, TypeError) as exc:
+            QMessageBox.critical(self, "Official BV update failed", str(exc))
+            return
+        self.statusBar().showMessage(
+            f"Official MUL 2.0 BV check complete: {count} variants verified; "
+            f"{len(failures)} could not be checked."
+        )
+        if failures:
+            QMessageBox.warning(
+                self, "BV update partially completed",
+                f"Updated {count} verified variants. The following were left unchanged:\n\n"
+                + "\n".join(failures[:20]),
+            )
+        else:
+            QMessageBox.information(
+                self, "BV update complete",
+                f"Verified and recorded official BV2 values for {count} catalogue variants.",
+            )
 
     def import_catalogue(self) -> None:
         filename, _ = QFileDialog.getOpenFileName(

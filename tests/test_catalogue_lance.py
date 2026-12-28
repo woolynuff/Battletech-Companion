@@ -199,3 +199,50 @@ def test_bundled_record_sheets_import_all_catalogue_entries_and_are_idempotent(t
     assert slot("stalker-stk-3f", "LA", 8) == "Ammo (LRM 10) 12"
     assert slot("panther-pnt-9r", "CT", 11) == "SRM 4"
     assert slot("rifleman-rfl-3n", "CT", 11) == "Ammo (AC/5) 20"
+
+
+
+def test_official_bv2_import_preserves_history_and_current_value(tmp_path):
+    catalogue = make_catalogue(tmp_path)
+    first = {
+        "unit_id": "atlas-as7d", "battle_value": 1897,
+        "source_title": "Catalyst Game Labs Master Unit List 2.0",
+        "source_reference": "https://masterunitlist.battletech.com/units/atlas-as7-d",
+        "source_version": "MUL 2.0",
+        "retrieved_at": "2026-12-28T12:00:00+00:00",
+    }
+    assert catalogue.import_official_bv_records([first]) == 1
+    assert catalogue.get_unit("atlas-as7d")["battle_value"] == 1897
+    second = dict(first, battle_value=1901, retrieved_at="2026-12-29T12:00:00+00:00")
+    assert catalogue.import_official_bv_records([second]) == 1
+    unit = catalogue.get_unit("atlas-as7d")
+    assert unit["battle_value"] == 1901
+    assert unit["battle_value_source"]["source_version"] == "MUL 2.0"
+    assert [row["battle_value"] for row in catalogue.get_bv_history("atlas-as7d")] == [
+        1901, 1897
+    ]
+
+
+def test_official_bv2_import_rejects_non_official_source(tmp_path):
+    catalogue = make_catalogue(tmp_path)
+    record = {
+        "unit_id": "atlas-as7d", "battle_value": 1897,
+        "source_title": "Fan database", "source_reference": "https://example.com/atlas",
+        "source_version": "MUL 2.0", "retrieved_at": "2026-12-28T12:00:00+00:00",
+    }
+    with pytest.raises(ValueError):
+        catalogue.import_official_bv_records([record])
+
+
+def test_mul2_parser_requires_exact_unit_identity_and_reads_bv():
+    from battletech_companion.storage.bv import parse_mul2_bv
+    html = (
+        "<html><head><title>Atlas AS7-D · BattleTech</title></head>"
+        "<body><h2>Details</h2><p>Type BattleMech · Tonnage 100 t "
+        "Intro Year 2755 Tech Base Inner Sphere BV 1,897 PV 52</p></body></html>"
+    )
+    title, value = parse_mul2_bv(html, "Atlas AS7-D")
+    assert title == "Atlas AS7-D · BattleTech"
+    assert value == 1897
+    with pytest.raises(ValueError):
+        parse_mul2_bv(html, "Atlas AS7-K")

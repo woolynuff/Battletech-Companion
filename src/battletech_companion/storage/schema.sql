@@ -85,3 +85,18 @@ CREATE TABLE IF NOT EXISTS unit_record_sheet_details (
     unit_id TEXT PRIMARY KEY REFERENCES units(unit_id) ON DELETE CASCADE,
     details_json TEXT NOT NULL
 );
+
+
+-- Official Battle Value 2.0 snapshots. Each successful MUL 2.0 check is retained.
+CREATE TABLE IF NOT EXISTS unit_bv_history (
+    bv_history_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    unit_id TEXT NOT NULL REFERENCES units(unit_id) ON DELETE CASCADE,
+    battle_value INTEGER NOT NULL CHECK (battle_value > 0),
+    source_title TEXT NOT NULL,
+    source_reference TEXT NOT NULL,
+    source_version TEXT NOT NULL,
+    retrieved_at TEXT NOT NULL,
+    UNIQUE (unit_id, battle_value, retrieved_at)
+);
+CREATE INDEX IF NOT EXISTS idx_unit_bv_history_latest
+    ON unit_bv_history(unit_id, retrieved_at DESC);
