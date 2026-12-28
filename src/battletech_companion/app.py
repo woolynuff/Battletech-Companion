@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QLineEdit,
     QListWidget,
+    QListWidgetItem,
     QMainWindow,
     QMessageBox,
     QPushButton,
@@ -73,7 +74,7 @@ class UnitPicker(QDialog):
         self.results.clear()
         for unit in self.catalogue.search_units(self.search.text()):
             label = f"{unit['chassis']} {unit['variant']}  |  {unit.get('tonnage') or '?'} t"
-            item = __import__("PySide6.QtWidgets", fromlist=["QListWidgetItem"]).QListWidgetItem(label)
+            item = QListWidgetItem(label)
             item.setData(256, unit["unit_id"])
             self.results.addItem(item)
 
@@ -152,6 +153,14 @@ class MainWindow(QMainWindow):
         ))
         schema_path = Path(__file__).parent / "storage" / "schema.sql"
         self.catalogue = Catalogue(data_dir / "catalogue.sqlite3", schema_path)
+        starter_path = Path(__file__).parent / "storage" / "starter_catalogue.json"
+        try:
+            self.catalogue.seed_if_empty(starter_path)
+        except (OSError, json.JSONDecodeError, ValueError) as exc:
+            QMessageBox.critical(
+                self, "Catalogue setup failed",
+                f"The built-in starter catalogue could not be loaded.\\n\\n{exc}"
+            )
 
         self.setWindowTitle("BattleTech Companion v4 — Development")
         self.resize(1100, 760)
