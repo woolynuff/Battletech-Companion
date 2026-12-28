@@ -1,7 +1,7 @@
 # Suggested record-sheet audit
 
 This document records the basis and limits of the bundled suggested sheets. These
-are **secondary-source suggestions**, not official Catalyst record sheets.
+are **secondary-source suggestions**, not yet verified against direct official Catalyst record sheets.
 
 ## Source method
 
