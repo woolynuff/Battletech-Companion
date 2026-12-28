@@ -37,7 +37,7 @@ def adjust_damage(state: dict[str, Any], location_code: str, pool: str, delta: i
     current_key, maximum_key = f"{pool}_current", f"{pool}_max"
     current, maximum = location[current_key], location[maximum_key]
     if current is None or maximum is None:
-        raise ValueError(f"No verified {pool} value is available for {location_code}.")
+        raise ValueError(f"No {pool} value is available for {location_code}.")
     updated = max(0, min(maximum, current + delta))
     location[current_key] = updated
     if updated != current:
