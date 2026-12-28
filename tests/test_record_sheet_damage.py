@@ -278,6 +278,6 @@ def test_suggested_sheet_does_not_downgrade_shared_verified_weapon(tmp_path):
     with catalogue.connect() as db:
         status = db.execute(
             "SELECT verification_status FROM weapons WHERE weapon_id = ?",
-            ("ppc",),
+            ("medium-laser",),
         ).fetchone()["verification_status"]
     assert status == "verified"
