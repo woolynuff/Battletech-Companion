@@ -1,0 +1,40 @@
+# Architecture
+
+## Goals
+
+1. Keep the application usable offline during tabletop play.
+2. Minimize rebuilds by separating application code from catalogue and rules data.
+3. Preserve battle saves across application and data updates.
+4. Support Windows first and Linux second from one Python/PySide6 codebase.
+5. Keep all automatic game calculations grounded in verified official Classic BattleTech rules.
+
+## Components
+
+- **Desktop UI** — PySide6 windows, lance tabs, GATOR, PSR, damage and critical controls.
+- **Rules engine** — pure calculation/domain functions with explicit rule references and tests.
+- **Catalogue repository** — SQLite access layer for unit identities, variants, record-sheet metadata, weapons, armor, internal structure, and critical slots.
+- **Battle service** — active lance state, per-mech state, damage/critical history, and save/load.
+- **Update service** — validates and applies signed/versioned data packages without overwriting battle saves.
+- **Packaging** — PyInstaller-based Windows and Linux build workflows.
+
+## Local storage
+
+Use the operating system's standard per-user application-data directory:
+
+- SQLite catalogue and rules data live locally.
+- Battle saves live in a separate local directory.
+- Application updates must not replace either location.
+- Database migrations must be versioned, backed up, and reversible where feasible.
+
+The repository must not contain personal battle saves or a user's mutable local database.
+
+## Data separation
+
+- Official base mech records are immutable at runtime.
+- Active battle state is stored separately and may be edited during play.
+- Resetting a mech restores the baseline values for the selected official record sheet.
+- Each active battle records the data/ruleset version used to initialize it.
+
+## Testing
+
+Rules calculations require unit tests against documented official examples or independently verified expected results. UI tests must not be used as a substitute for rules verification. Unknown or incomplete data must fail closed rather than produce authoritative-looking results.
