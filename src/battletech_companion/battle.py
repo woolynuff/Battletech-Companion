@@ -5,8 +5,8 @@ repository and catalogue database.
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -24,7 +24,7 @@ def new_battle(ruleset_id: str, name: str | None = None) -> dict[str, Any]:
     """Create a fresh battle snapshot using the chosen rules profile."""
     if ruleset_id not in SUPPORTED_RULESETS:
         raise ValueError(f"Unsupported ruleset profile: {ruleset_id}")
-    now = datetime.now(timezone.utc).isoformat()
+    now = datetime.now(UTC).isoformat()
     return {
         "format_version": BATTLE_FORMAT_VERSION,
         "battle_id": str(uuid4()),
@@ -43,7 +43,7 @@ def new_battle(ruleset_id: str, name: str | None = None) -> dict[str, Any]:
 def validate_battle(data: Any) -> dict[str, Any]:
     """Validate the save envelope and reject unknown formats/profiles."""
     if not isinstance(data, dict):
-        raise ValueError("Battle save must contain a JSON object.")
+        raise TypeError("Battle save must contain a JSON object.")
     if data.get("format_version") != BATTLE_FORMAT_VERSION:
         raise ValueError("Unsupported battle save format version.")
     ruleset = data.get("ruleset")
