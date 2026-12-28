@@ -1,12 +1,15 @@
-"""Piloting Skill Roll (PSR) event tracker.
+"""Piloting Skill Roll event tracker.
 
-This module tracks independent PSR triggers and phase modifiers. It does not roll dice:
-players roll physical 2D6 and enter the result. Phase-end PSRs are finalized together so
-every roll receives all modifiers that have accrued by the end of that phase.
+The event queue and physical-dice result handling are implemented. The baseline
+20+ damage trigger comes from the official AGoAC rulebook and still requires a
+cross-check against the project's designated Total Warfare/errata profile.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
+
+
+RULE_PROFILE_STATUS = "provisional_not_yet_crosschecked_against_total_warfare"
 
 
 @dataclass(frozen=True)
@@ -90,11 +93,8 @@ class PSRPhase:
         if not self.finalized:
             final_target = self.piloting_skill + self.cumulative_modifier
             self.records = [
-                replace(
-                    record,
-                    cumulative_modifier=self.cumulative_modifier,
-                    target_number=final_target,
-                )
+                replace(record, cumulative_modifier=self.cumulative_modifier,
+                        target_number=final_target)
                 for record in self.records
             ]
             self.finalized = True
@@ -111,9 +111,7 @@ class PSRPhase:
             return PSROutcome(record, dice_total, False, "Automatic fall; no roll can prevent it.")
         success = dice_total >= record.target_number
         return PSROutcome(
-            record,
-            dice_total,
-            success,
+            record, dice_total, success,
             "PSR succeeded." if success else "PSR failed; resolve the fall under the rules.",
         )
 
