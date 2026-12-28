@@ -84,3 +84,22 @@ Rules calculations require unit tests against documented official examples or in
 - This importer currently handles unit identity and catalogue metadata only. It does not claim to import or verify weapons, armor, internal structure, critical slots, or record-sheet configurations. Those remain separate verified-data work.
 - The repository currently contains the schema and import workflow, not a populated comprehensive official unit dataset. The picker will be empty until catalogue metadata is imported.
 
+
+
+## Official BV2 data and updates
+
+- The current authoritative online BV source is Catalyst Game Labs' Master Unit List 2.0 at
+  `https://masterunitlist.battletech.com`. The retired MUL 1.0 host and its QuickList endpoint
+  are not used.
+- `units.battle_value` is the cached current base BV2 for the exact unit variant. The base
+  value assumes Gunnery 4 / Piloting 5; Alpha Strike Point Values are never imported as BV.
+- `unit_bv_history` stores each successful official check with its exact unit-page URL, source
+  version, and UTC retrieval timestamp. A later BV change does not erase prior values.
+- Database → Check Official BV2 Updates fetches the current official MUL 2.0 detail page for
+  each catalogue variant. The updater requires an exact page-title match and a BV field in the
+  Details section. Failed or ambiguous pages are left unchanged.
+- The updater presents changes for confirmation before applying them. It does not run silently
+  at startup and does not modify record sheets or battle-save files.
+- The official site provides a force builder that calculates skill-adjusted BV. Local
+  skill-adjusted BV calculations remain disabled until the applicable current Core Rulebook
+  multiplier table is verified and implemented as a separately sourced rules dataset.
